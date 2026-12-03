@@ -1,0 +1,24 @@
+1
+00:00:03,336 --> 00:00:10,061
+Watch mode lets you inspect how the Markov filler grows outward from the placed target words, one cell at a time.
+
+2
+00:00:10,920 --> 00:00:18,005
+Each click on Step fills one empty cell and logs the directional contexts the model consulted before choosing a letter.
+
+3
+00:00:18,780 --> 00:00:24,135
+Set a brisk playback speed and hit Play to watch the wave of predicted letters ripple across the grid.
+
+4
+00:00:27,697 --> 00:00:32,907
+You can pause at any moment or click Finish to complete the remaining cells immediately.
+
+5
+00:00:33,910 --> 00:00:42,775
+Markov Wordsearch also supports hexagonal lattices with six staggered directions. Let's switch to Hexagonal and watch a honeycomb puzzle fill in.
+
+6
+00:00:45,951 --> 00:00:51,426
+Whether on square or hexagonal grids, every filler letter negotiates with all of its neighbors.
+

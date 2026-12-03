@@ -1,0 +1,4 @@
+node_modules/
+e2e/node_modules/
+e2e/.tts-cache/
+e2e/test-results/
