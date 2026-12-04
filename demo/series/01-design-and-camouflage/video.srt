@@ -1,24 +1,24 @@
 1
-00:00:04,013 --> 00:00:14,108
+00:00:03,991 --> 00:00:14,311
 Welcome to Predictive Markov Wordsearch. Instead of random noise, a character-level Markov model fills empty cells so the entire grid reads like plausible language.
 
 2
-00:00:15,143 --> 00:00:22,553
+00:00:15,170 --> 00:00:22,530
 Let's toggle Highlight placed words to see where the hidden Fantasy targets actually sit inside the language-textured camouflage.
 
 3
-00:00:23,510 --> 00:00:31,360
+00:00:23,416 --> 00:00:31,176
 You can switch corpora anytime. Let's pick the Space preset and regenerate to give the filler a completely different linguistic texture.
 
 4
-00:00:32,515 --> 00:00:41,310
+00:00:32,134 --> 00:00:41,414
 For finer difficulty control, adjust the Markov order and switch the multi-directional combiner from vote to product so all eight directions must agree.
 
 5
-00:00:42,224 --> 00:00:48,714
+00:00:42,219 --> 00:00:49,419
 Set a repeatable seed to share an exact puzzle link via the URL, or export the finished grid as plain text.
 
 6
-00:00:58,297 --> 00:01:03,902
+00:00:58,145 --> 00:01:03,905
 Next up, we will step into Watch mode to watch the Markov filler build a grid cell by cell.
 
