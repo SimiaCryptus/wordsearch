@@ -1,20 +1,20 @@
 1
-00:00:03,294 --> 00:00:08,974
+00:00:03,316 --> 00:00:08,996
 Play mode hides the configuration sidebar so you can focus on solving the puzzle against the clock.
 
 2
-00:00:09,873 --> 00:00:17,313
+00:00:09,760 --> 00:00:17,200
 To mark a word, click its first letter and then its last letter. Matching cells light up in emerald and cross off the list.
 
 3
-00:00:18,157 --> 00:00:25,037
+00:00:18,135 --> 00:00:25,015
 Need a break? Pausing freezes the timer and covers the board with an anti-cheat overlay until you click Resume.
 
 4
-00:00:25,493 --> 00:00:29,813
+00:00:25,472 --> 00:00:29,792
 Let's sweep through the remaining hidden words across the grid to finish the puzzle.
 
 5
-00:00:37,661 --> 00:00:42,461
+00:00:37,756 --> 00:00:42,556
 Finding the final target stops the timer and launches a confetti celebration!
 
