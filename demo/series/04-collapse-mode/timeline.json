@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-collapse-mode",
+  "title": "Episode 4 — Collapse Mode & Live Typography",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T15:44:29.942Z",
+  "clockOriginEpochMs": 1796744601300,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 63360,
+    "rawVideoDurationMs": 62840
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 3,
+      "endMs": 2488,
+      "durationMs": 2485,
+      "label": "Collapse Mode & Live Typography"
+    },
+    "gameplay": {
+      "startMs": 2488,
+      "endMs": 59032,
+      "durationMs": 56544,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 59032,
+      "endMs": 62906,
+      "durationMs": 3874,
+      "label": "Explore Predictive Markov Wordsearch"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Typography controls and Collapse gravity mode",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 62907,
+        "durationMs": 62967
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Collapse Mode & Live Typography",
+      "startMs": 3,
+      "endMs": 2488,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.8,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Collapse Mode & Live Typography",
+        "subtitle": "Customize grid fonts, then clear real words as tiles collapse and Markov filler refills from above.",
+        "commands": [
+          "Typography",
+          "Collapse",
+          "Gravity Refill",
+          "Score"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2485
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2776,
+      "endMs": 12456,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 1,
+        "text": "Collapse mode turns the Markov grid into an endless word-clearing arcade game. Before we jump in, let's tune the typography and allow real words in the filler.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "click",
+      "label": "btn-config",
+      "startMs": 4817,
+      "endMs": 5393,
+      "point": {
+        "x": 166.1,
+        "y": 151.3,
+        "normX": 0.1154,
+        "normY": 0.1513
+      },
+      "box": {
+        "x": 113.5,
+        "y": 139.6,
+        "width": 105.2,
+        "height": 34.4,
+        "normX": 0.0788,
+        "normY": 0.1396,
+        "normWidth": 0.073,
+        "normHeight": 0.0344
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-config",
+        "className": "secondary small-btn",
+        "text": "⚙ Configure"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 2776
+      },
+      "id": 3,
+      "durationMs": 576
+    },
+    {
+      "kind": "range",
+      "label": "cfg-fontscale",
+      "startMs": 6051,
+      "endMs": 8276,
+      "point": {
+        "x": 202,
+        "y": 827.8,
+        "normX": 0.1403,
+        "normY": 0.8278
+      },
+      "box": {
+        "x": 64.4,
+        "y": 810,
+        "width": 275.2,
+        "height": 35.6,
+        "normX": 0.0447,
+        "normY": 0.81,
+        "normWidth": 0.1911,
+        "normHeight": 0.0356
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-fontscale"
+      },
+      "data": {
+        "value": 1.25
+      },
+      "id": 4,
+      "durationMs": 2225
+    },
+    {
+      "kind": "select",
+      "label": "cfg-fontfamily",
+      "startMs": 8276,
+      "endMs": 10466,
+      "point": {
+        "x": 200,
+        "y": 901.5,
+        "normX": 0.1389,
+        "normY": 0.9015
+      },
+      "box": {
+        "x": 62.4,
+        "y": 881.2,
+        "width": 275.2,
+        "height": 40.6,
+        "normX": 0.0433,
+        "normY": 0.8812,
+        "normWidth": 0.1911,
+        "normHeight": 0.0406
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-fontfamily",
+        "text": "JetBrains Mono Space Grotesk Serif System Sans Courier"
+      },
+      "data": {
+        "value": "'Space Grotesk', system-ui, sans-serif"
+      },
+      "id": 5,
+      "durationMs": 2190
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-custom-typography",
+      "startMs": 12918,
+      "endMs": 13519,
+      "data": {
+        "slug": "01-custom-typography",
+        "narrative": "Live font-scale and font-family adjustments applied directly to the grid.",
+        "imageRelPath": "screenshots/01-01-custom-typography.png",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 601
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13519,
+      "endMs": 23839,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 2,
+        "text": "Switch the Game Mode to Collapse and click Apply and Play. Now any real three-letter or longer dictionary word, or any letter run, can be cleared for points.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "select",
+      "label": "cfg-mode",
+      "startMs": 14100,
+      "endMs": 16193,
+      "point": {
+        "x": 200,
+        "y": 457.4,
+        "normX": 0.1389,
+        "normY": 0.4574
+      },
+      "box": {
+        "x": 62.4,
+        "y": 437.1,
+        "width": 275.2,
+        "height": 40.6,
+        "normX": 0.0433,
+        "normY": 0.4371,
+        "normWidth": 0.1911,
+        "normHeight": 0.0406
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-mode",
+        "text": "Classic Wordsearch Collapse (endless word-clearing)"
+      },
+      "data": {
+        "value": "collapse"
+      },
+      "id": 8,
+      "durationMs": 2093
+    },
+    {
+      "kind": "click",
+      "label": "btn-apply-play",
+      "startMs": 18313,
+      "endMs": 18972,
+      "point": {
+        "x": 103.9,
+        "y": 265.6,
+        "normX": 0.0722,
+        "normY": 0.2656
+      },
+      "box": {
+        "x": 43.4,
+        "y": 245.5,
+        "width": 121.1,
+        "height": 40.2,
+        "normX": 0.0301,
+        "normY": 0.2455,
+        "normWidth": 0.0841,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-apply-play",
+        "text": "Apply & Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 16619
+      },
+      "id": 9,
+      "durationMs": 659
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-collapse-ready",
+      "startMs": 24301,
+      "endMs": 24793,
+      "data": {
+        "slug": "02-collapse-ready",
+        "narrative": "Collapse mode initialized with score tracker, timer, and interactive board.",
+        "imageRelPath": "screenshots/02-02-collapse-ready.png",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 492
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24815,
+      "endMs": 35055,
+      "durationMs": 10240,
+      "data": {
+        "cueIndex": 3,
+        "text": "Click the first and last letter of a hidden word. Matched tiles flash, vanish, and gravity pulls the remaining letters down while the Markov model refills the top.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "M",
+      "startMs": 26295,
+      "endMs": 26939,
+      "point": {
+        "x": 842,
+        "y": 476,
+        "normX": 0.5847,
+        "normY": 0.476
+      },
+      "box": {
+        "x": 820,
+        "y": 454,
+        "width": 44,
+        "height": 44,
+        "normX": 0.5694,
+        "normY": 0.454,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "td",
+        "text": "M"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24815
+      },
+      "id": 12,
+      "durationMs": 644
+    },
+    {
+      "kind": "click",
+      "label": "W",
+      "startMs": 28607,
+      "endMs": 29486,
+      "point": {
+        "x": 1082,
+        "y": 716,
+        "normX": 0.7514,
+        "normY": 0.716
+      },
+      "box": {
+        "x": 1060,
+        "y": 694,
+        "width": 44,
+        "height": 44,
+        "normX": 0.7361,
+        "normY": 0.694,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "td",
+        "text": "W"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26939
+      },
+      "id": 13,
+      "durationMs": 879
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-first-collapse",
+      "startMs": 35518,
+      "endMs": 35968,
+      "data": {
+        "slug": "03-first-collapse",
+        "narrative": "Cleared \"MEADOW\", dropping tiles downward and refilling from the top.",
+        "imageRelPath": "screenshots/03-03-first-collapse.png",
+        "index": 3
+      },
+      "id": 14,
+      "durationMs": 450
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 35968,
+      "endMs": 43168,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 4,
+        "text": "Every collapse reshapes the board and creates fresh opportunities. Let's clear a couple more words and watch the score climb.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 15
+    },
+    {
+      "kind": "click",
+      "label": "E",
+      "startMs": 38061,
+      "endMs": 38636,
+      "point": {
+        "x": 650,
+        "y": 572,
+        "normX": 0.4514,
+        "normY": 0.572
+      },
+      "box": {
+        "x": 628,
+        "y": 550,
+        "width": 44,
+        "height": 44,
+        "normX": 0.4361,
+        "normY": 0.55,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "td",
+        "text": "E"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36403
+      },
+      "id": 16,
+      "durationMs": 575
+    },
+    {
+      "kind": "click",
+      "label": "E",
+      "startMs": 40226,
+      "endMs": 41137,
+      "point": {
+        "x": 650,
+        "y": 764,
+        "normX": 0.4514,
+        "normY": 0.764
+      },
+      "box": {
+        "x": 628,
+        "y": 742,
+        "width": 44,
+        "height": 44,
+        "normX": 0.4361,
+        "normY": 0.742,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "td",
+        "text": "E"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38636
+      },
+      "id": 17,
+      "durationMs": 911
+    },
+    {
+      "kind": "click",
+      "label": "P",
+      "startMs": 43208,
+      "endMs": 43780,
+      "point": {
+        "x": 890,
+        "y": 284,
+        "normX": 0.6181,
+        "normY": 0.284
+      },
+      "box": {
+        "x": 868,
+        "y": 262,
+        "width": 44,
+        "height": 44,
+        "normX": 0.6028,
+        "normY": 0.262,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "td",
+        "text": "P"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41576
+      },
+      "id": 18,
+      "durationMs": 572
+    },
+    {
+      "kind": "click",
+      "label": "A",
+      "startMs": 45364,
+      "endMs": 46275,
+      "point": {
+        "x": 1082,
+        "y": 284,
+        "normX": 0.7514,
+        "normY": 0.284
+      },
+      "box": {
+        "x": 1060,
+        "y": 262,
+        "width": 44,
+        "height": 44,
+        "normX": 0.7361,
+        "normY": 0.262,
+        "normWidth": 0.0306,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "td",
+        "text": "A"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43780
+      },
+      "id": 19,
+      "durationMs": 911
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-collapse-score",
+      "startMs": 46288,
+      "endMs": 46808,
+      "data": {
+        "slug": "04-collapse-score",
+        "narrative": "Multiple words cleared with updated score and refilled Markov columns.",
+        "imageRelPath": "screenshots/04-04-collapse-score.png",
+        "index": 4
+      },
+      "id": 20,
+      "durationMs": 520
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 46808,
+      "endMs": 58568,
+      "durationMs": 11760,
+      "data": {
+        "cueIndex": 5,
+        "text": "That wraps up our tour of Predictive Markov Wordsearch — custom Markov camouflage, hexagonal lattices, themes, adaptive audio, Play, and Collapse all running locally in your browser.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Predictive Markov Wordsearch",
+      "startMs": 59032,
+      "endMs": 62906,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Predictive Markov Wordsearch",
+        "repoUrl": "https://games.cognotik.com/games/wordsearch/index.html",
+        "installCmd": "npm run serve",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 22,
+      "durationMs": 3874
+    }
+  ]
+}

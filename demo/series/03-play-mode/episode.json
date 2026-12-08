@@ -3,7 +3,7 @@
   "slug": "03-play-mode",
   "title": "Episode 3 — Play Mode: Hunting Hidden Words",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-08T14:36:20.657Z",
+  "generatedAt": "2026-12-08T15:43:21.204Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 49.44,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 3: Interactive Play mode, pause overlay, and victory",
@@ -42,7 +52,7 @@
           "alt": "All target words solved with completion time and confetti celebration."
         }
       ],
-      "durationMs": 11624
+      "durationMs": 49063
     }
   ]
 }

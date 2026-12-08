@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-design-and-camouflage",
+  "title": "Episode 1 — Design Mode & Markov Camouflage",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T15:41:14.937Z",
+  "clockOriginEpochMs": 1796744408232,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 61560,
+    "rawVideoDurationMs": 61040
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 9,
+      "endMs": 2544,
+      "durationMs": 2535,
+      "label": "Design Mode & Markov Camouflage"
+    },
+    "gameplay": {
+      "startMs": 2544,
+      "endMs": 57268,
+      "durationMs": 54724,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 57268,
+      "endMs": 61138,
+      "durationMs": 3870,
+      "label": "Explore Predictive Markov Wordsearch"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Design mode, presets, and Markov camouflage",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 61141,
+        "durationMs": 61252
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Design Mode & Markov Camouflage",
+      "startMs": 9,
+      "endMs": 2544,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Design Mode & Markov Camouflage",
+        "subtitle": "Hide target words inside multi-directional Markov filler that reads like natural language.",
+        "commands": [
+          "Design",
+          "Highlight Targets",
+          "Presets",
+          "Combiners"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2535
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3853,
+      "endMs": 14413,
+      "durationMs": 10560,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Predictive Markov Wordsearch. Instead of random noise, a character-level Markov model fills empty cells so the entire grid reads like plausible language.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-fantasy-camouflage",
+      "startMs": 14884,
+      "endMs": 15440,
+      "data": {
+        "slug": "01-fantasy-camouflage",
+        "narrative": "Initial 15x15 Fantasy wordsearch with Markov-predicted filler letters.",
+        "imageRelPath": "screenshots/01-01-fantasy-camouflage.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 556
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 15440,
+      "endMs": 22720,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let's toggle Highlight placed words to see where the hidden Fantasy targets actually sit inside the language-textured camouflage.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-config",
+      "startMs": 16850,
+      "endMs": 17459,
+      "point": {
+        "x": 166.1,
+        "y": 151.3,
+        "normX": 0.1154,
+        "normY": 0.1513
+      },
+      "box": {
+        "x": 113.5,
+        "y": 134.2,
+        "width": 105.2,
+        "height": 34.4,
+        "normX": 0.0788,
+        "normY": 0.1342,
+        "normWidth": 0.073,
+        "normHeight": 0.0344
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-config",
+        "className": "secondary small-btn",
+        "text": "⚙ Configure"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 15441
+      },
+      "id": 5,
+      "durationMs": 609
+    },
+    {
+      "kind": "click",
+      "label": "cfg-debug",
+      "startMs": 19829,
+      "endMs": 20546,
+      "point": {
+        "x": 72.9,
+        "y": 500.1,
+        "normX": 0.0506,
+        "normY": 0.5001
+      },
+      "box": {
+        "x": 66.4,
+        "y": 493.6,
+        "width": 13,
+        "height": 13,
+        "normX": 0.0461,
+        "normY": 0.4936,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-debug"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 18168
+      },
+      "id": 6,
+      "durationMs": 717
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-highlight-targets",
+      "startMs": 23183,
+      "endMs": 23777,
+      "data": {
+        "slug": "02-highlight-targets",
+        "narrative": "Highlighting placed target words reveals how well they blend into the Markov background.",
+        "imageRelPath": "screenshots/02-02-highlight-targets.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 594
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23777,
+      "endMs": 31537,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 3,
+        "text": "You can switch corpora anytime. Let's pick the Space preset and regenerate to give the filler a completely different linguistic texture.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "select",
+      "label": "cfg-preset",
+      "startMs": 24238,
+      "endMs": 27085,
+      "point": {
+        "x": 200,
+        "y": 499.6,
+        "normX": 0.1389,
+        "normY": 0.4996
+      },
+      "box": {
+        "x": 62.4,
+        "y": 479.3,
+        "width": 275.2,
+        "height": 40.6,
+        "normX": 0.0433,
+        "normY": 0.4793,
+        "normWidth": 0.1911,
+        "normHeight": 0.0406
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-preset",
+        "text": "Science Fantasy Kids Computers Nature Space Ocean Food"
+      },
+      "data": {
+        "value": "space"
+      },
+      "id": 9,
+      "durationMs": 2847
+    },
+    {
+      "kind": "click",
+      "label": "btn-regen",
+      "startMs": 29199,
+      "endMs": 30695,
+      "point": {
+        "x": 218.4,
+        "y": 265.6,
+        "normX": 0.1517,
+        "normY": 0.2656
+      },
+      "box": {
+        "x": 173.3,
+        "y": 245.5,
+        "width": 90.4,
+        "height": 40.2,
+        "normX": 0.1203,
+        "normY": 0.2455,
+        "normWidth": 0.0628,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-regen",
+        "className": "secondary",
+        "text": "Preview"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27546
+      },
+      "id": 10,
+      "durationMs": 1496
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-space-preset",
+      "startMs": 32006,
+      "endMs": 32428,
+      "data": {
+        "slug": "03-space-preset",
+        "narrative": "Switching to the Space preset retrains the Markov model on space-themed text.",
+        "imageRelPath": "screenshots/03-03-space-preset.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 422
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 32428,
+      "endMs": 41628,
+      "durationMs": 9200,
+      "data": {
+        "cueIndex": 4,
+        "text": "For finer difficulty control, adjust the Markov order and switch the multi-directional combiner from vote to product so all eight directions must agree.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "cfg-order",
+      "startMs": 34652,
+      "endMs": 35010,
+      "point": {
+        "x": 200,
+        "y": 735.7,
+        "normX": 0.1389,
+        "normY": 0.7357
+      },
+      "box": {
+        "x": 62.4,
+        "y": 716.4,
+        "width": 275.2,
+        "height": 38.6,
+        "normX": 0.0433,
+        "normY": 0.7164,
+        "normWidth": 0.1911,
+        "normHeight": 0.0386
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-order"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32908
+      },
+      "id": 13,
+      "durationMs": 358
+    },
+    {
+      "kind": "type",
+      "label": "cfg-order",
+      "startMs": 35010,
+      "endMs": 35440,
+      "point": {
+        "x": 200,
+        "y": 735.7,
+        "normX": 0.1389,
+        "normY": 0.7357
+      },
+      "box": {
+        "x": 62.4,
+        "y": 716.4,
+        "width": 275.2,
+        "height": 38.6,
+        "normX": 0.0433,
+        "normY": 0.7164,
+        "normWidth": 0.1911,
+        "normHeight": 0.0386
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-order"
+      },
+      "data": {
+        "text": "4"
+      },
+      "id": 14,
+      "durationMs": 430
+    },
+    {
+      "kind": "select",
+      "label": "cfg-combiner",
+      "startMs": 35440,
+      "endMs": 37607,
+      "point": {
+        "x": 200,
+        "y": 905.6,
+        "normX": 0.1389,
+        "normY": 0.9056
+      },
+      "box": {
+        "x": 62.4,
+        "y": 885.3,
+        "width": 275.2,
+        "height": 40.6,
+        "normX": 0.0433,
+        "normY": 0.8853,
+        "normWidth": 0.1911,
+        "normHeight": 0.0406
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-combiner",
+        "text": "vote product (AND) sum (OR) max"
+      },
+      "data": {
+        "value": "product"
+      },
+      "id": 15,
+      "durationMs": 2167
+    },
+    {
+      "kind": "click",
+      "label": "btn-regen",
+      "startMs": 39778,
+      "endMs": 41053,
+      "point": {
+        "x": 218.4,
+        "y": 265.6,
+        "normX": 0.1517,
+        "normY": 0.2656
+      },
+      "box": {
+        "x": 173.3,
+        "y": 245.5,
+        "width": 90.4,
+        "height": 40.2,
+        "normX": 0.1203,
+        "normY": 0.2455,
+        "normWidth": 0.0628,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-regen",
+        "className": "secondary",
+        "text": "Preview"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38125
+      },
+      "id": 16,
+      "durationMs": 1275
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-order-and-combiner",
+      "startMs": 42097,
+      "endMs": 42568,
+      "data": {
+        "slug": "04-order-and-combiner",
+        "narrative": "Order 4 with the Product (AND) combiner demands plausible language across all eight directions.",
+        "imageRelPath": "screenshots/04-04-order-and-combiner.png",
+        "index": 4
+      },
+      "id": 17,
+      "durationMs": 471
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 42568,
+      "endMs": 49848,
+      "durationMs": 7280,
+      "data": {
+        "cueIndex": 5,
+        "text": "Set a repeatable seed to share an exact puzzle link via the URL, or export the finished grid as plain text.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "click",
+      "label": "cfg-seed",
+      "startMs": 44777,
+      "endMs": 45118,
+      "point": {
+        "x": 200,
+        "y": 699.2,
+        "normX": 0.1389,
+        "normY": 0.6992
+      },
+      "box": {
+        "x": 62.4,
+        "y": 679.9,
+        "width": 275.2,
+        "height": 38.6,
+        "normX": 0.0433,
+        "normY": 0.6799,
+        "normWidth": 0.1911,
+        "normHeight": 0.0386
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43041
+      },
+      "id": 19,
+      "durationMs": 341
+    },
+    {
+      "kind": "type",
+      "label": "cfg-seed",
+      "startMs": 45118,
+      "endMs": 45906,
+      "point": {
+        "x": 200,
+        "y": 699.2,
+        "normX": 0.1389,
+        "normY": 0.6992
+      },
+      "box": {
+        "x": 62.4,
+        "y": 679.9,
+        "width": 275.2,
+        "height": 38.6,
+        "normX": 0.0433,
+        "normY": 0.6799,
+        "normWidth": 0.1911,
+        "normHeight": 0.0386
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-seed"
+      },
+      "data": {
+        "text": "nebula-99"
+      },
+      "id": 20,
+      "durationMs": 788
+    },
+    {
+      "kind": "click",
+      "label": "btn-regen",
+      "startMs": 48141,
+      "endMs": 49519,
+      "point": {
+        "x": 218.4,
+        "y": 265.6,
+        "normX": 0.1517,
+        "normY": 0.2656
+      },
+      "box": {
+        "x": 173.3,
+        "y": 245.5,
+        "width": 90.4,
+        "height": 40.2,
+        "normX": 0.1203,
+        "normY": 0.2455,
+        "normWidth": 0.0628,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-regen",
+        "className": "secondary",
+        "text": "Preview"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46428
+      },
+      "id": 21,
+      "durationMs": 1378
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-seeded-puzzle",
+      "startMs": 50321,
+      "endMs": 50793,
+      "data": {
+        "slug": "05-seeded-puzzle",
+        "narrative": "Seeded configuration persisted directly into the shareable URL.",
+        "imageRelPath": "screenshots/05-05-seeded-puzzle.png",
+        "index": 5
+      },
+      "id": 22,
+      "durationMs": 472
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 50793,
+      "endMs": 56793,
+      "durationMs": 6000,
+      "data": {
+        "cueIndex": 6,
+        "text": "Next up, we will switch to a hexagonal lattice and explore color themes and the adaptive soundtrack.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 23
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Predictive Markov Wordsearch",
+      "startMs": 57268,
+      "endMs": 61138,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Predictive Markov Wordsearch",
+        "repoUrl": "https://games.cognotik.com/games/wordsearch/index.html",
+        "installCmd": "npm run serve",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 24,
+      "durationMs": 3870
+    }
+  ]
+}

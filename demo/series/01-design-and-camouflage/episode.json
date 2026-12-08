@@ -3,7 +3,7 @@
   "slug": "01-design-and-camouflage",
   "title": "Episode 1 — Design Mode & Markov Camouflage",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-08T14:35:49.204Z",
+  "generatedAt": "2026-12-08T15:41:14.939Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 5
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 61.56,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 1: Design mode, presets, and Markov camouflage",
@@ -48,7 +58,7 @@
           "alt": "Seeded configuration persisted directly into the shareable URL."
         }
       ],
-      "durationMs": 26085
+      "durationMs": 61252
     }
   ]
 }

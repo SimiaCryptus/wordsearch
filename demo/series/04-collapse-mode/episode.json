@@ -3,7 +3,7 @@
   "slug": "04-collapse-mode",
   "title": "Episode 4 — Collapse Mode & Live Typography",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-08T14:36:31.887Z",
+  "generatedAt": "2026-12-08T15:44:29.944Z",
   "theme": "mainMenu",
   "stats": {
     "sectionsTotal": 1,
@@ -11,7 +11,17 @@
     "sectionsFailed": 0,
     "screenshots": 4
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 63.36,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
   "sections": [
     {
       "title": "Episode 4: Typography controls and Collapse gravity mode",
@@ -42,7 +52,7 @@
           "alt": "Multiple words cleared with updated score and refilled Markov columns."
         }
       ],
-      "durationMs": 11027
+      "durationMs": 62967
     }
   ]
 }

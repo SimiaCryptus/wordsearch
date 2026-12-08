@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-watch-and-lattices",
+  "title": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T15:42:27.498Z",
+  "clockOriginEpochMs": 1796744475066,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 66960,
+    "rawVideoDurationMs": 66440
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2499,
+      "durationMs": 2497,
+      "label": "Hexagonal Lattices, Themes & Audio"
+    },
+    "gameplay": {
+      "startMs": 2499,
+      "endMs": 62601,
+      "durationMs": 60102,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 62601,
+      "endMs": 66482,
+      "durationMs": 3881,
+      "label": "Explore Predictive Markov Wordsearch"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Hexagonal lattices, ThemeCAD palettes, and Tartlet adaptive audio",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 66483,
+        "durationMs": 66558
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Hexagonal Lattices, Themes & Audio",
+      "startMs": 2,
+      "endMs": 2499,
+      "box": {
+        "x": 166.1,
+        "y": 311,
+        "width": 1107.7,
+        "height": 404.3,
+        "normX": 0.1154,
+        "normY": 0.311,
+        "normWidth": 0.7693,
+        "normHeight": 0.4043
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Hexagonal Lattices, Themes & Audio",
+        "subtitle": "Explore 6-direction honeycomb grids, perceptual OKLCH color themes, and the Tartlet adaptive soundtrack.",
+        "commands": [
+          "Hexagonal Lattice",
+          "Apply & Play",
+          "Theme Picker",
+          "Synth Drawer"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2497
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3300,
+      "endMs": 12900,
+      "durationMs": 9600,
+      "data": {
+        "cueIndex": 1,
+        "text": "Beyond classic square grids, Markov Wordsearch supports hexagonal honeycomb lattices, perceptual color themes, and an adaptive procedural soundtrack.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-square-baseline",
+      "startMs": 13371,
+      "endMs": 13783,
+      "data": {
+        "slug": "01-square-baseline",
+        "narrative": "Initial 11x11 Science wordsearch on the default square 8-direction lattice.",
+        "imageRelPath": "screenshots/01-01-square-baseline.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 412
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13783,
+      "endMs": 22343,
+      "durationMs": 8560,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open Configure and switch the lattice from square to hexagonal. Six staggered directions give the puzzle a completely different visual rhythm.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "btn-config",
+      "startMs": 15281,
+      "endMs": 15849,
+      "point": {
+        "x": 166.1,
+        "y": 151.3,
+        "normX": 0.1154,
+        "normY": 0.1513
+      },
+      "box": {
+        "x": 113.5,
+        "y": 134.2,
+        "width": 105.2,
+        "height": 34.4,
+        "normX": 0.0788,
+        "normY": 0.1342,
+        "normWidth": 0.073,
+        "normHeight": 0.0344
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-config",
+        "className": "secondary small-btn",
+        "text": "⚙ Configure"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13783
+      },
+      "id": 5,
+      "durationMs": 568
+    },
+    {
+      "kind": "select",
+      "label": "cfg-lattice",
+      "startMs": 16464,
+      "endMs": 18709,
+      "point": {
+        "x": 200,
+        "y": 786.2,
+        "normX": 0.1389,
+        "normY": 0.7862
+      },
+      "box": {
+        "x": 62.4,
+        "y": 765.9,
+        "width": 275.2,
+        "height": 40.6,
+        "normX": 0.0433,
+        "normY": 0.7659,
+        "normWidth": 0.1911,
+        "normHeight": 0.0406
+      },
+      "target": {
+        "tag": "select",
+        "id": "cfg-lattice",
+        "text": "square (8-dir) hexagonal (6-dir)"
+      },
+      "data": {
+        "value": "hex"
+      },
+      "id": 6,
+      "durationMs": 2245
+    },
+    {
+      "kind": "click",
+      "label": "cfg-debug",
+      "startMs": 20879,
+      "endMs": 21383,
+      "point": {
+        "x": 72.9,
+        "y": 500.4,
+        "normX": 0.0506,
+        "normY": 0.5004
+      },
+      "box": {
+        "x": 66.4,
+        "y": 493.9,
+        "width": 13,
+        "height": 13,
+        "normX": 0.0461,
+        "normY": 0.4939,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-debug"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 19175
+      },
+      "id": 7,
+      "durationMs": 504
+    },
+    {
+      "kind": "click",
+      "label": "btn-regen",
+      "startMs": 23533,
+      "endMs": 24453,
+      "point": {
+        "x": 218.4,
+        "y": 265.6,
+        "normX": 0.1517,
+        "normY": 0.2656
+      },
+      "box": {
+        "x": 173.3,
+        "y": 245.5,
+        "width": 90.4,
+        "height": 40.2,
+        "normX": 0.1203,
+        "normY": 0.2455,
+        "normWidth": 0.0628,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-regen",
+        "className": "secondary",
+        "text": "Preview"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21806
+      },
+      "id": 8,
+      "durationMs": 920
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-hex-lattice-preview",
+      "startMs": 24466,
+      "endMs": 24884,
+      "data": {
+        "slug": "02-hex-lattice-preview",
+        "narrative": "Hexagonal 6-direction lattice preview with highlighted placed target words.",
+        "imageRelPath": "screenshots/02-02-hex-lattice-preview.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 418
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24884,
+      "endMs": 32644,
+      "durationMs": 7760,
+      "data": {
+        "cueIndex": 3,
+        "text": "Click Apply and Play to jump straight into the live hexagonal board, where words wind across honeycomb rows and diagonals.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "click",
+      "label": "cfg-debug",
+      "startMs": 27048,
+      "endMs": 27584,
+      "point": {
+        "x": 72.9,
+        "y": 500.4,
+        "normX": 0.0506,
+        "normY": 0.5004
+      },
+      "box": {
+        "x": 66.4,
+        "y": 493.9,
+        "width": 13,
+        "height": 13,
+        "normX": 0.0461,
+        "normY": 0.4939,
+        "normWidth": 0.009,
+        "normHeight": 0.013
+      },
+      "target": {
+        "tag": "input",
+        "id": "cfg-debug"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 25365
+      },
+      "id": 11,
+      "durationMs": 536
+    },
+    {
+      "kind": "click",
+      "label": "btn-apply-play",
+      "startMs": 29705,
+      "endMs": 30834,
+      "point": {
+        "x": 103.9,
+        "y": 265.6,
+        "normX": 0.0722,
+        "normY": 0.2656
+      },
+      "box": {
+        "x": 43.4,
+        "y": 245.5,
+        "width": 121.1,
+        "height": 40.2,
+        "normX": 0.0301,
+        "normY": 0.2455,
+        "normWidth": 0.0841,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-apply-play",
+        "text": "Apply & Play"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 28057
+      },
+      "id": 12,
+      "durationMs": 1129
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-hex-play-ready",
+      "startMs": 33105,
+      "endMs": 33500,
+      "data": {
+        "slug": "03-hex-play-ready",
+        "narrative": "Live hexagonal honeycomb board ready to play.",
+        "imageRelPath": "screenshots/03-03-hex-play-ready.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 395
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 33500,
+      "endMs": 43260,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 4,
+        "text": "The Theme menu switches between perceptual OKLCH palettes — from warm Terracotta light mode to High Contrast — and remembers your pick automatically.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "Theme",
+      "startMs": 34932,
+      "endMs": 35497,
+      "point": {
+        "x": 255,
+        "y": 106.9,
+        "normX": 0.1771,
+        "normY": 0.1069
+      },
+      "box": {
+        "x": 213.7,
+        "y": 86.8,
+        "width": 82.6,
+        "height": 40.2,
+        "normX": 0.1484,
+        "normY": 0.0868,
+        "normWidth": 0.0573,
+        "normHeight": 0.0402
+      },
+      "target": {
+        "tag": "summary",
+        "className": "secondary small-btn",
+        "text": "Theme"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33500
+      },
+      "id": 15,
+      "durationMs": 565
+    },
+    {
+      "kind": "click",
+      "label": "Quest Log",
+      "startMs": 37001,
+      "endMs": 37737,
+      "point": {
+        "x": 290.2,
+        "y": 388.2,
+        "normX": 0.2015,
+        "normY": 0.3882
+      },
+      "box": {
+        "x": 221.1,
+        "y": 371,
+        "width": 180.2,
+        "height": 34.4,
+        "normX": 0.1535,
+        "normY": 0.371,
+        "normWidth": 0.1252,
+        "normHeight": 0.0344
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "text": "Quest Log"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 35497
+      },
+      "id": 16,
+      "durationMs": 736
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-terracotta-theme",
+      "startMs": 43722,
+      "endMs": 44306,
+      "data": {
+        "slug": "04-terracotta-theme",
+        "narrative": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
+        "imageRelPath": "screenshots/04-04-terracotta-theme.png",
+        "index": 4
+      },
+      "id": 17,
+      "durationMs": 584
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44306,
+      "endMs": 52626,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 5,
+        "text": "Click Synth to inspect the Tartlet adaptive soundtrack, whose filter cutoff and tension morph live as you find words and build streaks.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "click",
+      "label": "btn-audio-drawer",
+      "startMs": 45806,
+      "endMs": 46475,
+      "point": {
+        "x": 174.9,
+        "y": 106.9,
+        "normX": 0.1214,
+        "normY": 0.1069
+      },
+      "box": {
+        "x": 143.2,
+        "y": 89.7,
+        "width": 63.3,
+        "height": 34.4,
+        "normX": 0.0994,
+        "normY": 0.0897,
+        "normWidth": 0.044,
+        "normHeight": 0.0344
+      },
+      "target": {
+        "tag": "button",
+        "id": "btn-audio-drawer",
+        "className": "secondary small-btn",
+        "text": "Synth"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44306
+      },
+      "id": 19,
+      "durationMs": 669
+    },
+    {
+      "kind": "screenshot",
+      "label": "05-tartlet-synth-drawer",
+      "startMs": 53090,
+      "endMs": 53655,
+      "data": {
+        "slug": "05-tartlet-synth-drawer",
+        "narrative": "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle.",
+        "imageRelPath": "screenshots/05-05-tartlet-synth-drawer.png",
+        "index": 5
+      },
+      "id": 20,
+      "durationMs": 565
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 53655,
+      "endMs": 62135,
+      "durationMs": 8480,
+      "data": {
+        "cueIndex": 6,
+        "text": "Whether on square or hexagonal grids, every filler letter negotiates with all of its neighbors while the theme and soundtrack respond to your play.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Predictive Markov Wordsearch",
+      "startMs": 62601,
+      "endMs": 66482,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Predictive Markov Wordsearch",
+        "repoUrl": "https://games.cognotik.com/games/wordsearch/index.html",
+        "installCmd": "npm run serve",
+        "theme": "questLog",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 22,
+      "durationMs": 3881
+    }
+  ]
+}
