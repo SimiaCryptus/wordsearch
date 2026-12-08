@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-collapse-mode",
+  "title": "Episode 4 — Collapse Mode & Live Typography",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T14:36:31.887Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 4: Typography controls and Collapse gravity mode",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Live font-scale and font-family adjustments applied directly to the grid.",
+          "imageRelPath": "screenshots/01-01-custom-typography.png",
+          "alt": "Live font-scale and font-family adjustments applied directly to the grid."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Collapse mode initialized with score tracker, timer, and interactive board.",
+          "imageRelPath": "screenshots/02-02-collapse-ready.png",
+          "alt": "Collapse mode initialized with score tracker, timer, and interactive board."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cleared \"MEADOW\", dropping tiles downward and refilling from the top.",
+          "imageRelPath": "screenshots/03-03-first-collapse.png",
+          "alt": "Cleared \"MEADOW\", dropping tiles downward and refilling from the top."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Multiple words cleared with updated score and refilled Markov columns.",
+          "imageRelPath": "screenshots/04-04-collapse-score.png",
+          "alt": "Multiple words cleared with updated score and refilled Markov columns."
+        }
+      ],
+      "durationMs": 11027
+    }
+  ]
+}

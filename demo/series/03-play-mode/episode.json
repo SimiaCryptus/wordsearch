@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-play-mode",
+  "title": "Episode 3 — Play Mode: Hunting Hidden Words",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T14:36:20.657Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 3: Interactive Play mode, pause overlay, and victory",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Streamlined Play mode with live timer and target word pills.",
+          "imageRelPath": "screenshots/01-01-play-board.png",
+          "alt": "Streamlined Play mode with live timer and target word pills."
+        },
+        {
+          "kind": "screenshot",
+          "text": "First target word (JELLYFISH) highlighted in green and crossed off.",
+          "imageRelPath": "screenshots/02-02-first-word-found.png",
+          "alt": "First target word (JELLYFISH) highlighted in green and crossed off."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pausing obscures the board to prevent peeking while the timer is stopped.",
+          "imageRelPath": "screenshots/03-03-pause-overlay.png",
+          "alt": "Pausing obscures the board to prevent peeking while the timer is stopped."
+        },
+        {
+          "kind": "screenshot",
+          "text": "All target words solved with completion time and confetti celebration.",
+          "imageRelPath": "screenshots/04-04-victory-confetti.png",
+          "alt": "All target words solved with completion time and confetti celebration."
+        }
+      ],
+      "durationMs": 11624
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+/* Point-CAD theme — 16 colours, themes: mainMenu, newGame, hardcoreMode, synthwave, hydroZone, jungleBiome, questLog, powerUp */
+:root {
+  --color-canvas: oklch(21% 0.08 274);
+  --color-brand: oklch(72.433% 0.15662 292);
+  --color-brand-hover: oklch(77.889% 0.12278 292);
+  --color-surface-1: oklch(27% 0.08 284);
+  --color-surface-2: oklch(33% 0.08 294);
+  --color-text: oklch(92.595% 0.03554 275);
+  --color-text-muted: oklch(80% 0.04 275);
+  --color-border: oklch(68% 0.1 292);
+  --color-link: oklch(72.288% 0.15749 292);
+  --color-accent: oklch(72.433% 0.15 107);
+  --color-on-accent: oklch(21% 0.08 274);
+  --color-player: oklch(84.222% 0.08537 292);
+  --color-bonus: oklch(72.433% 0.15 352);
+  --color-danger: oklch(72.433% 0.15236 25);
+  --color-warning: oklch(72.433% 0.14007 82);
+  --color-success: oklch(72.433% 0.14301 152);
+}
+[data-theme="mainMenu"] {
+  --color-canvas: oklch(21% 0.08 274);
+  --color-brand: oklch(72.433% 0.15662 292);
+  --color-brand-hover: oklch(77.889% 0.12278 292);
+  --color-surface-1: oklch(27% 0.08 284);
+  --color-surface-2: oklch(33% 0.08 294);
+  --color-text: oklch(92.595% 0.03554 275);
+  --color-text-muted: oklch(80% 0.04 275);
+  --color-border: oklch(68% 0.1 292);
+  --color-link: oklch(72.288% 0.15749 292);
+  --color-accent: oklch(72.433% 0.15 107);
+  --color-on-accent: oklch(21% 0.08 274);
+  --color-player: oklch(84.222% 0.08537 292);
+  --color-bonus: oklch(72.433% 0.15 352);
+  --color-danger: oklch(72.433% 0.15236 25);
+  --color-warning: oklch(72.433% 0.14007 82);
+  --color-success: oklch(72.433% 0.14301 152);
+}
+.theme-mainMenu {
+  --color-canvas: oklch(21% 0.08 274);
+  --color-brand: oklch(72.433% 0.15662 292);
+  --color-brand-hover: oklch(77.889% 0.12278 292);
+  --color-surface-1: oklch(27% 0.08 284);
+  --color-surface-2: oklch(33% 0.08 294);
+  --color-text: oklch(92.595% 0.03554 275);
+  --color-text-muted: oklch(80% 0.04 275);
+  --color-border: oklch(68% 0.1 292);
+  --color-link: oklch(72.288% 0.15749 292);
+  --color-accent: oklch(72.433% 0.15 107);
+  --color-on-accent: oklch(21% 0.08 274);
+  --color-player: oklch(84.222% 0.08537 292);
+  --color-bonus: oklch(72.433% 0.15 352);
+  --color-danger: oklch(72.433% 0.15236 25);
+  --color-warning: oklch(72.433% 0.14007 82);
+  --color-success: oklch(72.433% 0.14301 152);
+}
+[data-theme="newGame"] {
+  --color-canvas: oklch(96% 0.015 250);
+  --color-brand: oklch(51.161% 0.15557 252);
+  --color-brand-hover: oklch(46.161% 0.13029 252);
+  --color-surface-1: oklch(91% 0.015 260);
+  --color-surface-2: oklch(86% 0.015 270);
+  --color-text: oklch(22% 0.02 255);
+  --color-text-muted: oklch(44% 0.02 255);
+  --color-border: oklch(52% 0.1 252);
+  --color-link: oklch(51.342% 0.15384 252);
+  --color-accent: oklch(52.483% 0.11737 67);
+  --color-on-accent: oklch(96% 0.015 250);
+  --color-player: oklch(28.887% 0.09534 252);
+  --color-bonus: oklch(51.161% 0.13 312);
+  --color-danger: oklch(51.161% 0.15 25);
+  --color-warning: oklch(53.376% 0.112 82);
+  --color-success: oklch(51.677% 0.13631 152);
+}
+.theme-newGame {
+  --color-canvas: oklch(96% 0.015 250);
+  --color-brand: oklch(51.161% 0.15557 252);
+  --color-brand-hover: oklch(46.161% 0.13029 252);
+  --color-surface-1: oklch(91% 0.015 260);
+  --color-surface-2: oklch(86% 0.015 270);
+  --color-text: oklch(22% 0.02 255);
+  --color-text-muted: oklch(44% 0.02 255);
+  --color-border: oklch(52% 0.1 252);
+  --color-link: oklch(51.342% 0.15384 252);
+  --color-accent: oklch(52.483% 0.11737 67);
+  --color-on-accent: oklch(96% 0.015 250);
+  --color-player: oklch(28.887% 0.09534 252);
+  --color-bonus: oklch(51.161% 0.13 312);
+  --color-danger: oklch(51.161% 0.15 25);
+  --color-warning: oklch(53.376% 0.112 82);
+  --color-success: oklch(51.677% 0.13631 152);
+}
+[data-theme="hardcoreMode"] {
+  --color-canvas: oklch(10% 0.005 260);
+  --color-brand: oklch(81.295% 0.16014 95);
+  --color-brand-hover: oklch(87.295% 0.13004 95);
+  --color-surface-1: oklch(16% 0.005 270);
+  --color-surface-2: oklch(22% 0.005 280);
+  --color-text: oklch(98% 0.005 260);
+  --color-text-muted: oklch(86% 0.005 260);
+  --color-border: oklch(78% 0.1 95);
+  --color-link: oklch(81.295% 0.16025 95);
+  --color-accent: oklch(75.591% 0.1245 270);
+  --color-on-accent: oklch(10% 0.005 260);
+  --color-player: oklch(93.884% 0.09733 95);
+  --color-bonus: oklch(81.295% 0.15 155);
+  --color-danger: oklch(76.554% 0.13894 25);
+  --color-warning: oklch(81.295% 0.14047 82);
+  --color-success: oklch(81.295% 0.14301 152);
+}
+.theme-hardcoreMode {
+  --color-canvas: oklch(10% 0.005 260);
+  --color-brand: oklch(81.295% 0.16014 95);
+  --color-brand-hover: oklch(87.295% 0.13004 95);
+  --color-surface-1: oklch(16% 0.005 270);
+  --color-surface-2: oklch(22% 0.005 280);
+  --color-text: oklch(98% 0.005 260);
+  --color-text-muted: oklch(86% 0.005 260);
+  --color-border: oklch(78% 0.1 95);
+  --color-link: oklch(81.295% 0.16025 95);
+  --color-accent: oklch(75.591% 0.1245 270);
+  --color-on-accent: oklch(10% 0.005 260);
+  --color-player: oklch(93.884% 0.09733 95);
+  --color-bonus: oklch(81.295% 0.15 155);
+  --color-danger: oklch(76.554% 0.13894 25);
+  --color-warning: oklch(81.295% 0.14047 82);
+  --color-success: oklch(81.295% 0.14301 152);
+}
+[data-theme="synthwave"] {
+  --color-canvas: oklch(27% 0.12 305);
+  --color-brand: oklch(77.189% 0.16019 340);
+  --color-brand-hover: oklch(83.02% 0.12816 340);
+  --color-surface-1: oklch(33% 0.12 315);
+  --color-surface-2: oklch(39% 0.12 325);
+  --color-text: oklch(94% 0.04 315);
+  --color-text-muted: oklch(80% 0.04 315);
+  --color-border: oklch(68% 0.1 340);
+  --color-link: oklch(77.189% 0.16072 340);
+  --color-accent: oklch(77.189% 0.15 155);
+  --color-on-accent: oklch(27% 0.12 305);
+  --color-player: oklch(87.221% 0.09243 340);
+  --color-bonus: oklch(76.086% 0.14762 40);
+  --color-danger: oklch(75.426% 0.14733 25);
+  --color-warning: oklch(77.189% 0.14007 82);
+  --color-success: oklch(77.189% 0.14301 152);
+}
+.theme-synthwave {
+  --color-canvas: oklch(27% 0.12 305);
+  --color-brand: oklch(77.189% 0.16019 340);
+  --color-brand-hover: oklch(83.02% 0.12816 340);
+  --color-surface-1: oklch(33% 0.12 315);
+  --color-surface-2: oklch(39% 0.12 325);
+  --color-text: oklch(94% 0.04 315);
+  --color-text-muted: oklch(80% 0.04 315);
+  --color-border: oklch(68% 0.1 340);
+  --color-link: oklch(77.189% 0.16072 340);
+  --color-accent: oklch(77.189% 0.15 155);
+  --color-on-accent: oklch(27% 0.12 305);
+  --color-player: oklch(87.221% 0.09243 340);
+  --color-bonus: oklch(76.086% 0.14762 40);
+  --color-danger: oklch(75.426% 0.14733 25);
+  --color-warning: oklch(77.189% 0.14007 82);
+  --color-success: oklch(77.189% 0.14301 152);
+}
+[data-theme="hydroZone"] {
+  --color-canvas: oklch(28.007% 0.12998 262);
+  --color-brand: oklch(77.508% 0.16 78);
+  --color-brand-hover: oklch(83.508% 0.13065 78);
+  --color-surface-1: oklch(34.007% 0.12998 272);
+  --color-surface-2: oklch(40.007% 0.12998 282);
+  --color-text: oklch(94% 0.04 220);
+  --color-text-muted: oklch(80% 0.04 220);
+  --color-border: oklch(68% 0.1 78);
+  --color-link: oklch(77.508% 0.16 78);
+  --color-accent: oklch(74.129% 0.13678 253);
+  --color-on-accent: oklch(28.006% 0.12992 262);
+  --color-player: oklch(89.503% 0.09406 78);
+  --color-bonus: oklch(77.508% 0.15 138);
+  --color-danger: oklch(75.497% 0.14679 25);
+  --color-warning: oklch(77.508% 0.14007 82);
+  --color-success: oklch(77.508% 0.14301 152);
+}
+.theme-hydroZone {
+  --color-canvas: oklch(28.007% 0.12998 262);
+  --color-brand: oklch(77.508% 0.16 78);
+  --color-brand-hover: oklch(83.508% 0.13065 78);
+  --color-surface-1: oklch(34.007% 0.12998 272);
+  --color-surface-2: oklch(40.007% 0.12998 282);
+  --color-text: oklch(94% 0.04 220);
+  --color-text-muted: oklch(80% 0.04 220);
+  --color-border: oklch(68% 0.1 78);
+  --color-link: oklch(77.508% 0.16 78);
+  --color-accent: oklch(74.129% 0.13678 253);
+  --color-on-accent: oklch(28.006% 0.12992 262);
+  --color-player: oklch(89.503% 0.09406 78);
+  --color-bonus: oklch(77.508% 0.15 138);
+  --color-danger: oklch(75.497% 0.14679 25);
+  --color-warning: oklch(77.508% 0.14007 82);
+  --color-success: oklch(77.508% 0.14301 152);
+}
+[data-theme="jungleBiome"] {
+  --color-canvas: oklch(28.159% 0.07141 165);
+  --color-brand: oklch(78.658% 0.16 128);
+  --color-brand-hover: oklch(84.658% 0.13 128);
+  --color-surface-1: oklch(34.217% 0.06523 175);
+  --color-surface-2: oklch(40.221% 0.0709 185);
+  --color-text: oklch(94% 0.04 145);
+  --color-text-muted: oklch(80% 0.04 145);
+  --color-border: oklch(68% 0.1 128);
+  --color-link: oklch(78.658% 0.16 128);
+  --color-accent: oklch(76.72% 0.14532 303);
+  --color-on-accent: oklch(27.678% 0.06569 165);
+  --color-player: oklch(93% 0.1 128);
+  --color-bonus: oklch(79.469% 0.13827 188);
+  --color-danger: oklch(75.777% 0.1447 25);
+  --color-warning: oklch(78.658% 0.14007 82);
+  --color-success: oklch(78.658% 0.14301 152);
+}
+.theme-jungleBiome {
+  --color-canvas: oklch(28.159% 0.07141 165);
+  --color-brand: oklch(78.658% 0.16 128);
+  --color-brand-hover: oklch(84.658% 0.13 128);
+  --color-surface-1: oklch(34.217% 0.06523 175);
+  --color-surface-2: oklch(40.221% 0.0709 185);
+  --color-text: oklch(94% 0.04 145);
+  --color-text-muted: oklch(80% 0.04 145);
+  --color-border: oklch(68% 0.1 128);
+  --color-link: oklch(78.658% 0.16 128);
+  --color-accent: oklch(76.72% 0.14532 303);
+  --color-on-accent: oklch(27.678% 0.06569 165);
+  --color-player: oklch(93% 0.1 128);
+  --color-bonus: oklch(79.469% 0.13827 188);
+  --color-danger: oklch(75.777% 0.1447 25);
+  --color-warning: oklch(78.658% 0.14007 82);
+  --color-success: oklch(78.658% 0.14301 152);
+}
+[data-theme="questLog"] {
+  --color-canvas: oklch(93.185% 0.045 64);
+  --color-brand: oklch(50.6% 0.16 28);
+  --color-brand-hover: oklch(45.599% 0.13 28);
+  --color-surface-1: oklch(88.184% 0.045 74);
+  --color-surface-2: oklch(83.184% 0.045 84);
+  --color-text: oklch(22% 0.03 45);
+  --color-text-muted: oklch(42% 0.03 45);
+  --color-border: oklch(50% 0.1 28);
+  --color-link: oklch(50.599% 0.16 28);
+  --color-accent: oklch(50.917% 0.09023 203);
+  --color-on-accent: oklch(93.185% 0.045 64);
+  --color-player: oklch(28% 0.1 28);
+  --color-bonus: oklch(52.018% 0.10803 88);
+  --color-danger: oklch(50.599% 0.15 25);
+  --color-warning: oklch(52.184% 0.10975 82);
+  --color-success: oklch(50.401% 0.13405 152);
+}
+.theme-questLog {
+  --color-canvas: oklch(93.185% 0.045 64);
+  --color-brand: oklch(50.6% 0.16 28);
+  --color-brand-hover: oklch(45.599% 0.13 28);
+  --color-surface-1: oklch(88.184% 0.045 74);
+  --color-surface-2: oklch(83.184% 0.045 84);
+  --color-text: oklch(22% 0.03 45);
+  --color-text-muted: oklch(42% 0.03 45);
+  --color-border: oklch(50% 0.1 28);
+  --color-link: oklch(50.599% 0.16 28);
+  --color-accent: oklch(50.917% 0.09023 203);
+  --color-on-accent: oklch(93.185% 0.045 64);
+  --color-player: oklch(28% 0.1 28);
+  --color-bonus: oklch(52.018% 0.10803 88);
+  --color-danger: oklch(50.599% 0.15 25);
+  --color-warning: oklch(52.184% 0.10975 82);
+  --color-success: oklch(50.401% 0.13405 152);
+}
+[data-theme="powerUp"] {
+  --color-canvas: oklch(93.191% 0.042 132);
+  --color-brand: oklch(50.136% 0.13433 152);
+  --color-brand-hover: oklch(45.306% 0.11979 152);
+  --color-surface-1: oklch(88.236% 0.04201 142);
+  --color-surface-2: oklch(83.236% 0.042 152);
+  --color-text: oklch(22% 0.03 140);
+  --color-text-muted: oklch(42% 0.03 140);
+  --color-border: oklch(50% 0.1 152);
+  --color-link: oklch(50.074% 0.13193 152);
+  --color-accent: oklch(50.136% 0.13 327);
+  --color-on-accent: oklch(93% 0.042 132);
+  --color-player: oklch(30.141% 0.0903 152);
+  --color-bonus: oklch(50.136% 0.07811 212);
+  --color-danger: oklch(50.136% 0.15 25);
+  --color-warning: oklch(52.47% 0.11041 82);
+  --color-success: oklch(50.538% 0.13326 152);
+}
+.theme-powerUp {
+  --color-canvas: oklch(93.191% 0.042 132);
+  --color-brand: oklch(50.136% 0.13433 152);
+  --color-brand-hover: oklch(45.306% 0.11979 152);
+  --color-surface-1: oklch(88.236% 0.04201 142);
+  --color-surface-2: oklch(83.236% 0.042 152);
+  --color-text: oklch(22% 0.03 140);
+  --color-text-muted: oklch(42% 0.03 140);
+  --color-border: oklch(50% 0.1 152);
+  --color-link: oklch(50.074% 0.13193 152);
+  --color-accent: oklch(50.136% 0.13 327);
+  --color-on-accent: oklch(93% 0.042 132);
+  --color-player: oklch(30.141% 0.0903 152);
+  --color-bonus: oklch(50.136% 0.07811 212);
+  --color-danger: oklch(50.136% 0.15 25);
+  --color-warning: oklch(52.47% 0.11041 82);
+  --color-success: oklch(50.538% 0.13326 152);
+}

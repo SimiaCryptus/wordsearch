@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-design-and-camouflage",
+  "title": "Episode 1 — Design Mode & Markov Camouflage",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T14:35:49.204Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 1: Design mode, presets, and Markov camouflage",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Initial 15x15 Fantasy wordsearch with Markov-predicted filler letters.",
+          "imageRelPath": "screenshots/01-01-fantasy-camouflage.png",
+          "alt": "Initial 15x15 Fantasy wordsearch with Markov-predicted filler letters."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Highlighting placed target words reveals how well they blend into the Markov background.",
+          "imageRelPath": "screenshots/02-02-highlight-targets.png",
+          "alt": "Highlighting placed target words reveals how well they blend into the Markov background."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Switching to the Space preset retrains the Markov model on space-themed text.",
+          "imageRelPath": "screenshots/03-03-space-preset.png",
+          "alt": "Switching to the Space preset retrains the Markov model on space-themed text."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Order 4 with the Product (AND) combiner demands plausible language across all eight directions.",
+          "imageRelPath": "screenshots/04-04-order-and-combiner.png",
+          "alt": "Order 4 with the Product (AND) combiner demands plausible language across all eight directions."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Seeded configuration persisted directly into the shareable URL.",
+          "imageRelPath": "screenshots/05-05-seeded-puzzle.png",
+          "alt": "Seeded configuration persisted directly into the shareable URL."
+        }
+      ],
+      "durationMs": 26085
+    }
+  ]
+}

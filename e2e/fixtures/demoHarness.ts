@@ -1,50 +1,47 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import type { Page } from "@playwright/test";
-import { DemoReport } from "../demoReport";
-import { DemoNarrator } from "../narrator";
-import { createSplashHelpers } from "./splash";
-import { demoClick, demoSelect, demoType, installDemoCursor } from "./uiMotion";
+import type { Locator, Page } from "@playwright/test";
+import {
+  createDemoHarness,
+  DEFAULT_MIME_TYPES,
+  demoClick,
+  demoClickCanvas,
+  demoClickPoint,
+  demoDragCanvas,
+  demoHoverPoint,
+  demoPressKey,
+  demoSelect,
+  demoSetRange as kitDemoSetRange,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+  type StaticServer,
+} from "@cognotik/e2e-demo-kit";
 
-export { demoClick, demoSelect, demoType, installDemoCursor };
-
-const PROJECT_NAME = "Predictive Markov Wordsearch";
-const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
-export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
-export const SERIES_DIR = path.join(DEMO_ROOT, "series");
-const TOKENS_CSS_PATH: string | undefined = undefined;
-
-const splash = createSplashHelpers({
-  brandLabel: "Predictive Markov Wordsearch",
-  repoUrl: "https://games.cognotik.com/games/wordsearch/index.html",
-  installCmd: "npm run serve",
-  tokensCssPath: TOKENS_CSS_PATH,
-});
-
-export const { showIntroSplash, showOutroSplash } = splash;
-
-const MIME_TYPES: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "application/javascript; charset=utf-8",
-  ".mjs": "application/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".webmanifest": "application/manifest+json; charset=utf-8",
-  ".txt": "text/plain; charset=utf-8",
-  ".tartlet": "text/plain; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".ico": "image/x-icon",
-  ".woff2": "font/woff2",
+export {
+  demoClick,
+  demoClickCanvas,
+  demoClickPoint,
+  demoDragCanvas,
+  demoHoverPoint,
+  demoPressKey,
+  demoSelect,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
 };
 
-interface LocalServer {
-  url: string;
-  stop: () => Promise<void>;
-}
+const E2E_ROOT = path.resolve(import.meta.dirname, "..");
+const REPO_ROOT = path.resolve(E2E_ROOT, "..");
 
-async function startWordsearchServer(): Promise<LocalServer> {
+const MIME_TYPES: Record<string, string> = {
+  ...DEFAULT_MIME_TYPES,
+  ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".tartlet": "text/plain; charset=utf-8",
+};
+
+async function startWordsearchServer(): Promise<StaticServer> {
   const server = http.createServer((req, res) => {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] || "/");
@@ -97,6 +94,7 @@ async function startWordsearchServer(): Promise<LocalServer> {
   const url = `http://127.0.0.1:${addr.port}/`;
   return {
     url,
+    port: addr.port,
     stop: () =>
       new Promise<void>((resolve, reject) => {
         server.close((err) => (err ? reject(err) : resolve()));
@@ -104,72 +102,28 @@ async function startWordsearchServer(): Promise<LocalServer> {
   };
 }
 
-export interface EpisodeContext {
-  slug: string;
-  title: string;
-  appUrl: string;
-  demo: DemoReport;
-  narrator: DemoNarrator;
-  stopAll: (passed: boolean, rawVideoPath?: string) => Promise<void>;
-}
+export const harness = createDemoHarness({
+  projectName: "Predictive Markov Wordsearch",
+  brandLabel: "Predictive Markov Wordsearch",
+  repoRoot: REPO_ROOT,
+  repoUrl: "https://games.cognotik.com/games/wordsearch/index.html",
+  installCmd: "npm run serve",
+  tokensCssPath: path.join(REPO_ROOT, "tokens.css"),
+  defaultTheme: "mainMenu",
+  startServer: startWordsearchServer,
+});
 
-export async function setupEpisode(options: {
-  slug: string;
-  title: string;
-  narrationLines: readonly string[];
-}): Promise<EpisodeContext> {
-  const episodeDir = path.join(SERIES_DIR, options.slug);
-  const demo = new DemoReport({
-    demoDir: episodeDir,
-    demoRoot: DEMO_ROOT,
-    title: options.title,
-    projectName: PROJECT_NAME,
-    tokensCssPath: TOKENS_CSS_PATH,
-  });
-  const narrator = new DemoNarrator();
+export const {
+  DEMO_ROOT,
+  SERIES_DIR,
+  setupEpisode,
+  defineEpisode,
+  showIntroSplash,
+  showOutroSplash,
+  buildSeriesIndex,
+} = harness;
 
-  demo.init();
-  await narrator.prerender(options.narrationLines);
-
-  if (process.env.DEMO_THEME?.trim()) {
-    demo.setTheme(process.env.DEMO_THEME.trim());
-  } else {
-    demo.setTheme("dark");
-  }
-
-  const server = await startWordsearchServer();
-
-  return {
-    slug: options.slug,
-    title: options.title,
-    appUrl: server.url,
-    demo,
-    narrator,
-    stopAll: async (passed: boolean, rawVideoPath?: string) => {
-      try {
-        if (passed && narrator.enabled && rawVideoPath) {
-          const composed = narrator.composeVideo(
-            rawVideoPath,
-            demo.demoDir,
-            "video",
-          );
-          demo.setVideo({
-            videoRelPath: path.basename(composed.videoPath),
-            srtRelPath: path.basename(composed.srtPath),
-            vttRelPath: path.basename(composed.vttPath),
-            ttsProvider: composed.provider,
-            durationSec: composed.durationSec,
-            cueCount: composed.cueCount,
-          });
-        }
-      } finally {
-        narrator.cleanup();
-        demo.write();
-        await server.stop();
-      }
-    },
-  };
-}
+// --- Game-specific helpers ---
 
 /** Wait until the wordsearch table has rendered its cells and settled layout. */
 export async function waitForGridReady(page: Page): Promise<void> {
@@ -210,30 +164,13 @@ export async function demoClickCell(
 /** Set a range input smoothly and dispatch `input` + `change` events. */
 export async function demoSetRange(
   page: Page,
-  selector: string,
-  value: number,
+  target: string | Locator,
+  value: number | string,
   paced: boolean,
   postDelayMs = 450,
 ): Promise<void> {
-  const loc = page.locator(selector);
-  await loc.scrollIntoViewIfNeeded();
-  const box = await loc.boundingBox();
-  if (paced && box) {
-    const cx = Math.round(box.x + box.width / 2);
-    const cy = Math.round(box.y + box.height / 2);
-    await page.evaluate(
-      ([x, y]) => (window as any).__demoCursorMove?.(x, y),
-      [cx, cy],
-    );
-    await page.waitForTimeout(260);
-  }
-  await loc.evaluate((el, v) => {
-    const input = el as HTMLInputElement;
-    input.value = String(v);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.dispatchEvent(new Event("change", { bubbles: true }));
-  }, value);
-  if (paced) await page.waitForTimeout(postDelayMs);
+  const loc = typeof target === "string" ? page.locator(target) : target;
+  await kitDemoSetRange(page, loc, value, paced, postDelayMs);
 }
 
 export interface GridMatch {

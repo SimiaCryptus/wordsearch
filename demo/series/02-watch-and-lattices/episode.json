@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-watch-and-lattices",
+  "title": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T14:36:08.881Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "sections": [
+    {
+      "title": "Episode 2: Hexagonal lattices, ThemeCAD palettes, and Tartlet adaptive audio",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Initial 11x11 Science wordsearch on the default square 8-direction lattice.",
+          "imageRelPath": "screenshots/01-01-square-baseline.png",
+          "alt": "Initial 11x11 Science wordsearch on the default square 8-direction lattice."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hexagonal 6-direction lattice preview with highlighted placed target words.",
+          "imageRelPath": "screenshots/02-02-hex-lattice-preview.png",
+          "alt": "Hexagonal 6-direction lattice preview with highlighted placed target words."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live hexagonal honeycomb board ready to play.",
+          "imageRelPath": "screenshots/03-03-hex-play-ready.png",
+          "alt": "Live hexagonal honeycomb board ready to play."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
+          "imageRelPath": "screenshots/04-04-terracotta-theme.png",
+          "alt": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle.",
+          "imageRelPath": "screenshots/05-05-tartlet-synth-drawer.png",
+          "alt": "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle."
+        }
+      ],
+      "durationMs": 19503
+    }
+  ]
+}

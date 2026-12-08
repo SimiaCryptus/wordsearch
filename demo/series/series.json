@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-08T14:36:32.384Z",
+  "episodes": [
+    {
+      "slug": "01-design-and-camouflage",
+      "title": "Episode 1 — Design Mode & Markov Camouflage",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "02-watch-and-lattices",
+      "title": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "03-play-mode",
+      "title": "Episode 3 — Play Mode: Hunting Hidden Words",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    },
+    {
+      "slug": "04-collapse-mode",
+      "title": "Episode 4 — Collapse Mode & Live Typography",
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true
+    }
+  ]
+}
