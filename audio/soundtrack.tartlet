@@ -1,0 +1,79 @@
+// Predictive Markov Wordsearch — Rainy Library Study Waltz (Eb major, 78 BPM in 3/4)
+setcpm(78 / 3);
+
+// --- Global adaptive soundtrack parameters ---
+const filterHz = param('cutoff', 1150, 350, 4200);
+const spaceAmt = param('space', 0.32, 0.08, 0.76);
+const energyLvl = param('energy', 0.36, 0.15, 0.95);
+const tensionLvl = param('tension', 0.16, 0.08, 0.88);
+
+// --- Study room ambience (orbit 0): rain beyond the glass & gentle desk clock ---
+study: stack(
+  s('rain').slow(4).intensity(0.24).occlude(0.55).gain(0.11),
+  s('tick ~ ~').hpf(1800).pan(0.68).gain(0.06)
+)
+  .orbit(0)
+  .room(spaceAmt);
+
+// --- Warm bowed cello roots on beat 1 of each 3/4 measure (Ebmaj7 -> Cm7 -> Abmaj7 -> Bb7) ---
+bass: note('<eb2 c2 ab1 bb1>')
+  .s('sawtooth')
+  .vib(4.5)
+  .vibdepth(0.08)
+  .orbit(0)
+  .lpf(filterHz)
+  .attack(0.14)
+  .decay(0.5)
+  .sustain(0.55)
+  .release(0.6)
+  .gain(0.32);
+
+// --- Soft felt-piano 3/4 waltz accompaniment ---
+chords: note('<[eb3 [g3,bb3,d4] [g3,bb3,d4]] [c3 [eb3,g3,bb3] [eb3,g3,bb3]] [ab2 [c3,eb3,g3] [c3,eb3,g3]] [bb2 [d3,f3,ab3] [d3,f3,ab3]]>')
+  .s('triangle')
+  .timbre('soft')
+  .orbit(0)
+  .lpf(1950)
+  .attack(0.005)
+  .decay(0.7)
+  .sustain(0.08)
+  .release(0.9)
+  .room(spaceAmt)
+  .size(0.78)
+  .gain(0.25);
+
+// --- Delicate singing-bowl shimmer that swells as puzzle completion nears ---
+tension: n('<4 2 4 6>')
+  .scale('Eb4:major')
+  .s('sine')
+  .fm(1.4)
+  .fmh(2.76)
+  .orbit(0)
+  .lpf(filterHz)
+  .room(spaceAmt)
+  .size(0.85)
+  .attack(0.008)
+  .decay(1.1)
+  .sustain(0)
+  .release(1.3)
+  .gain(tensionLvl)
+  .velocity(0.45);
+
+// --- Flowing Concert Harp waltz arpeggios (orbit 1) ---
+arp: n('0 2 4 6 4 2')
+  .iter(3)
+  .scale('Eb4:major')
+  .s('triangle')
+  .timbre('soft')
+  .orbit(1)
+  .lpf(filterHz)
+  .delay(0.32)
+  .delaytime(0.256)
+  .delayfeedback(0.38)
+  .pan(sine.range(0.24, 0.76).slow(6))
+  .attack(0.003)
+  .decay(0.85)
+  .sustain(0)
+  .release(1.0)
+  .gain(energyLvl)
+  .velocity(0.42);

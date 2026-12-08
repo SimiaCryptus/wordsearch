@@ -13,7 +13,7 @@ import {
 
 const NARRATION = {
   intro:
-    "Play mode hides the configuration sidebar so you can focus on solving the puzzle against the clock.",
+    "Play mode launches right into the puzzle with the configuration panel tucked away so you can focus on solving against the clock.",
   firstWord:
     "To mark a word, click its first letter and then its last letter. Matching cells light up in emerald and cross off the list.",
   pauseResume:
@@ -77,7 +77,6 @@ test("Episode 3: Interactive Play mode, pause overlay, and victory", async ({ pa
   await waitForGridReady(page);
 
   await narrator.speakDuring(page, NARRATION.intro, async () => {
-    await demoClick(page, page.locator('.mode-tab[data-mode="play"]'), paced, 450);
     await expect(page.locator("#panel-play")).toBeVisible();
     await expect(page.locator("#play-words li").first()).toBeVisible();
   });

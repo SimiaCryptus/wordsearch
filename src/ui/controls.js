@@ -12,6 +12,7 @@ export function readConfig(root = document) {
     const el = root.querySelector(`#${id}`);
     return el ? el.value : def;
   };
+  const mode = val('cfg-mode', 'play') === 'collapse' ? 'collapse' : 'play';
   const width = parseInt(val('cfg-width', '15'), 10) || 15;
   const height = parseInt(val('cfg-height', '15'), 10) || 15;
   const order = parseInt(val('cfg-order', '3'), 10) || 3;
@@ -48,6 +49,7 @@ export function readConfig(root = document) {
     .filter(Boolean);
 
   return {
+    mode,
     width,
     height,
     order,
@@ -107,6 +109,7 @@ export function wireLiveFontControls(container, root = document) {
  */
 export function wireConfigPersistence(root = document, onChange) {
   const ids = [
+    'cfg-mode',
     'cfg-preset',
     'cfg-width',
     'cfg-height',
@@ -134,7 +137,7 @@ export function wireConfigPersistence(root = document, onChange) {
     const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
     el.addEventListener(evt, () => {
       persistConfigToUrl(root);
-      if (typeof onChange === 'function') onChange();
+      if (typeof onChange === 'function') onChange(id);
     });
   }
 }

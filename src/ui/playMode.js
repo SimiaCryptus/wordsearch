@@ -111,7 +111,18 @@ function flashWrong(cells) {
 }
 function launchConfetti(root) {
   const host = root.querySelector('#grid') || document.body;
-  const colors = ['#7c5cff', '#36d1ff', '#ff5cae', '#ff9d5c', '#38e8a0', '#ffd166'];
+  const cs = getComputedStyle(document.documentElement);
+  const tokenVars = [
+    '--color-brand',
+    '--color-accent',
+    '--color-bonus',
+    '--color-success',
+    '--color-warning',
+    '--color-danger',
+  ];
+  const colors = tokenVars
+    .map((v) => cs.getPropertyValue(v).trim())
+    .filter(Boolean);
   const layer = document.createElement('div');
   layer.className = 'confetti-layer';
   for (let i = 0; i < 80; i++) {
@@ -228,6 +239,10 @@ function finishIfDone(root) {
       status.classList.add('win');
     }
     launchConfetti(root);
+    if (state.audio) {
+      state.audio.sfx.playVictory();
+      state.audio.setTelemetry({ progress: 1, cascadeBoost: 0.8 });
+    }
   }
 }
 
@@ -273,6 +288,8 @@ export function initPlay(root, grid, placement, cfg = {}) {
     paused: false,
     accumulatedMs: 0,
     segmentStart: Date.now(),
+    audio: cfg.audio || null,
+    streak: 0,
   };
 
   state.tick = setInterval(() => updateTimer(root), 250);
@@ -282,26 +299,54 @@ export function initPlay(root, grid, placement, cfg = {}) {
 
   const onCell = (td) => {
     if (state.paused) return;
+    if (state.audio && !state.audio.unlocked) {
+      state.audio.unlockAndStartMusic();
+    }
     const x = parseInt(td.dataset.x, 10);
     const y = parseInt(td.dataset.y, 10);
+    const xNorm = state.grid.width > 1 ? x / (state.grid.width - 1) : 0.5;
     if (!state.anchor) {
       state.anchor = { x, y };
       clearSelectionClasses();
       td.classList.add('selecting');
+      if (state.audio) state.audio.sfx.playSelect({ xNorm });
       return;
     }
     const cells = lineCells(state.anchor, { x, y });
     state.anchor = null;
     clearSelectionClasses();
-    if (!cells) return;
+    if (!cells) {
+      if (state.audio) state.audio.sfx.playWrong();
+      return;
+    }
     const matched = tryMatch(cells);
     const status = root.querySelector('#play-status');
     if (matched && matched.type === 'target') {
       if (status) status.textContent = `✨ Found ${matched.word.toUpperCase()}!`;
+      state.streak += 1;
+      if (state.audio) {
+        const progress = state.placements.length ? state.found.size / state.placements.length : 0;
+        state.audio.sfx.playWordFound({
+          combo: state.streak,
+          wordLength: matched.word.length,
+          xNorm,
+        });
+        state.audio.setTelemetry({ progress, streak: state.streak, cascadeBoost: 0.35 });
+      }
     } else if (matched && matched.type === 'bonus') {
       if (status) status.textContent = `🌟 Bonus word: ${matched.word.toUpperCase()}!`;
+      state.streak += 1;
+      if (state.audio) {
+        state.audio.sfx.playBonusWord();
+        state.audio.setTelemetry({ streak: state.streak, cascadeBoost: 0.55 });
+      }
     } else {
       if (status) status.textContent = `Not quite — keep looking!`;
+      state.streak = 0;
+      if (state.audio) {
+        state.audio.sfx.playWrong();
+        state.audio.setTelemetry({ streak: 0 });
+      }
       flashWrong(cells);
     }
     updateWordList(root);
@@ -340,6 +385,10 @@ export function togglePausePlay() {
       }
     }
     setPauseOverlay(root, true);
+  }
+  if (state.audio) {
+    state.audio.sfx.playPause(state.paused);
+    state.audio.setTelemetry({ paused: state.paused });
   }
   return state.paused;
 }

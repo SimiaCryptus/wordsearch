@@ -1,9 +1,9 @@
 // Persist and restore form configuration via URL query parameters.
-// This enables shareable, linkable puzzle/game configurations.
+// This enables navigable, shareable, linkable puzzle/game configurations.
 
-// Map of form control ids <-> URL param keys. We use short-ish keys but keep
-// them readable. Each entry describes how to read/write the value.
+// Map of form control ids <-> URL param keys.
 const FIELDS = [
+  { id: 'cfg-mode', key: 'mode', type: 'value' },
   { id: 'cfg-preset', key: 'preset', type: 'value' },
   { id: 'cfg-width', key: 'w', type: 'value' },
   { id: 'cfg-height', key: 'h', type: 'value' },
@@ -25,27 +25,35 @@ const FIELDS = [
   { id: 'cfg-debug', key: 'debug', type: 'checked' },
   { id: 'cfg-no-avoid-words', key: 'noavoidwords', type: 'checked' },
 ];
+
+const VALID_MODES = new Set(['play', 'collapse']);
+
 /**
- * Read the current mode from the URL, if present.
+ * Read the current game mode from the URL, if valid.
  * @param {URLSearchParams} [params]
- * @returns {string|null}
+ * @returns {'play'|'collapse'|null}
  */
 export function getModeFromUrl(params = new URLSearchParams(window.location.search)) {
   const m = params.get('mode');
-  if (m === 'design' || m === 'watch' || m === 'play' || m === 'collapse') return m;
+  if (VALID_MODES.has(m)) return m;
   return null;
 }
+
 /**
  * Persist the current mode to the URL (preserving other params).
  * @param {string} mode
+ * @param {{ push?: boolean }} [opts]
  */
-export function persistModeToUrl(mode) {
+export function persistModeToUrl(mode, { push = false } = {}) {
+  const safeMode = VALID_MODES.has(mode) ? mode : 'play';
   const params = new URLSearchParams(window.location.search);
-  if (mode) params.set('mode', mode);
-  else params.delete('mode');
+  params.set('mode', safeMode);
   const qs = params.toString();
   const newUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
-  window.history.replaceState(null, '', newUrl);
+  const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (newUrl === currentUrl) return;
+  if (push) window.history.pushState(null, '', newUrl);
+  else window.history.replaceState(null, '', newUrl);
 }
 
 /**
@@ -53,7 +61,7 @@ export function persistModeToUrl(mode) {
  * @param {URLSearchParams} [params]
  */
 export function hasUrlConfig(params = new URLSearchParams(window.location.search)) {
-  return FIELDS.some((f) => params.has(f.key)) || params.has('mode');
+  return FIELDS.some((f) => params.has(f.key));
 }
 
 /**
@@ -73,6 +81,8 @@ export function applyConfigFromUrl(
     const raw = params.get(f.key);
     if (f.type === 'checked') {
       el.checked = raw === '1' || raw === 'true';
+    } else if (f.key === 'mode') {
+      el.value = VALID_MODES.has(raw) ? raw : 'play';
     } else {
       el.value = raw;
     }
@@ -80,27 +90,40 @@ export function applyConfigFromUrl(
 }
 
 /**
- * Read current form control values and serialise them into the URL (using
- * history.replaceState so we don't spam the back-stack).
+ * Build a URLSearchParams object from the current form control values.
  * @param {Document|HTMLElement} root
+ * @returns {URLSearchParams}
  */
-export function persistConfigToUrl(root = document) {
-  const existing = new URLSearchParams(window.location.search);
+export function serializeConfigToParams(root = document) {
   const params = new URLSearchParams();
-  // Preserve the current mode across config writes.
-  if (existing.has('mode')) params.set('mode', existing.get('mode'));
   for (const f of FIELDS) {
     if (f.persist === false) continue;
     const el = root.querySelector(`#${f.id}`);
     if (!el) continue;
     if (f.type === 'checked') {
-      if (el.checked) params.set(f.key, '1');
+      params.set(f.key, el.checked ? '1' : '0');
     } else {
       const v = el.value;
       if (v != null && v !== '') params.set(f.key, v);
     }
   }
+  return params;
+}
+
+/**
+ * Read current form control values and serialise them into the URL.
+ * Pass `{ push: true }` to push a navigable browser history entry (e.g. when
+ * starting a new game or applying a new configuration); defaults to
+ * `replaceState` for incremental edits.
+ * @param {Document|HTMLElement} root
+ * @param {{ push?: boolean }} [opts]
+ */
+export function persistConfigToUrl(root = document, { push = false } = {}) {
+  const params = serializeConfigToParams(root);
   const qs = params.toString();
   const newUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
-  window.history.replaceState(null, '', newUrl);
+  const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (newUrl === currentUrl) return;
+  if (push) window.history.pushState(null, '', newUrl);
+  else window.history.replaceState(null, '', newUrl);
 }

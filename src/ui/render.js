@@ -112,9 +112,12 @@ export function gridToPNG(grid, cell = 32, opts = {}) {
   canvas.width = grid.width * cell;
   canvas.height = grid.height * cell;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#ffffff';
+  const cs = typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+  const bg = cs?.getPropertyValue('--color-canvas').trim() || 'Canvas';
+  const fg = cs?.getPropertyValue('--color-text').trim() || 'CanvasText';
+  ctx.fillStyle = bg;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#111111';
+  ctx.fillStyle = fg;
   ctx.font = `${Math.floor(cell * 0.6 * fontScale)}px ${fontFamily}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';

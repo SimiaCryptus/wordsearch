@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:03.304 --> 00:00:10.104
-Watch mode lets you inspect how the Markov filler grows outward from the placed target words, one cell at a time.
+00:00:03.131 --> 00:00:12.731
+Beyond classic square grids, Markov Wordsearch supports hexagonal honeycomb lattices, perceptual color themes, and an adaptive procedural soundtrack.
 
 2
-00:00:10.896 --> 00:00:18.096
-Each click on Step fills one empty cell and logs the directional contexts the model consulted before choosing a letter.
+00:00:13.756 --> 00:00:22.316
+Open Configure and switch the lattice from square to hexagonal. Six staggered directions give the puzzle a completely different visual rhythm.
 
 3
-00:00:18.990 --> 00:00:25.070
-Set a brisk playback speed and hit Play to watch the wave of predicted letters ripple across the grid.
+00:00:24.717 --> 00:00:32.477
+Click Apply and Play to jump straight into the live hexagonal board, where words wind across honeycomb rows and diagonals.
 
 4
-00:00:27.838 --> 00:00:33.198
-You can pause at any moment or click Finish to complete the remaining cells immediately.
+00:00:33.410 --> 00:00:43.170
+The Theme menu switches between perceptual OKLCH palettes — from warm Terracotta light mode to High Contrast — and remembers your pick automatically.
 
 5
-00:00:34.161 --> 00:00:43.201
-Markov Wordsearch also supports hexagonal lattices with six staggered directions. Let's switch to Hexagonal and watch a honeycomb puzzle fill in.
+00:00:44.115 --> 00:00:52.435
+Click Synth to inspect the Tartlet adaptive soundtrack, whose filter cutoff and tension morph live as you find words and build streaks.
 
 6
-00:00:46.340 --> 00:00:52.180
-Whether on square or hexagonal grids, every filler letter negotiates with all of its neighbors.
+00:00:53.348 --> 00:01:01.828
+Whether on square or hexagonal grids, every filler letter negotiates with all of its neighbors while the theme and soundtrack respond to your play.
 

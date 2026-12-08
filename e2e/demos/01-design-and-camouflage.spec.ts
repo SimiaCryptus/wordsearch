@@ -24,7 +24,7 @@ const NARRATION = {
   seedAndExport:
     "Set a repeatable seed to share an exact puzzle link via the URL, or export the finished grid as plain text.",
   closing:
-    "Next up, we will step into Watch mode to watch the Markov filler build a grid cell by cell.",
+    "Next up, we will switch to a hexagonal lattice and explore color themes and the adaptive soundtrack.",
 } as const;
 
 let ep: EpisodeContext | undefined;
@@ -78,7 +78,6 @@ test("Episode 1: Design mode, presets, and Markov camouflage", async ({ page }) 
     `&wordsurl=./presets/fantasy/wordlist.txt`;
   await page.goto(startUrl);
   await waitForGridReady(page);
-  await expect(page.locator("#status")).toContainText("Placed");
 
   await narrator.say(page, NARRATION.intro);
   await demo.capture(
@@ -88,6 +87,9 @@ test("Episode 1: Design mode, presets, and Markov camouflage", async ({ page }) 
   );
 
   await narrator.speakDuring(page, NARRATION.reveal, async () => {
+    await demoClick(page, page.locator("#btn-config"), paced, 400);
+    await expect(page.locator("#panel-config")).toBeVisible();
+    await expect(page.locator("#status")).toContainText("Placed");
     await scrollSidebarTo(page, "#cfg-debug", paced);
     await demoClick(page, page.locator("#cfg-debug"), paced, 500);
     await expect(page.locator("#grid td.locked").first()).toBeVisible();
@@ -116,6 +118,8 @@ test("Episode 1: Design mode, presets, and Markov camouflage", async ({ page }) 
     await scrollSidebarTo(page, "#cfg-order", paced);
     await demoType(page, page.locator("#cfg-order"), "4", paced, 350);
     await demoSelect(page, page.locator("#cfg-combiner"), "product", paced, 450);
+    await scrollSidebarTo(page, "#btn-regen", paced);
+    await demoClick(page, page.locator("#btn-regen"), paced, 450);
     await waitForGridReady(page);
   });
   await demo.capture(

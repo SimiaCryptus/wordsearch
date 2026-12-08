@@ -18,13 +18,13 @@ const NARRATION = {
   intro:
     "Collapse mode turns the Markov grid into an endless word-clearing arcade game. Before we jump in, let's tune the typography and allow real words in the filler.",
   enterCollapse:
-    "Switch to the Collapse tab. Now any real three-letter or longer dictionary word, or any letter run, can be cleared for points.",
+    "Switch the Game Mode to Collapse and click Apply and Play. Now any real three-letter or longer dictionary word, or any letter run, can be cleared for points.",
   firstCollapse:
     "Click the first and last letter of a hidden word. Matched tiles flash, vanish, and gravity pulls the remaining letters down while the Markov model refills the top.",
   chainCollapses:
     "Every collapse reshapes the board and creates fresh opportunities. Let's clear a couple more words and watch the score climb.",
   closing:
-    "That wraps up our tour of Predictive Markov Wordsearch — Design, Watch, Play, and Collapse all running locally in your browser.",
+    "That wraps up our tour of Predictive Markov Wordsearch — custom Markov camouflage, hexagonal lattices, themes, adaptive audio, Play, and Collapse all running locally in your browser.",
 } as const;
 
 let ep: EpisodeContext | undefined;
@@ -80,6 +80,8 @@ test("Episode 4: Typography controls and Collapse gravity mode", async ({ page }
   await waitForGridReady(page);
 
   await narrator.speakDuring(page, NARRATION.intro, async () => {
+    await demoClick(page, page.locator("#btn-config"), paced, 400);
+    await expect(page.locator("#panel-config")).toBeVisible();
     await scrollSidebarTo(page, "#cfg-fontscale", paced);
     await demoSetRange(page, "#cfg-fontscale", 1.25, paced, 400);
     await demoSelect(
@@ -97,8 +99,10 @@ test("Episode 4: Typography controls and Collapse gravity mode", async ({ page }
   );
 
   await narrator.speakDuring(page, NARRATION.enterCollapse, async () => {
-    await scrollSidebarTo(page, ".mode-tabs", paced);
-    await demoClick(page, page.locator('.mode-tab[data-mode="collapse"]'), paced, 450);
+    await scrollSidebarTo(page, "#cfg-mode", paced);
+    await demoSelect(page, page.locator("#cfg-mode"), "collapse", paced, 400);
+    await scrollSidebarTo(page, "#btn-apply-play", paced);
+    await demoClick(page, page.locator("#btn-apply-play"), paced, 450);
     await expect(page.locator("#panel-collapse")).toBeVisible();
     await expect(page.locator("#collapse-score")).toHaveText("0");
   });

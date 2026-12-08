@@ -388,6 +388,8 @@ export function initCollapse(root, grid, cfg = {}) {
     segmentStart: Date.now(),
     busy: false,
     fill: generateFillState,
+    audio: cfg.audio || null,
+    streak: 0,
   };
 
   state.tick = setInterval(() => updateTimer(root), 250);
@@ -397,22 +399,31 @@ export function initCollapse(root, grid, cfg = {}) {
 
   const onCell = (td) => {
     if (state.paused || state.busy) return;
+    if (state.audio && !state.audio.unlocked) {
+      state.audio.unlockAndStartMusic();
+    }
     const x = parseInt(td.dataset.x, 10);
     const y = parseInt(td.dataset.y, 10);
+    const xNorm = state.grid.width > 1 ? x / (state.grid.width - 1) : 0.5;
     if (!state.anchor) {
       state.anchor = { x, y };
       clearSelectionClasses();
       td.classList.add('selecting');
+      if (state.audio) state.audio.sfx.playSelect({ xNorm });
       return;
     }
     const cells = lineCells(state.anchor, { x, y });
     state.anchor = null;
     clearSelectionClasses();
-    if (!cells) return;
+    if (!cells) {
+      if (state.audio) state.audio.sfx.playWrong();
+      return;
+    }
     const match = evaluateSelection(cells);
     const status = root.querySelector('#collapse-status');
     if (match) {
       state.score += match.points;
+      state.streak += 1;
       state.foundList.unshift(match);
       state.foundList = state.foundList.slice(0, 30);
       updateScore(root);
@@ -420,6 +431,22 @@ export function initCollapse(root, grid, cfg = {}) {
       if (status) {
         const label = match.type === 'run' ? 'Run' : 'Word';
         status.textContent = `✨ ${label}: ${match.word.toUpperCase()} (+${match.points})`;
+      }
+      if (state.audio) {
+        if (match.type === 'run') {
+          state.audio.sfx.playBonusWord();
+        } else {
+          state.audio.sfx.playWordFound({
+            combo: state.streak,
+            wordLength: match.word.length,
+            xNorm,
+          });
+        }
+        state.audio.setTelemetry({
+          progress: Math.min(1, state.score / 80),
+          streak: state.streak,
+          cascadeBoost: 0.7,
+        });
       }
       state.busy = true;
       flashCleared(cells, () => {
@@ -431,11 +458,19 @@ export function initCollapse(root, grid, cfg = {}) {
           fontFamily: cfg.fontFamily,
         });
         animateDrops(state.table, dropRows, spawned);
+        if (state.audio) {
+          state.audio.sfx.playCollapseDrop(dropRows.size + spawned.size);
+        }
         wireTable();
         state.busy = false;
       });
     } else {
       if (status) status.textContent = `Not a word — keep looking!`;
+      state.streak = 0;
+      if (state.audio) {
+        state.audio.sfx.playWrong();
+        state.audio.setTelemetry({ streak: 0 });
+      }
       flashWrong(cells);
     }
   };
@@ -486,6 +521,10 @@ export function togglePauseCollapse() {
         td.classList.remove('selecting');
       }
     }
+  }
+  if (state.audio) {
+    state.audio.sfx.playPause(state.paused);
+    state.audio.setTelemetry({ paused: state.paused });
   }
   return state.paused;
 }

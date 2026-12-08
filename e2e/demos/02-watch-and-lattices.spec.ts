@@ -2,7 +2,6 @@ import { test, expect } from "@playwright/test";
 import {
   demoClick,
   demoSelect,
-  demoType,
   installDemoCursor,
   scrollSidebarTo,
   setupEpisode,
@@ -14,17 +13,17 @@ import {
 
 const NARRATION = {
   intro:
-    "Watch mode lets you inspect how the Markov filler grows outward from the placed target words, one cell at a time.",
-  stepping:
-    "Each click on Step fills one empty cell and logs the directional contexts the model consulted before choosing a letter.",
-  autoplay:
-    "Set a brisk playback speed and hit Play to watch the wave of predicted letters ripple across the grid.",
-  finish:
-    "You can pause at any moment or click Finish to complete the remaining cells immediately.",
-  hexLattice:
-    "Markov Wordsearch also supports hexagonal lattices with six staggered directions. Let's switch to Hexagonal and watch a honeycomb puzzle fill in.",
+    "Beyond classic square grids, Markov Wordsearch supports hexagonal honeycomb lattices, perceptual color themes, and an adaptive procedural soundtrack.",
+  hexPreview:
+    "Open Configure and switch the lattice from square to hexagonal. Six staggered directions give the puzzle a completely different visual rhythm.",
+  applyHex:
+    "Click Apply and Play to jump straight into the live hexagonal board, where words wind across honeycomb rows and diagonals.",
+  themes:
+    "The Theme menu switches between perceptual OKLCH palettes — from warm Terracotta light mode to High Contrast — and remembers your pick automatically.",
+  synth:
+    "Click Synth to inspect the Tartlet adaptive soundtrack, whose filter cutoff and tension morph live as you find words and build streaks.",
   closing:
-    "Whether on square or hexagonal grids, every filler letter negotiates with all of its neighbors.",
+    "Whether on square or hexagonal grids, every filler letter negotiates with all of its neighbors while the theme and soundtrack respond to your play.",
 } as const;
 
 let ep: EpisodeContext | undefined;
@@ -34,7 +33,7 @@ let passed = false;
 test.beforeAll(async () => {
   ep = await setupEpisode({
     slug: "02-watch-and-lattices",
-    title: "Episode 2 — Watch Mode & Hexagonal Lattices",
+    title: "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio",
     narrationLines: Object.values(NARRATION),
   });
 });
@@ -56,7 +55,9 @@ test.afterAll(async () => {
   await ep?.stopAll(passed, rawVideoPath);
 });
 
-test("Episode 2: Watch mode step-by-step fill and hexagonal lattice", async ({ page }) => {
+test("Episode 2: Hexagonal lattices, ThemeCAD palettes, and Tartlet adaptive audio", async ({
+  page,
+}) => {
   if (!ep) throw new Error("Episode context not initialized");
   const { demo, narrator, appUrl } = ep;
   const paced = narrator.enabled;
@@ -66,10 +67,10 @@ test("Episode 2: Watch mode step-by-step fill and hexagonal lattice", async ({ p
 
   await showIntroSplash(page, narrator, {
     badge: "Episode 2",
-    title: "Watch Mode & Hexagonal Lattices",
+    title: "Hexagonal Lattices, Themes & Audio",
     subtitle:
-      "Observe directional Markov context prediction cell by cell on square and hexagonal grids.",
-    commands: ["Watch", "Step", "Auto-Play", "Hexagonal Lattice"],
+      "Explore 6-direction honeycomb grids, perceptual OKLCH color themes, and the Tartlet adaptive soundtrack.",
+    commands: ["Hexagonal Lattice", "Apply & Play", "Theme Picker", "Synth Drawer"],
   });
 
   const startUrl =
@@ -79,67 +80,73 @@ test("Episode 2: Watch mode step-by-step fill and hexagonal lattice", async ({ p
   await page.goto(startUrl);
   await waitForGridReady(page);
 
-  await narrator.speakDuring(page, NARRATION.intro, async () => {
-    await demoClick(page, page.locator('.mode-tab[data-mode="watch"]'), paced, 450);
-    await expect(page.locator("#panel-watch")).toBeVisible();
-    await expect(page.locator("#watch-status")).toContainText("Ready");
-  });
+  await narrator.say(page, NARRATION.intro);
   await demo.capture(
     page,
-    "01-watch-initial",
-    "Watch mode starts with only the locked target words placed on the board.",
+    "01-square-baseline",
+    "Initial 11x11 Science wordsearch on the default square 8-direction lattice.",
   );
 
-  await narrator.speakDuring(page, NARRATION.stepping, async () => {
-    const stepBtn = page.locator("#btn-watch-step");
-    await demoClick(page, stepBtn, paced, 420);
-    await demoClick(page, stepBtn, paced, 420);
-    await demoClick(page, stepBtn, paced, 420);
-    await expect(page.locator("#watch-status")).toContainText("Step 3:");
-  });
-  await demo.capture(
-    page,
-    "02-watch-steps",
-    "Single-stepping highlights the newest cell and displays the directional Markov contexts.",
-  );
-
-  await narrator.speakDuring(page, NARRATION.autoplay, async () => {
-    await demoType(page, page.locator("#watch-speed"), "45", paced, 300);
-    await demoClick(page, page.locator("#btn-watch-play"), paced, 400);
-    await page.waitForTimeout(paced ? 2000 : 250);
-    await demoClick(page, page.locator("#btn-watch-pause"), paced, 350);
-  });
-  await demo.capture(
-    page,
-    "03-watch-mid-fill",
-    "Auto-play streaming predicted filler letters across the 11x11 grid.",
-  );
-
-  await narrator.speakDuring(page, NARRATION.finish, async () => {
-    await demoClick(page, page.locator("#btn-watch-finish"), paced, 450);
-    await expect(page.locator("#watch-status")).toContainText("Done");
-  });
-  await demo.capture(
-    page,
-    "04-watch-complete",
-    "Completed square lattice fill with every cell populated.",
-  );
-
-  await narrator.speakDuring(page, NARRATION.hexLattice, async () => {
+  await narrator.speakDuring(page, NARRATION.hexPreview, async () => {
+    await demoClick(page, page.locator("#btn-config"), paced, 400);
+    await expect(page.locator("#panel-config")).toBeVisible();
     await scrollSidebarTo(page, "#cfg-lattice", paced);
     await demoSelect(page, page.locator("#cfg-lattice"), "hex", paced, 450);
-    await scrollSidebarTo(page, "#btn-watch-reset", paced);
-    await demoClick(page, page.locator("#btn-watch-reset"), paced, 400);
+    await scrollSidebarTo(page, "#cfg-debug", paced);
+    await demoClick(page, page.locator("#cfg-debug"), paced, 350);
+    await scrollSidebarTo(page, "#btn-regen", paced);
+    await demoClick(page, page.locator("#btn-regen"), paced, 450);
     await expect(page.locator("#grid table.ws-lattice-hex")).toBeVisible();
-    await demoClick(page, page.locator("#btn-watch-play"), paced, 400);
-    await page.waitForTimeout(paced ? 2200 : 250);
-    await demoClick(page, page.locator("#btn-watch-finish"), paced, 450);
-    await expect(page.locator("#watch-status")).toContainText("Done");
   });
   await demo.capture(
     page,
-    "05-hex-lattice-complete",
-    "Hexagonal 6-direction lattice rendered with staggered circular cells.",
+    "02-hex-lattice-preview",
+    "Hexagonal 6-direction lattice preview with highlighted placed target words.",
+  );
+
+  await narrator.speakDuring(page, NARRATION.applyHex, async () => {
+    await scrollSidebarTo(page, "#cfg-debug", paced);
+    await demoClick(page, page.locator("#cfg-debug"), paced, 300);
+    await scrollSidebarTo(page, "#btn-apply-play", paced);
+    await demoClick(page, page.locator("#btn-apply-play"), paced, 450);
+    await expect(page.locator("#panel-play")).toBeVisible();
+    await expect(page.locator("#grid table.ws-lattice-hex")).toBeVisible();
+  });
+  await demo.capture(
+    page,
+    "03-hex-play-ready",
+    "Live hexagonal honeycomb board ready to play.",
+  );
+
+  await narrator.speakDuring(page, NARRATION.themes, async () => {
+    await demoClick(page, page.locator("#theme-dropdown summary"), paced, 400);
+    await demoClick(
+      page,
+      page.locator('.theme-option[data-theme-id="terracotta"]'),
+      paced,
+      550,
+    );
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "terracotta");
+  });
+  await demo.capture(
+    page,
+    "04-terracotta-theme",
+    "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
+  );
+
+  await narrator.speakDuring(page, NARRATION.synth, async () => {
+    await demoClick(page, page.locator("#btn-audio-drawer"), paced, 450);
+    await expect(page.locator("#audio-drawer")).toBeVisible();
+    await expect(page.locator("#soundtrack-player")).toBeVisible();
+    await page.waitForFunction(() => {
+      const p = document.getElementById("soundtrack-player") as any;
+      return p && typeof p.source === "string" && p.source.includes("setcpm");
+    });
+  });
+  await demo.capture(
+    page,
+    "05-tartlet-synth-drawer",
+    "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle.",
   );
 
   await narrator.say(page, NARRATION.closing);
