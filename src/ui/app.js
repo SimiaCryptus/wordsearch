@@ -224,8 +224,18 @@ export async function initApp(root = document) {
   });
 
   // Initialize Tartlet adaptive audio (preloads soundtrack; Web Audio unlocks on first gesture).
+  const muteBtn = root.querySelector('#btn-mute');
+  const syncMuteButton = (muted) => {
+    if (!muteBtn) return;
+    muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
+    muteBtn.setAttribute('aria-pressed', String(Boolean(muted)));
+  };
+
   const tartletPlayer = root.querySelector('#soundtrack-player');
-  audio = new AudioManager(tartletPlayer);
+  audio = new AudioManager(tartletPlayer, {
+    onAudioPrefsChange: (prefs) => syncMuteButton(prefs.muted),
+  });
+  syncMuteButton(audio.muted);
   audio.loadSoundtrack('./audio/soundtrack.tartlet');
   if (typeof window !== 'undefined') {
     window.__game = { audio };
@@ -245,16 +255,14 @@ export async function initApp(root = document) {
     gridHost.addEventListener('pointerdown', unlockAudioOnGesture);
   }
 
-  const muteBtn = root.querySelector('#btn-mute');
   if (muteBtn) {
     muteBtn.addEventListener('click', async () => {
-      if (audio && !audio.unlocked) {
-        await audio.unlockAndStartMusic();
-      }
       if (!audio) return;
       const muted = audio.toggleMute();
-      muteBtn.textContent = muted ? 'Sound: Off' : 'Sound: On';
-      muteBtn.setAttribute('aria-pressed', String(muted));
+      syncMuteButton(muted);
+      if (!muted && !audio.unlocked) {
+        await audio.unlockAndStartMusic();
+      }
       if (!muted) audio.sfx.playUiClick();
     });
   }

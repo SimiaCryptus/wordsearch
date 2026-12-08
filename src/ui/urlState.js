@@ -26,6 +26,7 @@ const FIELDS = [
   { id: 'cfg-no-avoid-words', key: 'noavoidwords', type: 'checked' },
 ];
 
+const KNOWN_KEYS = new Set(FIELDS.map((f) => f.key));
 const VALID_MODES = new Set(['play', 'collapse']);
 
 /**
@@ -119,7 +120,13 @@ export function serializeConfigToParams(root = document) {
  * @param {{ push?: boolean }} [opts]
  */
 export function persistConfigToUrl(root = document, { push = false } = {}) {
+  const existing = new URLSearchParams(window.location.search);
   const params = serializeConfigToParams(root);
+  for (const [k, v] of existing.entries()) {
+    if (!KNOWN_KEYS.has(k) && !params.has(k)) {
+      params.set(k, v);
+    }
+  }
   const qs = params.toString();
   const newUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
   const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;

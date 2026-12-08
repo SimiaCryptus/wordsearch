@@ -167,8 +167,12 @@ html {
 body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   margin: 0;
-  padding: 1.25rem;
-  min-height: 100vh;
+  padding: calc(max(1.25rem, var(--cognotik-safe-top, 0px)) + env(safe-area-inset-top, 0px))
+    calc(1.25rem + env(safe-area-inset-right, 0px))
+    calc(1.25rem + env(safe-area-inset-bottom, 0px))
+    calc(1.25rem + env(safe-area-inset-left, 0px));
+  min-height: calc(100vh - var(--cognotik-bar-height, 0px));
+  min-height: calc(100dvh - var(--cognotik-bar-height, 0px));
   color: var(--text);
   display: grid;
   grid-template-columns: 360px 1fr;
@@ -190,36 +194,6 @@ body {
     200% 200%,
     100% 100%;
   animation: bg-drift 28s ease-in-out infinite;
-}
-
-.home-link {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 9999;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text);
-  background: color-mix(in oklab, var(--color-surface-1) 92%, transparent);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  text-decoration: none;
-  backdrop-filter: blur(8px);
-  transition: all 0.15s ease;
-}
-
-.home-link:hover {
-  background: var(--color-surface-2);
-  border-color: var(--color-brand);
-  color: var(--color-brand);
 }
 
 body::before {
@@ -273,7 +247,8 @@ aside {
   padding: 1.4rem;
   box-shadow: var(--shadow);
   height: fit-content;
-  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100vh - 2.5rem - var(--cognotik-safe-top, 0px));
+  max-height: calc(100dvh - 2.5rem - var(--cognotik-safe-top, 0px));
   overflow-y: auto;
   animation: fade-up 0.5s var(--ease) both;
   position: relative;
@@ -292,37 +267,6 @@ aside::-webkit-scrollbar-thumb {
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: padding-box;
-}
-
-h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.1rem;
-  background: linear-gradient(
-    135deg,
-    var(--color-text) 0%,
-    var(--color-accent) 55%,
-    var(--color-brand) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-h1::before {
-  content: '';
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 7px;
-  background: var(--accent-grad);
-  box-shadow: 0 0 18px color-mix(in oklab, var(--color-brand) 65%, transparent);
-  -webkit-text-fill-color: initial;
-  flex: none;
-  animation: float-soft 4s ease-in-out infinite;
 }
 
 fieldset {
@@ -1014,10 +958,6 @@ td.dropping {
   flex-direction: column;
   gap: 0.65rem;
   margin-bottom: 1.1rem;
-}
-
-.sidebar-header h1 {
-  margin: 0;
 }
 
 .header-actions {
