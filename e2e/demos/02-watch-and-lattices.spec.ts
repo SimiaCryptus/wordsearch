@@ -122,11 +122,11 @@ test("Episode 2: Hexagonal lattices, ThemeCAD palettes, and Tartlet adaptive aud
     await demoClick(page, page.locator("#theme-dropdown summary"), paced, 400);
     await demoClick(
       page,
-      page.locator('.theme-option[data-theme-id="terracotta"]'),
+      page.locator('.theme-option[data-theme-id="questLog"]'),
       paced,
       550,
     );
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "terracotta");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "questLog");
   });
   await demo.capture(
     page,

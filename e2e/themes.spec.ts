@@ -94,30 +94,30 @@ test('ThemeCAD tokens load, all themes switch cleanly, and selection persists ac
   );
   expect(initialCanvas.length).toBeGreaterThan(0);
 
-  // 2. Verify theme picker renders all 7 themes from themes.js
+  // 2. Verify theme picker renders all 8 canonical core themes from themes.js
   await page.locator('#theme-dropdown summary').click();
   const options = page.locator('#theme-list .theme-option');
   const count = await options.count();
-  expect(count).toBeGreaterThanOrEqual(7);
+  expect(count).toBeGreaterThanOrEqual(8);
 
-  // 3. Switch to light theme (terracotta) and verify data-theme + computed canvas change
-  await page.locator('.theme-option[data-theme-id="terracotta"]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'terracotta');
+  // 3. Switch to light theme (questLog) and verify data-theme + computed canvas change
+  await page.locator('.theme-option[data-theme-id="questLog"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'questLog');
 
-  const terracottaCanvas = await page.evaluate(() =>
+  const questLogCanvas = await page.evaluate(() =>
     getComputedStyle(document.documentElement).getPropertyValue('--color-canvas').trim()
   );
-  expect(terracottaCanvas).not.toBe(initialCanvas);
+  expect(questLogCanvas).not.toBe(initialCanvas);
 
-  // 4. Reload and verify persistence via localStorage
+  // 4. Reload and verify persistence via cognotik:theme localStorage
   await page.reload();
   await expect(page.locator('#grid table td').first()).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'terracotta');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'questLog');
 
-  // 5. Switch to highContrast and verify
+  // 5. Switch to hardcoreMode and verify
   await page.locator('#theme-dropdown summary').click();
-  await page.locator('.theme-option[data-theme-id="highContrast"]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'highContrast');
+  await page.locator('.theme-option[data-theme-id="hardcoreMode"]').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'hardcoreMode');
 
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);

@@ -8,7 +8,7 @@ export default {
     format: 'oklch',
     scope: ':root',
     switchMode: ['attribute', 'class'],
-    defaultTheme: 'cosmic',
+    defaultTheme: 'mainMenu',
     fallback: false,
   },
 
@@ -38,6 +38,7 @@ point successRef  at oklch(80% 0.15 152)   orientation
 # primary tokens
 point canvas      at oklch(21% 0.08 274)   derived
 point brand       at oklch(78% 0.16 292)   derived
+point brandHover  at oklch(84% 0.13 292)   derived
 
 # UI surfaces & typography
 point surface1    at oklch(27% 0.08 284)   derived
@@ -49,6 +50,7 @@ point link        at oklch(78% 0.16 292)   derived
 
 # wordsearch focal & gameplay tokens
 point accent      at oklch(80% 0.15 210)   derived
+point onAccent    at oklch(21% 0.08 274)   derived
 point player      at oklch(93% 0.10 292)   derived
 point bonus       at oklch(80% 0.15 352)   derived
 point danger      at oklch(80% 0.16 25)    derived
@@ -64,20 +66,22 @@ C brand  = brandC  weight 4
 H brand  = brandH  weight 5
 
 # strict sRGB gamut enforcement on all exported tokens
-gamut canvas    <= 0 weight 30
-gamut brand     <= 0 weight 30
-gamut surface1  <= 0 weight 30
-gamut surface2  <= 0 weight 30
-gamut text      <= 0 weight 30
-gamut textMuted <= 0 weight 30
-gamut border    <= 0 weight 30
-gamut link      <= 0 weight 30
-gamut accent    <= 0 weight 30
-gamut player    <= 0 weight 30
-gamut bonus     <= 0 weight 30
-gamut danger    <= 0 weight 30
-gamut warning   <= 0 weight 30
-gamut success   <= 0 weight 30
+gamut canvas     <= 0 weight 30
+gamut brand      <= 0 weight 30
+gamut brandHover <= 0 weight 30
+gamut surface1   <= 0 weight 30
+gamut surface2   <= 0 weight 30
+gamut text       <= 0 weight 30
+gamut textMuted  <= 0 weight 30
+gamut border     <= 0 weight 30
+gamut link       <= 0 weight 30
+gamut accent     <= 0 weight 30
+gamut onAccent   <= 0 weight 30
+gamut player     <= 0 weight 30
+gamut bonus      <= 0 weight 30
+gamut danger     <= 0 weight 30
+gamut warning    <= 0 weight 30
+gamut success    <= 0 weight 30
 
 # chromatic surface ramp
 dL canvas surface1   = stepL weight 2.5
@@ -100,13 +104,18 @@ contrast textMuted canvas   >= 4.5 weight 4
 contrast textMuted surface1 >= 4   weight 3
 contrast textMuted surface2 >= 3.5 weight 3
 
-# borders, brand, link, accent, bonus
+# borders, brand, brandHover, link, accent, onAccent, bonus
 lock H brand border weight 1.5
 C border = 0.10 weight 1.5
 L border = borderL weight 0.3
 contrast border canvas >= 3 weight 3
 
 contrast brand canvas >= 4.5 weight 4
+lock H brand brandHover
+dL brand brandHover = stepL weight 1.5
+C brandHover = 0.13 weight 1.2
+contrast brandHover canvas >= 4.5 weight 4
+
 lock H brand link
 lock L brand link weight 0.5
 lock C brand link weight 0.5
@@ -117,6 +126,12 @@ dH brand accent = 175
 lock L brand accent weight 0.5
 C accent = accentC weight 2
 contrast accent canvas >= 4.5 weight 4
+
+lock H canvas onAccent weight 1.5
+lock C canvas onAccent weight 1.2
+L onAccent = canvasL weight 0.6
+contrast onAccent brand  >= 4.5 weight 5
+contrast onAccent accent >= 4.5 weight 4
 
 dH brand bonus = 60
 lock L brand bonus weight 0.5
@@ -145,9 +160,9 @@ lock L brand success weight 0.5
 C success = 0.14 weight 2
 contrast success canvas >= 4.5 weight 4
 
-# ---- 7 bold, distinct themes -------------------------------------------
+# ---- 8 Canonical Core themes -------------------------------------------
 
-theme cosmic {
+theme mainMenu {
   var canvasL = 0.21
   var canvasC = 0.08
   var canvasH = 274
@@ -156,6 +171,7 @@ theme cosmic {
   var brandH  = 292
   canvas      at oklch(21% 0.08 274)
   brand       at oklch(78% 0.16 292)
+  brandHover  at oklch(84% 0.13 292)
   readingGray at oklch(86% 0.04 275)
   surface1    at oklch(27% 0.08 284)
   surface2    at oklch(33% 0.08 294)
@@ -164,8 +180,69 @@ theme cosmic {
   border      at oklch(68% 0.10 292)
   link        at oklch(78% 0.16 292)
   accent      at oklch(78% 0.15 107)
+  onAccent    at oklch(21% 0.08 274)
   bonus       at oklch(78% 0.15 352)
   player      at oklch(93% 0.10 292)
+}
+
+theme newGame {
+  var canvasL = 0.96
+  var canvasC = 0.015
+  var canvasH = 250
+  var brandL  = 0.46
+  var brandC  = 0.16
+  var brandH  = 252
+  var stepL   = -0.05
+  var textL   = 0.22
+  var mutedL  = 0.44
+  var borderL = 0.52
+  var focalL  = 0.28
+  var accentC = 0.13
+  canvas      at oklch(96% 0.015 250)
+  brand       at oklch(46% 0.16 252)
+  brandHover  at oklch(41% 0.13 252)
+  readingGray at oklch(28% 0.02 255)
+  surface1    at oklch(91% 0.015 260)
+  surface2    at oklch(86% 0.015 270)
+  text        at oklch(22% 0.02 255)
+  textMuted   at oklch(44% 0.02 255)
+  border      at oklch(52% 0.10 252)
+  link        at oklch(46% 0.16 252)
+  accent      at oklch(46% 0.13 67)
+  onAccent    at oklch(96% 0.015 250)
+  bonus       at oklch(46% 0.13 312)
+  player      at oklch(28% 0.10 252)
+  danger      at oklch(46% 0.15 25)
+  warning     at oklch(46% 0.12 82)
+  success     at oklch(46% 0.13 152)
+}
+
+theme hardcoreMode {
+  var canvasL = 0.10
+  var canvasC = 0.005
+  var canvasH = 260
+  var brandL  = 0.90
+  var brandC  = 0.16
+  var brandH  = 95
+  var stepL   = 0.06
+  var textL   = 0.98
+  var mutedL  = 0.86
+  var borderL = 0.78
+  var focalL  = 0.96
+  canvas      at oklch(10% 0.005 260)
+  brand       at oklch(90% 0.16 95)
+  brandHover  at oklch(95% 0.13 95)
+  readingGray at oklch(96% 0.005 260)
+  surface1    at oklch(16% 0.005 270)
+  surface2    at oklch(22% 0.005 280)
+  text        at oklch(98% 0.005 260)
+  textMuted   at oklch(86% 0.005 260)
+  border      at oklch(78% 0.10 95)
+  link        at oklch(90% 0.16 95)
+  accent      at oklch(90% 0.15 270)
+  onAccent    at oklch(10% 0.005 260)
+  bonus       at oklch(90% 0.15 155)
+  player      at oklch(96% 0.10 95)
 }
 
 theme synthwave {
@@ -177,6 +254,7 @@ theme synthwave {
   var brandH  = 340
   canvas      at oklch(27% 0.12 305)
   brand       at oklch(80% 0.16 340)
+  brandHover  at oklch(86% 0.13 340)
   readingGray at oklch(86% 0.04 315)
   surface1    at oklch(33% 0.12 315)
   surface2    at oklch(39% 0.12 325)
@@ -185,11 +263,12 @@ theme synthwave {
   border      at oklch(68% 0.10 340)
   link        at oklch(80% 0.16 340)
   accent      at oklch(80% 0.15 155)
+  onAccent    at oklch(27% 0.12 305)
   bonus       at oklch(80% 0.15 40)
   player      at oklch(93% 0.10 340)
 }
 
-theme blueprint {
+theme hydroZone {
   var canvasL = 0.28
   var canvasC = 0.13
   var canvasH = 262
@@ -198,6 +277,7 @@ theme blueprint {
   var brandH  = 78
   canvas      at oklch(28% 0.13 262)
   brand       at oklch(82% 0.16 78)
+  brandHover  at oklch(88% 0.13 78)
   readingGray at oklch(88% 0.04 220)
   surface1    at oklch(34% 0.13 272)
   surface2    at oklch(40% 0.13 282)
@@ -206,11 +286,12 @@ theme blueprint {
   border      at oklch(70% 0.10 78)
   link        at oklch(82% 0.16 78)
   accent      at oklch(82% 0.15 253)
+  onAccent    at oklch(28% 0.13 262)
   bonus       at oklch(82% 0.15 138)
   player      at oklch(93% 0.10 78)
 }
 
-theme forest {
+theme jungleBiome {
   var canvasL = 0.27
   var canvasC = 0.075
   var canvasH = 165
@@ -219,6 +300,7 @@ theme forest {
   var brandH  = 128
   canvas      at oklch(27% 0.075 165)
   brand       at oklch(82% 0.16 128)
+  brandHover  at oklch(88% 0.13 128)
   readingGray at oklch(88% 0.04 145)
   surface1    at oklch(33% 0.075 175)
   surface2    at oklch(39% 0.075 185)
@@ -227,11 +309,12 @@ theme forest {
   border      at oklch(70% 0.10 128)
   link        at oklch(82% 0.16 128)
   accent      at oklch(82% 0.15 303)
+  onAccent    at oklch(27% 0.075 165)
   bonus       at oklch(82% 0.15 188)
   player      at oklch(93% 0.10 128)
 }
 
-theme terracotta {
+theme questLog {
   var canvasL = 0.92
   var canvasC = 0.045
   var canvasH = 64
@@ -246,6 +329,7 @@ theme terracotta {
   var accentC = 0.13
   canvas      at oklch(92% 0.045 64)
   brand       at oklch(48% 0.16 28)
+  brandHover  at oklch(43% 0.13 28)
   readingGray at oklch(28% 0.03 45)
   surface1    at oklch(87% 0.045 74)
   surface2    at oklch(82% 0.045 84)
@@ -254,6 +338,7 @@ theme terracotta {
   border      at oklch(50% 0.10 28)
   link        at oklch(48% 0.16 28)
   accent      at oklch(48% 0.13 203)
+  onAccent    at oklch(92% 0.045 64)
   bonus       at oklch(48% 0.13 88)
   player      at oklch(28% 0.10 28)
   danger      at oklch(48% 0.15 25)
@@ -261,7 +346,7 @@ theme terracotta {
   success     at oklch(48% 0.13 152)
 }
 
-theme matcha {
+theme powerUp {
   var canvasL = 0.93
   var canvasC = 0.042
   var canvasH = 132
@@ -276,6 +361,7 @@ theme matcha {
   var accentC = 0.13
   canvas      at oklch(93% 0.042 132)
   brand       at oklch(45% 0.14 152)
+  brandHover  at oklch(40% 0.13 152)
   readingGray at oklch(28% 0.03 140)
   surface1    at oklch(88% 0.042 142)
   surface2    at oklch(83% 0.042 152)
@@ -284,37 +370,12 @@ theme matcha {
   border      at oklch(50% 0.10 152)
   link        at oklch(45% 0.14 152)
   accent      at oklch(45% 0.13 327)
+  onAccent    at oklch(93% 0.042 132)
   bonus       at oklch(45% 0.13 212)
   player      at oklch(28% 0.10 152)
   danger      at oklch(45% 0.15 25)
   warning     at oklch(45% 0.12 82)
   success     at oklch(45% 0.13 152)
-}
-
-theme highContrast {
-  var canvasL = 0.10
-  var canvasC = 0.005
-  var canvasH = 260
-  var brandL  = 0.90
-  var brandC  = 0.16
-  var brandH  = 95
-  var stepL   = 0.06
-  var textL   = 0.98
-  var mutedL  = 0.86
-  var borderL = 0.78
-  var focalL  = 0.96
-  canvas      at oklch(10% 0.005 260)
-  brand       at oklch(90% 0.16 95)
-  readingGray at oklch(96% 0.005 260)
-  surface1    at oklch(16% 0.005 270)
-  surface2    at oklch(22% 0.005 280)
-  text        at oklch(98% 0.005 260)
-  textMuted   at oklch(86% 0.005 260)
-  border      at oklch(78% 0.10 95)
-  link        at oklch(90% 0.16 95)
-  accent      at oklch(90% 0.15 270)
-  bonus       at oklch(90% 0.15 155)
-  player      at oklch(96% 0.10 95)
 }
 
 solver gauss-newton iterations 250 tolerance 1e-6`,
@@ -328,8 +389,8 @@ solver gauss-newton iterations 250 tolerance 1e-6`,
 .muted { color: var(--color-text-muted); }
 .card { background: var(--color-surface-1); border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; margin: 12px 0; }
 .card .card { background: var(--color-surface-2); }
-.btn { display: inline-block; background: var(--color-brand); color: var(--color-canvas); border-radius: 6px; padding: 6px 12px; font-weight: 700; }
-.badge { display: inline-block; background: var(--color-success); color: var(--color-canvas); border-radius: 6px; padding: 6px 12px; font-weight: 700; }
-.bonus { display: inline-block; background: var(--color-bonus); color: var(--color-canvas); border-radius: 6px; padding: 6px 12px; font-weight: 700; }`,
+.btn { display: inline-block; background: var(--color-brand); color: var(--color-on-accent); border-radius: 6px; padding: 6px 12px; font-weight: 700; }
+.badge { display: inline-block; background: var(--color-success); color: var(--color-on-accent); border-radius: 6px; padding: 6px 12px; font-weight: 700; }
+.bonus { display: inline-block; background: var(--color-bonus); color: var(--color-on-accent); border-radius: 6px; padding: 6px 12px; font-weight: 700; }`,
   },
 };

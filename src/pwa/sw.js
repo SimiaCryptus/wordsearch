@@ -1,9 +1,10 @@
 // Minimal offline-first service worker for the app shell.
 
-const CACHE = 'mws-v4';
+const CACHE = 'mws-v5';
 const ASSETS = [
   './',
   './index.html',
+  './theme-boot.js',
   './tokens.css',
   './themes.js',
   './style.css',
@@ -12,6 +13,7 @@ const ASSETS = [
   './vendor/tartlet-player.mjs',
   './src/index.js',
   './src/color/oklab.js',
+  './src/color/themeSync.js',
   './src/ui/themePicker.js',
   './src/audio/audioManager.js',
   './src/audio/sfxEngine.js',

@@ -1,6 +1,5 @@
 import { themes, defaultTheme, applyTheme, getTheme } from '../../themes.js';
-
-const STORAGE_KEY = 'wordsearch-theme';
+import { createThemeSync } from '../color/themeSync.js';
 
 function syncThemeColorMeta(themeId) {
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -12,21 +11,33 @@ function syncThemeColorMeta(themeId) {
 }
 
 /**
- * Initialize the extensible ThemeCAD swatch theme picker from `themes.js`.
- * Adding a new theme to `theme.themecad.js` and running `npm run solve:theme`
- * automatically surfaces it in this picker with zero JS edits.
+ * Initialize the extensible ThemeCAD swatch theme picker from `themes.js`,
+ * synchronized with Cognotik's site-wide `cognotik:theme` storage and
+ * `cognotik:themechange` event bus (standalone-safe).
  */
 export function initThemePicker({ dropdownEl, listEl, onSelect } = {}) {
-  let saved = null;
-  try {
-    saved = localStorage.getItem(STORAGE_KEY);
-  } catch {
-    saved = null;
-  }
-  const activeId = themes.some((t) => t.id === saved) ? saved : defaultTheme;
-  applyTheme(activeId);
-  syncThemeColorMeta(activeId);
-  onSelect?.(activeId);
+  const updateActiveOption = (themeId) => {
+    if (!listEl) return;
+    for (const el of listEl.querySelectorAll('.theme-option')) {
+      el.classList.toggle('active', el.dataset.themeId === themeId);
+    }
+  };
+
+  const sync = createThemeSync({
+    gameId: 'wordsearch',
+    themes,
+    legacyStorageKeys: ['wordsearch-theme'],
+    onApply: (themeId, { source }) => {
+      applyTheme(themeId);
+      syncThemeColorMeta(themeId);
+      updateActiveOption(themeId);
+      if (source === 'game') {
+        onSelect?.(themeId);
+      }
+    },
+  });
+
+  const activeId = sync.getTheme();
 
   if (!listEl) return activeId;
 
@@ -51,17 +62,7 @@ export function initThemePicker({ dropdownEl, listEl, onSelect } = {}) {
     btn.append(chips, label);
 
     btn.addEventListener('click', () => {
-      try {
-        localStorage.setItem(STORAGE_KEY, t.id);
-      } catch {
-        // Ignore storage quota / privacy mode errors
-      }
-      applyTheme(t.id);
-      syncThemeColorMeta(t.id);
-      onSelect?.(t.id);
-      for (const el of listEl.querySelectorAll('.theme-option')) {
-        el.classList.toggle('active', el.dataset.themeId === t.id);
-      }
+      sync.select(t.id);
       if (dropdownEl) dropdownEl.open = false;
     });
 

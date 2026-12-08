@@ -6,6 +6,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 :root {
+  color-scheme: dark;
   --gap: 0.75rem;
 
   /* Semantic aliases backed by ThemeCAD tokens */
@@ -39,6 +40,22 @@
 
   --speed: 0.25s;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='mainMenu'],
+[data-theme='hardcoreMode'],
+[data-theme='synthwave'],
+[data-theme='hydroZone'],
+[data-theme='jungleBiome'],
+[data-theme-scheme='dark'] {
+  color-scheme: dark;
+}
+
+[data-theme='newGame'],
+[data-theme='questLog'],
+[data-theme='powerUp'],
+[data-theme-scheme='light'] {
+  color-scheme: light;
 }
 
 * {
