@@ -8,6 +8,7 @@
   "href": "index.html",
   "readme": "README.md",
   "video": "/videos/wordsearch.mp4",
+  "thumbnail": "logo.svg",
   "launchLabel": "Open the Predictive Markov Wordsearch",
   "pitch": "A wordsearch where the filler letters aren't random — a character-level Markov model trained on reference text camouflages hidden words in plausible language fragments across every reading direction."
 }
