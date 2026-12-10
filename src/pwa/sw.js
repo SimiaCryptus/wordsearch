@@ -1,6 +1,6 @@
 // Minimal offline-first service worker for the app shell.
 
-const CACHE = 'mws-v5';
+const CACHE = 'mws-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,7 @@ const ASSETS = [
   './src/ui/urlState.js',
   './src/ui/playMode.js',
   './src/ui/collapseMode.js',
+  './src/ui/multiplayer.js',
   './src/ui/sidebarResize.js',
   './src/generator.js',
   './src/grid/Grid.js',
@@ -67,6 +68,14 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  try {
+    const url = new URL(event.request.url);
+    if (url.pathname.startsWith('/api/mp/') || url.pathname.startsWith('/ws/mp/')) {
+      return;
+    }
+  } catch {
+    /* ignore malformed URL */
+  }
   event.respondWith(
     caches.match(event.request).then(
       (cached) =>

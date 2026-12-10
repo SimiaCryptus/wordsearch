@@ -67,6 +67,21 @@ export function updateGridFont(container, opts = {}) {
 }
 
 /**
+ * Recompute and apply --cell-size and --cell-font on an already-rendered grid
+ * without rebuilding the DOM or wiping in-progress game state.
+ * @param {HTMLElement} container
+ * @param {import('../grid/Grid.js').Grid} grid
+ * @param {object} [opts]
+ */
+export function resizeGrid(container, grid, opts = {}) {
+  const table = container && container.querySelector('table.ws-grid');
+  if (!table || !grid) return false;
+  const cellSize = computeCellSize(container, grid);
+  applyCellSize(table, cellSize, opts);
+  return true;
+}
+
+/**
  * Render grid into a container as a table of cells.
  * @param {HTMLElement} container
  * @param {import('../grid/Grid.js').Grid} grid

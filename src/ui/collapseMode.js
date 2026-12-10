@@ -50,6 +50,20 @@ function elapsed() {
 function updateTimer(root) {
   if (!state) return;
   const el = root.querySelector('#collapse-timer');
+  if (state.mp && state.mp.active && state.mp.roundEndsAt) {
+    const remaining = Math.max(0, state.mp.roundEndsAt - Date.now());
+    if (el) el.textContent = formatTime(remaining);
+    if (remaining <= 0 && !state.finished) {
+      state.finished = true;
+      clearInterval(state.tick);
+      const status = root.querySelector('#collapse-status');
+      if (status) status.textContent = `⏱ Time's up! Final score: ${state.score} pts`;
+      if (typeof state.mp.onFinish === 'function') {
+        state.mp.onFinish({ score: state.score, wordsCleared: state.wordsCleared });
+      }
+    }
+    return;
+  }
   if (el) el.textContent = formatTime(elapsed());
 }
 
@@ -405,15 +419,18 @@ export function initCollapse(root, grid, cfg = {}) {
     dict,
     foundList: [],
     score: 0,
+    wordsCleared: 0,
     anchor: null,
     tick: null,
     paused: !!cfg.startPaused,
+    finished: false,
     accumulatedMs: 0,
     segmentStart: Date.now(),
     busy: false,
     fill: generateFillState,
     audio: cfg.audio || null,
     streak: 0,
+    mp: cfg.multiplayer && cfg.multiplayer.active ? cfg.multiplayer : null,
   };
 
   state.tick = setInterval(() => updateTimer(root), 250);
@@ -423,7 +440,7 @@ export function initCollapse(root, grid, cfg = {}) {
   updateFoundList(root);
 
   const onCell = (td) => {
-    if (state.paused || state.busy) return;
+    if (state.paused || state.busy || state.finished) return;
     if (state.audio && !state.audio.unlocked) {
       state.audio.unlockAndStartMusic();
     }
@@ -448,10 +465,19 @@ export function initCollapse(root, grid, cfg = {}) {
     const status = root.querySelector('#collapse-status');
     if (match) {
       state.score += match.points;
+      state.wordsCleared += 1;
       state.streak += 1;
       state.foundList.unshift(match);
       state.foundList = state.foundList.slice(0, 30);
-      recordCollapseScore(state.classicMode, state.score);
+      if (!state.mp || !state.mp.active) {
+        recordCollapseScore(state.classicMode, state.score);
+      } else if (typeof state.mp.onClear === 'function') {
+        state.mp.onClear({
+          score: state.score,
+          wordsCleared: state.wordsCleared,
+          lastWord: match.word,
+        });
+      }
       updateScore(root);
       updateBestDisplay(root);
       updateFoundList(root);

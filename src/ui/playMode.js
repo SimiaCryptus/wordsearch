@@ -48,14 +48,39 @@ function updateTimer(root) {
   if (el) el.textContent = formatTime(elapsed());
 }
 
+function finderInitials(name) {
+  const clean = String(name || 'P').trim();
+  const parts = clean.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return clean.slice(0, 2).toUpperCase();
+}
+
+function scoreForWord(kind, word) {
+  if (kind === 'bonus') return 5;
+  return 10 + (word.length >= 7 ? word.length : 0);
+}
+
 function updateWordList(root) {
   const list = root.querySelector('#play-words');
-  if (!list) return;
+  if (!list || !state) return;
   list.innerHTML = '';
   for (const p of state.placements) {
     const li = document.createElement('li');
-    li.textContent = p.word.toUpperCase();
-    if (state.found.has(p.word)) li.classList.add('found');
+    const label = document.createElement('span');
+    label.textContent = p.word.toUpperCase();
+    li.appendChild(label);
+    if (state.found.has(p.word)) {
+      li.classList.add('found');
+      const owner = state.owners && state.owners.get(p.word);
+      if (owner != null) {
+        li.dataset.seat = String(owner.seatIndex);
+        const badge = document.createElement('span');
+        badge.className = 'mp-finder-badge';
+        badge.textContent = finderInitials(owner.finderName);
+        badge.title = `Found by ${owner.finderName}`;
+        li.appendChild(badge);
+      }
+    }
     list.appendChild(li);
   }
 }
@@ -63,7 +88,7 @@ function updateWordList(root) {
 function updateBonusList(root) {
   const wrap = root.querySelector('#play-bonus-wrap');
   const list = root.querySelector('#play-bonus');
-  if (!list) return;
+  if (!list || !state) return;
   list.innerHTML = '';
   if (state.bonus.size === 0) {
     if (wrap) wrap.hidden = true;
@@ -72,8 +97,19 @@ function updateBonusList(root) {
   if (wrap) wrap.hidden = false;
   for (const w of state.bonus) {
     const li = document.createElement('li');
-    li.textContent = w.toUpperCase();
+    const label = document.createElement('span');
+    label.textContent = w.toUpperCase();
+    li.appendChild(label);
     li.classList.add('found', 'bonus');
+    const owner = state.bonusOwners && state.bonusOwners.get(w);
+    if (owner != null) {
+      li.dataset.seat = String(owner.seatIndex);
+      const badge = document.createElement('span');
+      badge.className = 'mp-finder-badge';
+      badge.textContent = finderInitials(owner.finderName);
+      badge.title = `Found by ${owner.finderName}`;
+      li.appendChild(badge);
+    }
     list.appendChild(li);
   }
 }
@@ -156,10 +192,15 @@ function launchConfetti(root) {
   setTimeout(() => layer.remove(), 3200);
 }
 
-function markFound(cells, cls = 'found-cell') {
+function markFound(cells, cls = 'found-cell', seatIndex = null) {
   for (const c of cells) {
     const td = cellAt(state.table, c.x, c.y);
-    if (td) td.classList.add(cls);
+    if (td) {
+      td.classList.add(cls);
+      if (seatIndex != null) {
+        td.dataset.seat = String(seatIndex);
+      }
+    }
   }
 }
 /**
@@ -219,16 +260,14 @@ function overlapsPlacement(cells) {
   return false;
 }
 
-function tryMatch(cells) {
+function checkMatchCandidate(cells) {
   const word = readSelection(cells);
   const rev = [...word].reverse().join('');
   // First, check the expected target words.
   for (const p of state.placements) {
     if (state.found.has(p.word)) continue;
     if (p.word === word || p.word === rev) {
-      state.found.add(p.word);
-      markFound(cells);
-      return { type: 'target', word: p.word };
+      return { kind: 'target', word: p.word, points: scoreForWord('target', p.word) };
     }
   }
   // Otherwise, see if the selection forms a real dictionary word. Grant a
@@ -238,12 +277,29 @@ function tryMatch(cells) {
   if (word.length >= MIN_BONUS_LEN && cells.length >= MIN_BONUS_LEN && !overlapsPlacement(cells)) {
     const candidate = state.dict.has(word) ? word : state.dict.has(rev) ? rev : null;
     if (candidate && !state.bonus.has(candidate)) {
-      state.bonus.add(candidate);
-      markFound(cells, 'bonus-cell');
-      return { type: 'bonus', word: candidate };
+      return { kind: 'bonus', word: candidate, points: scoreForWord('bonus', candidate) };
     }
   }
   return null;
+}
+
+function isAlreadyClaimedSelection(cells) {
+  const word = readSelection(cells);
+  const rev = [...word].reverse().join('');
+  return state.found.has(word) || state.found.has(rev) || state.bonus.has(word) || state.bonus.has(rev);
+}
+
+function tryMatch(cells) {
+  const cand = checkMatchCandidate(cells);
+  if (!cand) return null;
+  if (cand.kind === 'target') {
+    state.found.add(cand.word);
+    markFound(cells);
+    return { type: 'target', word: cand.word };
+  }
+  state.bonus.add(cand.word);
+  markFound(cells, 'bonus-cell');
+  return { type: 'bonus', word: cand.word };
 }
 
 function finishIfDone(root) {
@@ -305,6 +361,9 @@ export function initPlay(root, grid, placement, cfg = {}) {
     placements: placement.placed.slice(),
     found: new Set(),
     bonus: new Set(),
+    owners: new Map(),
+    bonusOwners: new Map(),
+    mp: cfg.multiplayer && cfg.multiplayer.active ? cfg.multiplayer : null,
     dict,
     anchor: null,
     tick: null,
@@ -323,7 +382,7 @@ export function initPlay(root, grid, placement, cfg = {}) {
   updateBonusList(root);
 
   const onCell = (td) => {
-    if (state.paused) return;
+    if (state.paused || state.finished) return;
     if (state.audio && !state.audio.unlocked) {
       state.audio.unlockAndStartMusic();
     }
@@ -344,8 +403,34 @@ export function initPlay(root, grid, placement, cfg = {}) {
       if (state.audio) state.audio.sfx.playWrong();
       return;
     }
-    const matched = tryMatch(cells);
     const status = root.querySelector('#play-status');
+    if (state.mp && state.mp.active) {
+      const cand = checkMatchCandidate(cells);
+      if (cand) {
+        if (typeof state.mp.onLocalClaim === 'function') {
+          state.mp.onLocalClaim({
+            kind: cand.kind,
+            word: cand.word,
+            cells,
+            points: cand.points,
+          });
+        }
+      } else {
+        if (status) {
+          status.textContent = isAlreadyClaimedSelection(cells)
+            ? 'Already claimed — find another word!'
+            : 'Not quite — keep looking!';
+        }
+        state.streak = 0;
+        if (state.audio) {
+          state.audio.sfx.playWrong();
+          state.audio.setTelemetry({ streak: 0 });
+        }
+        flashWrong(cells);
+      }
+      return;
+    }
+    const matched = tryMatch(cells);
     if (matched && matched.type === 'target') {
       if (status) status.textContent = `✨ Found ${matched.word.toUpperCase()}!`;
       state.streak += 1;
@@ -448,4 +533,116 @@ export function stopPlay() {
   }
   if (state && state.tick) clearInterval(state.tick);
   state = null;
+}
+
+/**
+ * Apply an authoritative multiplayer word claim received from the server.
+ * @param {Document|HTMLElement} root
+ * @param {{ word: string, kind?: 'target'|'bonus', cells?: Array, senderId?: string, seatIndex?: number, finderName?: string, points?: number, replayed?: boolean, isSelf?: boolean }} claim
+ * @returns {boolean} true if applied, false if duplicate/invalid
+ */
+export function applyRemoteClaim(root, claim) {
+  if (!state || !claim || !claim.word) return false;
+  const word = String(claim.word).toLowerCase();
+  const kind = claim.kind === 'bonus' ? 'bonus' : 'target';
+  const seatIndex = Number.isFinite(claim.seatIndex) ? claim.seatIndex % 8 : 0;
+  const finderName = claim.finderName || 'Player';
+  const points = Number.isFinite(claim.points) ? claim.points : scoreForWord(kind, word);
+  const replayed = Boolean(claim.replayed);
+  const isSelf = Boolean(claim.isSelf);
+
+  let resolvedCells = null;
+  if (Array.isArray(claim.cells) && claim.cells.length >= 2) {
+    const parsePt = (pt) =>
+      Array.isArray(pt) ? { x: Number(pt[0]), y: Number(pt[1]) } : { x: Number(pt.x), y: Number(pt.y) };
+    const start = parsePt(claim.cells[0]);
+    const end = parsePt(claim.cells[claim.cells.length - 1]);
+    if (Number.isFinite(start.x) && Number.isFinite(start.y) && Number.isFinite(end.x) && Number.isFinite(end.y)) {
+      resolvedCells = lineCells(start, end);
+    }
+  }
+
+  if (kind === 'target') {
+    const placement = state.placements.find((p) => p.word === word);
+    if (!placement || state.found.has(word)) return false;
+    if (!resolvedCells && Array.isArray(placement.coords)) {
+      resolvedCells = placement.coords;
+    }
+    state.found.add(word);
+    state.owners.set(word, { seatIndex, finderName, senderId: claim.senderId || '', points });
+    if (resolvedCells) markFound(resolvedCells, 'found-cell', seatIndex);
+  } else {
+    if (state.bonus.has(word)) return false;
+    state.bonus.add(word);
+    state.bonusOwners.set(word, { seatIndex, finderName, senderId: claim.senderId || '', points });
+    if (resolvedCells) markFound(resolvedCells, 'bonus-cell', seatIndex);
+  }
+
+  updateWordList(root);
+  updateBonusList(root);
+
+  if (!replayed) {
+    const status = root.querySelector('#play-status');
+    if (status) {
+      status.classList.remove('win');
+      const who = isSelf ? 'You' : finderName;
+      status.textContent =
+        kind === 'bonus'
+          ? `🌟 ${who} found bonus ${word.toUpperCase()} (+${points} pts)!`
+          : `✨ ${who} found ${word.toUpperCase()} (+${points} pts)!`;
+    }
+    if (state.audio) {
+      const progress = state.placements.length ? state.found.size / state.placements.length : 0;
+      if (isSelf) {
+        state.streak += 1;
+        if (kind === 'bonus') {
+          state.audio.sfx.playBonusWord();
+          state.audio.setTelemetry({ progress, streak: state.streak, cascadeBoost: 0.55 });
+        } else {
+          state.audio.sfx.playWordFound({
+            combo: state.streak,
+            wordLength: word.length,
+            xNorm: 0.5,
+          });
+          state.audio.setTelemetry({ progress, streak: state.streak, cascadeBoost: 0.35 });
+        }
+      } else {
+        state.audio.sfx.playSelect({ xNorm: 0.5 });
+        state.audio.setTelemetry({ progress });
+      }
+    }
+  }
+
+  if (state.found.size === state.placements.length && state.placements.length > 0 && !state.finished) {
+    clearInterval(state.tick);
+    state.finished = true;
+    if (!replayed) {
+      launchConfetti(root);
+      if (state.audio) {
+        state.audio.sfx.playVictory();
+        state.audio.setTelemetry({ progress: 1, cascadeBoost: 0.8 });
+      }
+    }
+    if (state.mp && typeof state.mp.onAllFound === 'function') {
+      state.mp.onAllFound({ elapsedMs: elapsed(), replayed });
+    }
+  }
+
+  return true;
+}
+
+export function setPlayStatus(root, text, { win = false } = {}) {
+  const status = root.querySelector('#play-status');
+  if (!status) return;
+  status.textContent = text;
+  status.classList.toggle('win', Boolean(win));
+}
+
+export function getPlayProgress() {
+  if (!state) return { foundCount: 0, totalCount: 0, finished: false };
+  return {
+    foundCount: state.found.size,
+    totalCount: state.placements.length,
+    finished: Boolean(state.finished),
+  };
 }

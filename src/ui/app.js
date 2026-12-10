@@ -2,7 +2,7 @@
 // Game Configuration menu, and navigable/linkable URL state.
 
 import { generatePuzzle } from '../generator.js';
-import { renderGrid, gridToPNG, gridToText } from './render.js';
+import { renderGrid, resizeGrid, gridToPNG, gridToText } from './render.js';
 import { readConfig, wireFileUpload, wireConfigPersistence } from './controls.js';
 import { loadExternalWordList } from '../grid/wordlist.js';
 import {
@@ -38,6 +38,7 @@ import {
   persistConfigToUrl,
   getModeFromUrl,
 } from './urlState.js';
+import { initMultiplayer, isMultiplayerActive } from './multiplayer.js';
 
 let lastGrid = null;
 let lastPlacement = null;
@@ -540,6 +541,7 @@ export async function initApp(root = document) {
   const toggleClassicBtn = root.querySelector('#btn-toggle-classic');
   if (toggleClassicBtn) {
     toggleClassicBtn.addEventListener('click', () => {
+      if (isMultiplayerActive()) return;
       unlockAudioOnGesture();
       if (audio) audio.sfx.playUiClick();
       const classicEl = root.querySelector('#cfg-classic');
@@ -673,7 +675,8 @@ export async function initApp(root = document) {
         setConfigOpen(root, false);
         return;
       }
-      // Otherwise toggle Pause in active gameplay.
+      // Otherwise toggle Pause in active gameplay (disabled in multiplayer).
+      if (isMultiplayerActive()) return;
       e.preventDefault();
       if (activeMode === 'collapse') {
         togglePauseCollapse();
@@ -702,6 +705,7 @@ export async function initApp(root = document) {
     if (helpOpen || welcomeOpen || configOpen) return;
 
     if (e.key === 'p' || e.key === 'P') {
+      if (isMultiplayerActive()) return;
       e.preventDefault();
       if (activeMode === 'collapse') {
         togglePauseCollapse();
@@ -717,10 +721,10 @@ export async function initApp(root = document) {
     }
   });
 
-  // Auto-pause live timer when switching tabs or backgrounding the window.
+  // Auto-pause live timer when switching tabs or backgrounding the window (single-player only).
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) return;
-    if (welcomeOpen || configOpen) return;
+    if (welcomeOpen || configOpen || isMultiplayerActive()) return;
     if (activeMode === 'collapse') {
       if (!isCollapsePaused()) togglePauseCollapse();
     } else {
@@ -732,6 +736,7 @@ export async function initApp(root = document) {
   const configBtn = root.querySelector('#btn-config');
   if (configBtn) {
     configBtn.addEventListener('click', () => {
+      if (isMultiplayerActive()) return;
       unlockAudioOnGesture();
       if (audio) audio.sfx.playUiClick();
       setConfigOpen(root, !configOpen);
@@ -797,6 +802,7 @@ export async function initApp(root = document) {
   const pNew = root.querySelector('#btn-play-new');
   if (pNew) {
     pNew.addEventListener('click', () => {
+      if (isMultiplayerActive()) return;
       unlockAudioOnGesture();
       if (audio) audio.sfx.playUiClick();
       startGame(root, { push: true, forceNewSeed: true });
@@ -805,6 +811,7 @@ export async function initApp(root = document) {
   const pPause = root.querySelector('#btn-play-pause');
   if (pPause) {
     pPause.addEventListener('click', () => {
+      if (isMultiplayerActive()) return;
       unlockAudioOnGesture();
       const paused = togglePausePlay();
       pPause.textContent = paused ? 'Resume' : 'Pause';
@@ -815,6 +822,7 @@ export async function initApp(root = document) {
   const cNew = root.querySelector('#btn-collapse-new');
   if (cNew) {
     cNew.addEventListener('click', () => {
+      if (isMultiplayerActive()) return;
       unlockAudioOnGesture();
       if (audio) audio.sfx.playUiClick();
       startGame(root, { push: true, forceNewSeed: true });
@@ -823,6 +831,7 @@ export async function initApp(root = document) {
   const cPause = root.querySelector('#btn-collapse-pause');
   if (cPause) {
     cPause.addEventListener('click', () => {
+      if (isMultiplayerActive()) return;
       unlockAudioOnGesture();
       const paused = togglePauseCollapse();
       cPause.textContent = paused ? 'Resume' : 'Pause';
@@ -859,29 +868,20 @@ export async function initApp(root = document) {
     syncFromUrl(root, { isInitial: false });
   });
 
-  // Re-fit the grid when the viewport changes size (debounced).
+  // Re-fit the grid when the viewport changes size (debounced) without wiping game state.
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       if (!lastGrid) return;
       const cfg = readConfig(root);
-      if (configOpen && configDirty) {
-        renderGrid(root.querySelector('#grid'), lastGrid, {
+      const container = root.querySelector('#grid');
+      if (!resizeGrid(container, lastGrid, { fontScale: cfg.fontScale, fontFamily: cfg.fontFamily })) {
+        renderGrid(container, lastGrid, {
           debug: cfg.debug,
           lattice: cfg.lattice,
           fontScale: cfg.fontScale,
           fontFamily: cfg.fontFamily,
-        });
-      } else if (activeMode === 'play' && lastPlacement) {
-        initPlay(root, lastGrid, lastPlacement, { ...cfg, audio, startPaused: welcomeOpen || isPlayPaused() });
-      } else if (activeMode === 'collapse') {
-        initCollapse(root, lastGrid, {
-          ...cfg,
-          model: lastModel,
-          reverseModel: lastReverseModel,
-          audio,
-          startPaused: welcomeOpen || isCollapsePaused(),
         });
       }
     }, 150);
@@ -889,4 +889,151 @@ export async function initApp(root = document) {
 
   // Load initial state from URL (or defaults) and show Welcome Overlay (unless bypassed).
   await syncFromUrl(root, { isInitial: true });
+
+  // Register online multiplayer adapter (zero network activity unless ?room= or user opens panel).
+  initMultiplayer(root, {
+    getShareableSettings: (docRoot, mpMode) => {
+      const val = (id, def) => {
+        const el = docRoot.querySelector(`#${id}`);
+        return el ? el.value : def;
+      };
+      const chk = (id, def = false) => {
+        const el = docRoot.querySelector(`#${id}`);
+        return el ? Boolean(el.checked) : def;
+      };
+      return {
+        mode: mpMode === 'collapse_race' ? 'collapse' : 'play',
+        classic: chk('cfg-classic', false),
+        preset: val('cfg-preset', DEFAULT_PRESET) || DEFAULT_PRESET,
+        w: parseInt(val('cfg-width', '15'), 10) || 15,
+        h: parseInt(val('cfg-height', '15'), 10) || 15,
+        order: parseInt(val('cfg-order', '3'), 10) || 3,
+        lattice: val('cfg-lattice', 'square') || 'square',
+        combiner: val('cfg-combiner', 'vote') || 'vote',
+        sampling: val('cfg-sampling', 'weighted') || 'weighted',
+        wordcount: parseInt(val('cfg-wordcount', '0'), 10) || 0,
+        maxadj: parseInt(val('cfg-max-adjacency', '1'), 10) || 1,
+        nobackwards: chk('cfg-no-backwards', true),
+        noavoidwords: chk('cfg-no-avoid-words', false),
+        wordlisturl: val('cfg-wordlist-url', 'wordlist.txt') || 'wordlist.txt',
+        durationMs: 180000,
+      };
+    },
+
+    startMultiplayerRound: async (docRoot, opts) => {
+      const s = opts.settings || {};
+      const mpMode = opts.mpMode === 'collapse_race' ? 'collapse_race' : 'communal';
+      const targetMode = mpMode === 'collapse_race' ? 'collapse' : 'play';
+
+      setWelcomeOpen(docRoot, false);
+      configOpen = false;
+      configDirty = false;
+
+      const setVal = (id, v) => {
+        const el = docRoot.querySelector(`#${id}`);
+        if (el && v != null) el.value = String(v);
+      };
+      const setChk = (id, v) => {
+        const el = docRoot.querySelector(`#${id}`);
+        if (el && v != null) el.checked = Boolean(v);
+      };
+
+      const chosenPreset = s.preset || DEFAULT_PRESET;
+      setVal('cfg-preset', chosenPreset);
+      await applyPreset(docRoot, chosenPreset);
+
+      setVal('cfg-mode', targetMode);
+      setChk('cfg-classic', Boolean(s.classic));
+      if (s.w != null) setVal('cfg-width', s.w);
+      if (s.h != null) setVal('cfg-height', s.h);
+      if (s.order != null) setVal('cfg-order', s.order);
+      if (s.lattice != null) setVal('cfg-lattice', s.lattice);
+      if (s.combiner != null) setVal('cfg-combiner', s.combiner);
+      if (s.sampling != null) setVal('cfg-sampling', s.sampling);
+      if (s.wordcount != null) setVal('cfg-wordcount', s.wordcount);
+      if (s.maxadj != null) setVal('cfg-max-adjacency', s.maxadj);
+      if (s.nobackwards != null) setChk('cfg-no-backwards', s.nobackwards);
+      if (s.noavoidwords != null) setChk('cfg-no-avoid-words', s.noavoidwords);
+      if (s.wordlisturl != null) setVal('cfg-wordlist-url', s.wordlisturl);
+      setVal('cfg-seed', String(opts.seed || '1'));
+
+      const wlUrl = (s.wordlisturl && String(s.wordlisturl).trim()) || 'wordlist.txt';
+      await loadExternalWordList(wlUrl);
+
+      stopPlay();
+      stopCollapse();
+
+      const cfg = generateCurrentPuzzle(docRoot, { renderPreview: false });
+      if (!cfg) return;
+
+      activeMode = targetMode;
+      updatePanelsVisibility(docRoot);
+      updateClassicUi(docRoot);
+
+      if (activeMode === 'collapse') {
+        initCollapse(docRoot, lastGrid, {
+          ...cfg,
+          model: lastModel,
+          reverseModel: lastReverseModel,
+          audio,
+          startPaused: false,
+          multiplayer: {
+            active: true,
+            durationMs: opts.durationMs,
+            roundEndsAt: opts.roundEndsAt,
+            onClear: opts.onCollapseClear,
+            onFinish: opts.onCollapseFinish,
+          },
+        });
+      } else {
+        initPlay(docRoot, lastGrid, lastPlacement, {
+          ...cfg,
+          audio,
+          startPaused: false,
+          multiplayer: {
+            active: true,
+            onLocalClaim: opts.onLocalClaim,
+            onAllFound: opts.onAllFound,
+          },
+        });
+      }
+
+      if (audio) {
+        audio.setTelemetry({
+          mode: activeMode,
+          configOpen: false,
+          paused: false,
+          progress: 0,
+          streak: 0,
+          cascadeBoost: 0,
+        });
+      }
+    },
+
+    setMultiplayerUiLocked: (docRoot, locked) => {
+      const ids = [
+        'btn-play-pause',
+        'btn-collapse-pause',
+        'btn-play-new',
+        'btn-collapse-new',
+        'btn-config',
+        'btn-toggle-classic',
+      ];
+      for (const id of ids) {
+        const el = docRoot.querySelector(`#${id}`);
+        if (!el) continue;
+        el.disabled = Boolean(locked);
+        if (locked) {
+          if (!el.dataset.origTitle) el.dataset.origTitle = el.title || '';
+          el.title = 'Leave multiplayer room to use this control';
+        } else if (el.dataset.origTitle !== undefined) {
+          el.title = el.dataset.origTitle;
+        }
+      }
+    },
+
+    onLeaveMultiplayer: (docRoot) => {
+      startGame(docRoot, { push: false, forceNewSeed: true });
+    },
+  });
 }

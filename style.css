@@ -1416,3 +1416,298 @@ textarea:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================
+   Online Multiplayer (Communal Hunt & Collapse Race)
+   ThemeCAD-harmonized 8-seat palette & compact sidebar banner
+   ============================================================ */
+:root {
+  --mp-seat-0: var(--color-brand);
+  --mp-seat-1: var(--color-success);
+  --mp-seat-2: var(--color-bonus);
+  --mp-seat-3: var(--color-accent);
+  --mp-seat-4: var(--color-warning);
+  --mp-seat-5: var(--color-danger);
+  --mp-seat-6: color-mix(in oklab, var(--color-brand) 55%, var(--color-success));
+  --mp-seat-7: color-mix(in oklab, var(--color-bonus) 55%, var(--color-warning));
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* Per-seat color mapping via --seat-color custom property */
+[data-seat='0'] {
+  --seat-color: var(--mp-seat-0);
+}
+[data-seat='1'] {
+  --seat-color: var(--mp-seat-1);
+}
+[data-seat='2'] {
+  --seat-color: var(--mp-seat-2);
+}
+[data-seat='3'] {
+  --seat-color: var(--mp-seat-3);
+}
+[data-seat='4'] {
+  --seat-color: var(--mp-seat-4);
+}
+[data-seat='5'] {
+  --seat-color: var(--mp-seat-5);
+}
+[data-seat='6'] {
+  --seat-color: var(--mp-seat-6);
+}
+[data-seat='7'] {
+  --seat-color: var(--mp-seat-7);
+}
+
+table.ws-grid-play td.found-cell[data-seat],
+table.ws-grid-play td.bonus-cell[data-seat] {
+  background: var(--seat-color, var(--color-success));
+  color: var(--color-canvas);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--seat-color, var(--color-success)) 52%, transparent);
+}
+
+table.ws-grid-play td.found-cell[data-seat]:hover,
+table.ws-grid-play td.bonus-cell[data-seat]:hover {
+  background: var(--seat-color, var(--color-success));
+}
+
+#play-words li.found[data-seat],
+#play-bonus li.bonus[data-seat] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: color-mix(in oklab, var(--seat-color, var(--color-success)) 20%, transparent);
+  border-color: color-mix(in oklab, var(--seat-color, var(--color-success)) 60%, transparent);
+  color: var(--seat-color, var(--color-success));
+  text-decoration-color: color-mix(in oklab, var(--seat-color, var(--color-success)) 80%, transparent);
+}
+
+.mp-finder-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.28rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: var(--seat-color, var(--color-brand));
+  color: var(--color-canvas);
+}
+
+/* Compact in-game multiplayer status / leaderboard banner */
+.mp-banner {
+  margin-bottom: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--color-surface-2) 72%, transparent);
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.mp-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.mp-mode-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mp-round-pill,
+.mp-progress-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-canvas) 68%, transparent);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.mp-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+
+.mp-tag-ok {
+  background: color-mix(in oklab, var(--color-success) 22%, transparent);
+  color: var(--color-success);
+}
+
+.mp-tag-warn {
+  background: color-mix(in oklab, var(--color-warning) 24%, transparent);
+  color: var(--color-warning);
+}
+
+.mp-header-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mp-leave-btn {
+  border-color: color-mix(in oklab, var(--color-danger) 55%, transparent) !important;
+  color: var(--color-danger) !important;
+}
+
+.mp-qr-box {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--color-canvas) 60%, transparent);
+  border: 1px solid var(--border);
+}
+
+.mp-qr-svg {
+  flex: none;
+  line-height: 0;
+}
+
+.mp-qr-svg svg {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+}
+
+.mp-qr-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.mp-qr-caption {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--text-dim);
+}
+
+.mp-winner-banner {
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-success) 25%, transparent),
+    color-mix(in oklab, var(--color-brand) 22%, transparent)
+  );
+  border: 1px solid color-mix(in oklab, var(--color-success) 55%, transparent);
+}
+
+.mp-leaderboard {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.mp-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  background: color-mix(in oklab, var(--color-canvas) 52%, transparent);
+  border: 1px solid color-mix(in oklab, var(--seat-color, var(--color-border)) 35%, transparent);
+}
+
+.mp-row-off {
+  opacity: 0.58;
+}
+
+.mp-seat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--seat-color, var(--color-brand));
+  box-shadow: 0 0 6px color-mix(in oklab, var(--seat-color, var(--color-brand)) 65%, transparent);
+}
+
+.mp-player-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.mp-you {
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.mp-host-badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.32rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: color-mix(in oklab, var(--color-brand) 24%, transparent);
+  color: var(--color-brand);
+}
+
+.mp-player-score {
+  flex: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--text);
+}
+
+.mp-player-score small {
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.mp-footer-actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.mp-footer-actions button {
+  flex: 1;
+}
