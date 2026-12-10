@@ -3,6 +3,8 @@ import { combine } from './combiners.js';
 import { pickNextCell } from './adjacency.js';
 import { buildForbiddenIndex } from '../grid/wordlist.js';
 
+const UNIFORM_ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
+
 /**
  * Select a character from a distribution.
  * @param {Map<string,number>} dist
@@ -150,35 +152,41 @@ export function* fillGridSteps(grid, model, config = {}) {
     reverseModel = null,
     words = [],
     avoidWords = true,
+    uniformFill = false,
   } = config;
-  const alphabet = [...model.alphabet];
+  const alphabet = uniformFill || !model ? UNIFORM_ALPHABET : [...model.alphabet];
   const forbidden = avoidWords ? buildForbiddenIndex(words) : { set: new Set(), maxLen: 0 };
   let cell;
   let guard = grid.width * grid.height + 1;
   while ((cell = pickNextCell(grid, rng, lattice)) && guard-- > 0) {
     const { x, y } = cell;
-    const dists = [];
-    const contexts = [];
     const dirs = latticeDirections(lattice, y, { includeBackwards });
-    for (const d of dirs) {
-      const ctx = readContext(grid, x, y, d, model.order, lattice);
-      if (ctx) {
-        // Backward-oriented vectors are best predicted by a model trained on
-        // the reversed stream; their context must be reversed to match.
-        const useReverse = d.forward === false && reverseModel;
-        const queryCtx = useReverse ? [...ctx].reverse().join('') : ctx;
-        const dist = (useReverse ? reverseModel : model).predict(queryCtx);
-        if (dist.size) {
-          dists.push(dist);
-          contexts.push({ dir: d.name, ctx });
+    const avoid = forbiddenChars(grid, x, y, dirs, forbidden, lattice);
+    const contexts = [];
+    let ch;
+    if (uniformFill || !model) {
+      ch = select(null, sampling, rng, alphabet, avoid);
+    } else {
+      const dists = [];
+      for (const d of dirs) {
+        const ctx = readContext(grid, x, y, d, model.order, lattice);
+        if (ctx) {
+          // Backward-oriented vectors are best predicted by a model trained on
+          // the reversed stream; their context must be reversed to match.
+          const useReverse = d.forward === false && reverseModel;
+          const queryCtx = useReverse ? [...ctx].reverse().join('') : ctx;
+          const dist = (useReverse ? reverseModel : model).predict(queryCtx);
+          if (dist.size) {
+            dists.push(dist);
+            contexts.push({ dir: d.name, ctx });
+          }
         }
       }
+      let combined = dists.length ? combine(dists, combiner) : model.predict('');
+      // Avoid accidentally constructing any target word in the filler.
+      combined = pruneDistribution(combined, avoid);
+      ch = select(combined, sampling, rng, alphabet, avoid);
     }
-    let combined = dists.length ? combine(dists, combiner) : model.predict('');
-    // Avoid accidentally constructing any target word in the filler.
-    const avoid = forbiddenChars(grid, x, y, dirs, forbidden, lattice);
-    combined = pruneDistribution(combined, avoid);
-    const ch = select(combined, sampling, rng, alphabet, avoid);
     grid.set(x, y, ch);
     yield { x, y, ch, contexts };
   }
@@ -186,14 +194,15 @@ export function* fillGridSteps(grid, model, config = {}) {
 }
 /**
  * Fill all empty cells of the grid using directional Markov
- * predictions combined per config.
+ * predictions combined per config (or uniform-random letters in Classic mode).
  *
  * @param {import('../grid/Grid.js').Grid} grid
- * @param {import('../markov/MarkovModel.js').MarkovModel} model
+ * @param {import('../markov/MarkovModel.js').MarkovModel | null} model
  * @param {object} config
  * @param {string} [config.combiner]
  * @param {string} [config.sampling]
  * @param {() => number} [config.rng]
+ * @param {boolean} [config.uniformFill]
  */
 export function fillGrid(grid, model, config = {}) {
   const {
@@ -205,32 +214,38 @@ export function fillGrid(grid, model, config = {}) {
     reverseModel = null,
     words = [],
     avoidWords = true,
+    uniformFill = false,
   } = config;
-  const alphabet = [...model.alphabet];
+  const alphabet = uniformFill || !model ? UNIFORM_ALPHABET : [...model.alphabet];
   const forbidden = avoidWords ? buildForbiddenIndex(words) : { set: new Set(), maxLen: 0 };
 
   let cell;
   let guard = grid.width * grid.height + 1;
   while ((cell = pickNextCell(grid, rng, lattice)) && guard-- > 0) {
     const { x, y } = cell;
-    const dists = [];
     const dirs = latticeDirections(lattice, y, { includeBackwards });
-    for (const d of dirs) {
-      const ctx = readContext(grid, x, y, d, model.order, lattice);
-      if (ctx) {
-        // Use the reverse-trained model for backward-oriented vectors.
-        const useReverse = d.forward === false && reverseModel;
-        const queryCtx = useReverse ? [...ctx].reverse().join('') : ctx;
-        const dist = (useReverse ? reverseModel : model).predict(queryCtx);
-        if (dist.size) dists.push(dist);
-      }
-    }
-    // If no directional context available, fall back to unigram.
-    let combined = dists.length ? combine(dists, combiner) : model.predict('');
-    // Avoid accidentally constructing any target word in the filler.
     const avoid = forbiddenChars(grid, x, y, dirs, forbidden, lattice);
-    combined = pruneDistribution(combined, avoid);
-    const ch = select(combined, sampling, rng, alphabet, avoid);
+    let ch;
+    if (uniformFill || !model) {
+      ch = select(null, sampling, rng, alphabet, avoid);
+    } else {
+      const dists = [];
+      for (const d of dirs) {
+        const ctx = readContext(grid, x, y, d, model.order, lattice);
+        if (ctx) {
+          // Use the reverse-trained model for backward-oriented vectors.
+          const useReverse = d.forward === false && reverseModel;
+          const queryCtx = useReverse ? [...ctx].reverse().join('') : ctx;
+          const dist = (useReverse ? reverseModel : model).predict(queryCtx);
+          if (dist.size) dists.push(dist);
+        }
+      }
+      // If no directional context available, fall back to unigram.
+      let combined = dists.length ? combine(dists, combiner) : model.predict('');
+      // Avoid accidentally constructing any target word in the filler.
+      combined = pruneDistribution(combined, avoid);
+      ch = select(combined, sampling, rng, alphabet, avoid);
+    }
     grid.set(x, y, ch);
   }
   return grid;

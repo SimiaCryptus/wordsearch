@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'"
     />
     <meta name="theme-color" content="#7c5cff" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <title>Predictive Markov Wordsearch</title>
+    <title>Wordsearch</title>
     <script src="./theme-boot.js"></script>
     <link rel="stylesheet" href="./tokens.css" />
     <link rel="stylesheet" href="./style.css" />
@@ -64,6 +64,16 @@
           >
             ⚙ Configure
           </button>
+          <button
+            id="btn-help"
+            class="secondary small-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="help-modal"
+            title="How to play & keyboard shortcuts (?)"
+          >
+            ?
+          </button>
         </div>
       </div>
 
@@ -83,7 +93,11 @@
       <div id="panel-play">
         <fieldset>
           <legend>Play</legend>
-          <div>Time: <span id="play-timer">00:00</span></div>
+          <div class="hud-stats">
+            <div>Time: <span id="play-timer">00:00</span></div>
+            <div>Best: <span id="play-best">--:--</span></div>
+            <span id="classic-badge" class="classic-badge" hidden title="Classic square grid with uniform-random filler">CLASSIC</span>
+          </div>
           <p>Click the first letter, then the last letter of a word.</p>
           <ul id="play-words"></ul>
           <div id="play-bonus-wrap" hidden>
@@ -93,16 +107,23 @@
           <div class="actions">
             <button id="btn-play-pause" class="secondary" type="button">Pause</button>
             <button id="btn-play-new" type="button">New game</button>
+            <button id="btn-toggle-classic" class="secondary small-btn" type="button" aria-pressed="false" title="Toggle Classic square-grid mode (?classic=1)">
+              Classic Mode
+            </button>
           </div>
-          <div id="play-status"></div>
+          <div id="play-status" aria-live="polite"></div>
         </fieldset>
       </div>
 
       <div id="panel-collapse" hidden>
         <fieldset>
           <legend>Collapse</legend>
-          <div>Time: <span id="collapse-timer">00:00</span></div>
-          <div>Score: <span id="collapse-score">0</span></div>
+          <div class="hud-stats">
+            <div>Time: <span id="collapse-timer">00:00</span></div>
+            <div>Score: <span id="collapse-score">0</span></div>
+            <div>Best: <span id="collapse-best">0</span></div>
+            <span id="collapse-classic-badge" class="classic-badge" hidden title="Classic square grid with uniform-random filler">CLASSIC</span>
+          </div>
           <p>
             Find ANY real word (3+ letters) hidden in the grid, or a run of 3+ identical letters
             (e.g. AAA) or consecutive letters (e.g. XYZ). Matched tiles are removed, the tiles above
@@ -115,7 +136,7 @@
             <button id="btn-collapse-pause" class="secondary" type="button">Pause</button>
             <button id="btn-collapse-new" type="button">New game</button>
           </div>
-          <div id="collapse-status"></div>
+          <div id="collapse-status" aria-live="polite"></div>
         </fieldset>
       </div>
 
@@ -139,9 +160,16 @@
             <legend>Game Mode</legend>
             <label for="cfg-mode">Mode</label>
             <select id="cfg-mode">
-              <option value="play" selected>Classic Wordsearch</option>
+              <option value="play" selected>Wordsearch (find hidden list)</option>
               <option value="collapse">Collapse (endless word-clearing)</option>
             </select>
+            <label class="classic-toggle-label">
+              <input id="cfg-classic" type="checkbox" />
+              Classic Mode (square 8-dir grid, uniform-random filler)
+            </label>
+            <p id="cfg-classic-hint" class="field-hint" hidden>
+              Classic Mode active: Markov camouflage is off, using a standard square 8-direction grid.
+            </p>
           </fieldset>
 
           <fieldset>
@@ -277,6 +305,155 @@
     <main>
       <div id="grid"></div>
     </main>
+
+    <!-- Canonical Welcome Overlay -->
+    <section
+      id="welcome-overlay"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-title"
+      hidden
+    >
+      <div class="modal-card welcome-card">
+        <h1 id="welcome-title">Wordsearch</h1>
+        <p class="welcome-hook">
+          Hunt hidden words across a camouflaged letter grid — or switch to Classic square-grid play.
+        </p>
+
+        <div class="welcome-group">
+          <span class="welcome-label">Ruleset</span>
+          <div class="segmented-control" role="group" aria-label="Ruleset variant">
+            <button
+              id="btn-welcome-signature"
+              class="seg-btn active"
+              type="button"
+              aria-pressed="true"
+            >
+              Signature
+            </button>
+            <button
+              id="btn-welcome-classic"
+              class="seg-btn"
+              type="button"
+              aria-pressed="false"
+            >
+              Classic
+            </button>
+          </div>
+          <p id="welcome-variant-desc" class="welcome-desc">
+            Markov-camouflaged letter filler · Custom lattice &amp; presets
+          </p>
+        </div>
+
+        <div class="welcome-group">
+          <span class="welcome-label">Play Style</span>
+          <div class="segmented-control" role="group" aria-label="Play style">
+            <button
+              id="btn-welcome-playmode"
+              class="seg-btn active"
+              type="button"
+              aria-pressed="true"
+            >
+              Wordsearch
+            </button>
+            <button
+              id="btn-welcome-collapse"
+              class="seg-btn"
+              type="button"
+              aria-pressed="false"
+            >
+              Collapse
+            </button>
+          </div>
+        </div>
+
+        <div id="welcome-best" class="welcome-best" aria-live="polite"></div>
+
+        <div class="welcome-cta-row">
+          <button id="btn-welcome-play" class="welcome-play-btn" type="button">
+            Play
+          </button>
+        </div>
+
+        <div class="welcome-util-row">
+          <button id="btn-welcome-help" class="secondary small-btn" type="button">
+            How to Play (?)
+          </button>
+          <button id="btn-welcome-config" class="secondary small-btn" type="button">
+            ⚙ Configure
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Help & Keyboard Shortcuts Modal -->
+    <div
+      id="help-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-modal-title"
+      hidden
+    >
+      <div class="modal-card help-card">
+        <div class="modal-header">
+          <h2 id="help-modal-title">How to Play &amp; Shortcuts</h2>
+          <button
+            id="btn-help-close"
+            class="secondary small-btn"
+            type="button"
+            aria-label="Close help"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>
+            <strong>Select a word:</strong> Tap or click the <em>first letter</em> of a word, then
+            tap or click the <em>last letter</em> along a straight line.
+          </p>
+          <p>
+            <strong>Signature Mode:</strong> Empty cells are filled with language-aware Markov
+            camouflage letters (supporting square or hexagonal lattices).
+          </p>
+          <p>
+            <strong>Classic Mode (<code>?classic=1</code>):</strong> Standard square grid with
+            uniform-random filler letters and 8-direction hidden words. Personal bests are tracked
+            separately from Signature Mode.
+          </p>
+          <p>
+            <strong>Collapse Mode:</strong> Find any real 3+ letter word or 3+ identical/sequential
+            letter run to clear tiles and trigger gravity drops.
+          </p>
+          <h3>Keyboard Shortcuts</h3>
+          <table class="shortcuts-table">
+            <tbody>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td>Close modal/panel, or toggle Pause</td>
+              </tr>
+              <tr>
+                <td><kbd>P</kbd></td>
+                <td>Pause / Resume game</td>
+              </tr>
+              <tr>
+                <td><kbd>M</kbd></td>
+                <td>Toggle sound mute</td>
+              </tr>
+              <tr>
+                <td><kbd>?</kbd></td>
+                <td>Toggle this Help &amp; Shortcuts dialog</td>
+              </tr>
+              <tr>
+                <td><kbd>Enter</kbd> / <kbd>Space</kbd></td>
+                <td>Start playing from the Welcome screen</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="./src/index.js"></script>
   </body>

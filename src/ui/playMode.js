@@ -3,10 +3,26 @@
 import { renderInteractiveGrid, cellAt } from './render.js';
 import { latticeDirections, step } from '../grid/directions.js';
 import { getExternalWordList, cleanWordList } from '../grid/wordlist.js';
+import { getBestRecord, recordPlayTime, formatBestTime } from './bestScores.js';
 
 let state = null;
 
 const MIN_BONUS_LEN = 4;
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function updateBestDisplay(root) {
+  const el = root.querySelector('#play-best');
+  if (!el || !state) return;
+  const rec = getBestRecord(state.classicMode, 'play');
+  el.textContent = rec && rec.bestTimeMs ? formatBestTime(rec.bestTimeMs) : '--:--';
+}
 
 function key(x, y) {
   return `${x},${y}`;
@@ -110,6 +126,7 @@ function flashWrong(cells) {
   }
 }
 function launchConfetti(root) {
+  if (prefersReducedMotion()) return;
   const host = root.querySelector('#grid') || document.body;
   const cs = getComputedStyle(document.documentElement);
   const tokenVars = [
@@ -232,10 +249,15 @@ function tryMatch(cells) {
 function finishIfDone(root) {
   if (state.found.size === state.placements.length && state.placements.length) {
     clearInterval(state.tick);
+    state.finished = true;
+    const finalMs = elapsed();
+    const { isNewBest } = recordPlayTime(state.classicMode, finalMs);
+    updateBestDisplay(root);
     const status = root.querySelector('#play-status');
     if (status) {
       const bonusNote = state.bonus.size ? ` (+${state.bonus.size} bonus)` : '';
-      status.textContent = `🎉 Solved in ${formatTime(elapsed())}${bonusNote}! 🎉`;
+      const bestNote = isNewBest ? ' · New Best!' : '';
+      status.textContent = `🎉 Solved in ${formatTime(finalMs)}${bonusNote}${bestNote} 🎉`;
       status.classList.add('win');
     }
     launchConfetti(root);
@@ -279,13 +301,15 @@ export function initPlay(root, grid, placement, cfg = {}) {
     grid,
     table,
     lattice: grid.lattice || 'square',
+    classicMode: !!cfg.classicMode,
     placements: placement.placed.slice(),
     found: new Set(),
     bonus: new Set(),
     dict,
     anchor: null,
     tick: null,
-    paused: false,
+    paused: !!cfg.startPaused,
+    finished: false,
     accumulatedMs: 0,
     segmentStart: Date.now(),
     audio: cfg.audio || null,
@@ -294,6 +318,7 @@ export function initPlay(root, grid, placement, cfg = {}) {
 
   state.tick = setInterval(() => updateTimer(root), 250);
   updateTimer(root);
+  updateBestDisplay(root);
   updateWordList(root);
   updateBonusList(root);
 
@@ -366,7 +391,7 @@ export function initPlay(root, grid, placement, cfg = {}) {
  * @returns {boolean} the new paused state
  */
 export function togglePausePlay() {
-  if (!state) return false;
+  if (!state || state.finished) return false;
   const root = (state.table && state.table.ownerDocument) || document;
   if (state.paused) {
     // Resume.
@@ -386,11 +411,34 @@ export function togglePausePlay() {
     }
     setPauseOverlay(root, true);
   }
+  const pauseBtn = root.querySelector('#btn-play-pause');
+  if (pauseBtn) pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
   if (state.audio) {
     state.audio.sfx.playPause(state.paused);
     state.audio.setTelemetry({ paused: state.paused });
   }
   return state.paused;
+}
+
+export function resumePlaySilently() {
+  if (!state || state.finished || !state.paused) return;
+  state.paused = false;
+  state.segmentStart = Date.now();
+  const root = (state.table && state.table.ownerDocument) || document;
+  setPauseOverlay(root, false);
+  const pauseBtn = root.querySelector('#btn-play-pause');
+  if (pauseBtn) pauseBtn.textContent = 'Pause';
+  if (state.audio) {
+    state.audio.setTelemetry({ paused: false });
+  }
+}
+
+export function isPlayPaused() {
+  return !!(state && state.paused);
+}
+
+export function isPlayFinished() {
+  return !!(state && state.finished);
 }
 
 export function stopPlay() {

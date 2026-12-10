@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 18% 20%, color-mix(in oklch, var(--brandColor, #a991ff) 26%, transparent), transparent 46%),
+        radial-gradient(circle at 82% 80%, color-mix(in oklch, var(--accentColor, #d9d042) 18%, transparent), transparent 48%),
+        var(--bgCanvas, #0f123c);
+      font-family: Inter, sans-serif;
+      color: var(--textColor, #dfe5ff);
+    }
+    .intro-card {
+      width: 1380px;
+      padding: 68px 84px;
+      border-radius: 28px;
+      background: color-mix(in oklch, var(--bgSurface, #231f4b) 94%, transparent);
+      border: 1px solid color-mix(in oklch, var(--brandColor, #a991ff) 42%, transparent);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.55);
+    }
+    .grid-accent {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .grid-tile {
+      height: 12px;
+      flex: 1;
+      border-radius: 999px;
+    }
+    .intro-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c2b0ff;
+      margin-bottom: 18px;
+    }
+    .intro-title {
+      margin: 0 0 22px;
+      font-size: 88px;
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #f3f6ff;
+    }
+    .intro-sub {
+      margin: 0 0 34px;
+      font-size: 28px;
+      line-height: 1.42;
+      color: var(--textMuted, #b5bee6);
+      max-width: 1120px;
+    }
+    .intro-badges {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .intro-badge {
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f2eb74;
+      background: #1a173d;
+      border: 1px solid #d9d042;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div class="intro-card">
+      <div class="grid-accent" data-layout-ignore>
+        <div class="grid-tile" style="background:#a991ff;"></div>
+        <div class="grid-tile" style="background:#58a6ff;"></div>
+        <div class="grid-tile" style="background:#56d364;"></div>
+        <div class="grid-tile" style="background:#d9d042;"></div>
+        <div class="grid-tile" style="background:#413a73;"></div>
+        <div class="grid-tile" style="background:#a991ff;"></div>
+      </div>
+      <div class="intro-eyebrow" id="intro-eyebrow">Cognotik Games</div>
+      <h1 class="intro-title" id="intro-title">Markov Wordsearch</h1>
+      <p class="intro-sub" id="intro-sub"></p>
+      <div class="intro-badges" id="intro-badges"></div>
+    </div>
+  </div>
+  <script>
+    const vars = window.__hyperframes?.getVariables?.() || {};
+    if (vars.eyebrow) document.getElementById("intro-eyebrow").textContent = vars.eyebrow;
+    if (vars.title) document.getElementById("intro-title").textContent = vars.title;
+    if (vars.subtitle) document.getElementById("intro-sub").textContent = vars.subtitle;
+    if (Array.isArray(vars.badges)) {
+      const container = document.getElementById("intro-badges");
+      container.innerHTML = "";
+      for (const b of vars.badges) {
+        const el = document.createElement("span");
+        el.className = "intro-badge";
+        el.textContent = b;
+        container.appendChild(el);
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".intro-card", { opacity: 0.92, y: 16, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0)
+      .fromTo(".grid-tile", { scaleX: 0.2 }, { scaleX: 1, duration: 0.35, stagger: 0.05, ease: "power2.out" }, 0.05)
+      .fromTo("#intro-title", { opacity: 0.85, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1)
+      .fromTo("#intro-sub", { opacity: 0.7, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.2)
+      .fromTo(".intro-badge", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.07, ease: "power2.out" }, 0.35)
+      .to(".intro-card", { opacity: 0, y: -18, duration: 0.32, ease: "power2.in" }, 2.75);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

@@ -13,12 +13,13 @@ export function readConfig(root = document) {
     return el ? el.value : def;
   };
   const mode = val('cfg-mode', 'play') === 'collapse' ? 'collapse' : 'play';
-  const width = parseInt(val('cfg-width', '15'), 10) || 15;
-  const height = parseInt(val('cfg-height', '15'), 10) || 15;
-  const order = parseInt(val('cfg-order', '3'), 10) || 3;
+  const classicMode = !!(root.querySelector('#cfg-classic') || {}).checked;
+  const width = Math.max(5, Math.min(40, parseInt(val('cfg-width', '15'), 10) || 15));
+  const height = Math.max(5, Math.min(40, parseInt(val('cfg-height', '15'), 10) || 15));
+  const order = Math.max(0, Math.min(6, parseInt(val('cfg-order', '3'), 10) || 3));
   const combiner = val('cfg-combiner', 'product');
   const sampling = val('cfg-sampling', 'weighted');
-  const lattice = val('cfg-lattice', 'square');
+  const lattice = classicMode ? 'square' : val('cfg-lattice', 'square');
   const referenceText = val('cfg-reftext', '');
   // Optional text rendering controls. fontScale multiplies the auto-computed
   // font size (default 1.0 = 50% of cell). fontFamily is a CSS font stack.
@@ -26,7 +27,7 @@ export function readConfig(root = document) {
   const fontScale = Number.isFinite(fontScaleRaw) && fontScaleRaw > 0 ? fontScaleRaw : 1;
   const fontFamily = val('cfg-fontfamily', "'JetBrains Mono', monospace");
   const debug = !!(root.querySelector('#cfg-debug') || {}).checked;
-  const includeBackwards = !(root.querySelector('#cfg-no-backwards') || {}).checked;
+  const includeBackwards = classicMode ? true : !(root.querySelector('#cfg-no-backwards') || {}).checked;
   // Maximum number of other words a placed word may overlap/touch.
   // 0 disables intersection-seeking entirely. Range 0–5, default 1.
   const maxAdjacencyRaw = parseInt(val('cfg-max-adjacency', '1'), 10);
@@ -50,6 +51,7 @@ export function readConfig(root = document) {
 
   return {
     mode,
+    classicMode,
     width,
     height,
     order,
@@ -110,6 +112,7 @@ export function wireLiveFontControls(container, root = document) {
 export function wireConfigPersistence(root = document, onChange) {
   const ids = [
     'cfg-mode',
+    'cfg-classic',
     'cfg-preset',
     'cfg-width',
     'cfg-height',

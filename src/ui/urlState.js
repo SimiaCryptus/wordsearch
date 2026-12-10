@@ -4,6 +4,7 @@
 // Map of form control ids <-> URL param keys.
 const FIELDS = [
   { id: 'cfg-mode', key: 'mode', type: 'value' },
+  { id: 'cfg-classic', key: 'classic', type: 'checked', omitFalse: true },
   { id: 'cfg-preset', key: 'preset', type: 'value' },
   { id: 'cfg-width', key: 'w', type: 'value' },
   { id: 'cfg-height', key: 'h', type: 'value' },
@@ -36,8 +37,20 @@ const VALID_MODES = new Set(['play', 'collapse']);
  */
 export function getModeFromUrl(params = new URLSearchParams(window.location.search)) {
   const m = params.get('mode');
+  if (m === 'classic') return 'play';
   if (VALID_MODES.has(m)) return m;
   return null;
+}
+
+/**
+ * Return true if the URL activates Classic Mode (?classic=1 or ?mode=classic).
+ * @param {URLSearchParams} [params]
+ */
+export function isClassicFromUrl(params = new URLSearchParams(window.location.search)) {
+  const raw = params.get('classic');
+  if (raw === '1' || raw === 'true') return true;
+  if (params.get('mode') === 'classic') return true;
+  return false;
 }
 
 /**
@@ -88,6 +101,11 @@ export function applyConfigFromUrl(
       el.value = raw;
     }
   }
+  // Support ?mode=classic alias alongside ?classic=1
+  if (params.get('mode') === 'classic') {
+    const classicEl = root.querySelector('#cfg-classic');
+    if (classicEl) classicEl.checked = true;
+  }
 }
 
 /**
@@ -102,6 +120,7 @@ export function serializeConfigToParams(root = document) {
     const el = root.querySelector(`#${f.id}`);
     if (!el) continue;
     if (f.type === 'checked') {
+      if (f.omitFalse && !el.checked) continue;
       params.set(f.key, el.checked ? '1' : '0');
     } else {
       const v = el.value;

@@ -6,7 +6,8 @@
     "demo:series": "DEMO_VIDEO=1 playwright test --config ./playwright.config.ts demos/ && node --experimental-strip-types buildSeriesIndex.ts",
     "demo:series:fast": "DEMO_VIDEO=0 playwright test --config ./playwright.config.ts demos/ && node --experimental-strip-types buildSeriesIndex.ts",
     "demo:ep": "DEMO_VIDEO=1 playwright test --config ./playwright.config.ts",
-    "demo:index": "node --experimental-strip-types buildSeriesIndex.ts"
+    "demo:index": "node --experimental-strip-types buildSeriesIndex.ts",
+    "demo:main-video": "bash ../demo/main-video/render.sh"
   },
   "devDependencies": {
     "@cognotik/e2e-demo-kit": "file:../../../packages/e2e-demo-kit",

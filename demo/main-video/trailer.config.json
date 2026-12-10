@@ -1,0 +1,67 @@
+{
+  "projectName": "Wordsearch",
+  "tagline": "Markov-camouflaged wordsearch on square and hexagonal grids, with Play and endless Collapse modes.",
+  "repoUrl": "games.cognotik.com/games/wordsearch/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0f123c",
+    "surface": "#231f4b",
+    "brand": "#a991ff",
+    "accent": "#d9d042",
+    "text": "#dfe5ff",
+    "textMuted": "#b5bee6"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Markov Wordsearch",
+    "subtitle": "Plausible language camouflage, honeycomb grids, and cascading Collapse mode.",
+    "badges": ["Markov Camouflage", "Square & Hex Grids", "Collapse Mode"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Wordsearch",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/wordsearch/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 16,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-design-and-camouflage",
+      "label": "Markov Camouflage & Target Reveal",
+      "offsetSec": 1.1,
+      "maxDurationSec": 19.5
+    },
+    {
+      "slug": "02-watch-and-lattices",
+      "label": "Hexagonal Honeycomb Lattices",
+      "offsetSec": 11.1,
+      "maxDurationSec": 11.1
+    },
+    {
+      "slug": "03-play-mode",
+      "label": "Play Mode: Hunting Hidden Words",
+      "offsetSec": 8.4,
+      "maxDurationSec": 8.2
+    },
+    {
+      "slug": "04-collapse-mode",
+      "label": "Collapse Mode & Gravity Refill",
+      "offsetSec": 22.1,
+      "maxDurationSec": 11.1
+    }
+  ]
+}

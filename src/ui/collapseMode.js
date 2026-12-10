@@ -8,11 +8,27 @@ import { latticeDirections, step, readContext, readLineAround } from '../grid/di
 import { getExternalWordList, cleanWordList, buildForbiddenIndex } from '../grid/wordlist.js';
 import { combine } from '../fill/combiners.js';
 import { select } from '../fill/filler.js';
+import { getBestRecord, recordCollapseScore } from './bestScores.js';
 
 let state = null;
 
 const MIN_WORD_LEN = 3;
 const MIN_RUN_LEN = 3;
+
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function updateBestDisplay(root) {
+  const el = root.querySelector('#collapse-best');
+  if (!el || !state) return;
+  const rec = getBestRecord(state.classicMode, 'collapse');
+  el.textContent = String(rec && rec.bestScore ? rec.bestScore : 0);
+}
 
 function key(x, y) {
   return `${x},${y}`;
@@ -215,27 +231,33 @@ function refillEmpty(grid) {
     includeBackwards,
     forbidden,
     alphabet,
+    uniformFill,
   } = state.fill;
   // Fill from bottom rows upward so freshly placed letters provide context
   // for the cells above them.
   for (let y = grid.height - 1; y >= 0; y--) {
     for (let x = 0; x < grid.width; x++) {
       if (grid.get(x, y)) continue;
-      const dists = [];
       const dirs = latticeDirections(lattice, y, { includeBackwards });
-      for (const d of dirs) {
-        const ctx = readContext(grid, x, y, d, model.order, lattice);
-        if (ctx) {
-          const useReverse = d.forward === false && reverseModel;
-          const queryCtx = useReverse ? [...ctx].reverse().join('') : ctx;
-          const dist = (useReverse ? reverseModel : model).predict(queryCtx);
-          if (dist.size) dists.push(dist);
-        }
-      }
-      let combined = dists.length ? combine(dists, combiner) : model.predict('');
       const avoid = forbiddenCharsAt(grid, x, y, dirs, forbidden, lattice);
-      combined = prune(combined, avoid);
-      const ch = select(combined, sampling, rng, alphabet, avoid);
+      let ch;
+      if (uniformFill || !model) {
+        ch = select(null, sampling, rng, alphabet, avoid);
+      } else {
+        const dists = [];
+        for (const d of dirs) {
+          const ctx = readContext(grid, x, y, d, model.order, lattice);
+          if (ctx) {
+            const useReverse = d.forward === false && reverseModel;
+            const queryCtx = useReverse ? [...ctx].reverse().join('') : ctx;
+            const dist = (useReverse ? reverseModel : model).predict(queryCtx);
+            if (dist.size) dists.push(dist);
+          }
+        }
+        let combined = dists.length ? combine(dists, combiner) : model.predict('');
+        combined = prune(combined, avoid);
+        ch = select(combined, sampling, rng, alphabet, avoid);
+      }
       grid.set(x, y, ch);
     }
   }
@@ -310,6 +332,7 @@ function flashCleared(cells, done) {
  * @param {Set<string>} spawned keys of freshly spawned top cells
  */
 function animateDrops(table, dropRows, spawned) {
+  if (prefersReducedMotion()) return;
   if ((!dropRows || dropRows.size === 0) && (!spawned || spawned.size === 0)) return;
   // Determine the cell height (px) from the table's CSS variable plus the
   // border spacing so the offset lines up with a whole number of rows.
@@ -378,12 +401,13 @@ export function initCollapse(root, grid, cfg = {}) {
     grid,
     table,
     lattice: grid.lattice || 'square',
+    classicMode: !!cfg.classicMode,
     dict,
     foundList: [],
     score: 0,
     anchor: null,
     tick: null,
-    paused: false,
+    paused: !!cfg.startPaused,
     accumulatedMs: 0,
     segmentStart: Date.now(),
     busy: false,
@@ -395,6 +419,7 @@ export function initCollapse(root, grid, cfg = {}) {
   state.tick = setInterval(() => updateTimer(root), 250);
   updateTimer(root);
   updateScore(root);
+  updateBestDisplay(root);
   updateFoundList(root);
 
   const onCell = (td) => {
@@ -426,7 +451,9 @@ export function initCollapse(root, grid, cfg = {}) {
       state.streak += 1;
       state.foundList.unshift(match);
       state.foundList = state.foundList.slice(0, 30);
+      recordCollapseScore(state.classicMode, state.score);
       updateScore(root);
+      updateBestDisplay(root);
       updateFoundList(root);
       if (status) {
         const label = match.type === 'run' ? 'Run' : 'Word';
@@ -501,13 +528,18 @@ function buildFillState(grid, cfg, dictWords) {
     includeBackwards: cfg.includeBackwards !== false,
     // Collapse mode is about FINDING words, so we don't avoid forming them.
     forbidden: { set: new Set(), maxLen: 0 },
-    alphabet: cfg.model ? [...cfg.model.alphabet] : 'abcdefghijklmnopqrstuvwxyz'.split(''),
+    uniformFill: !!cfg.classicMode,
+    alphabet:
+      !cfg.classicMode && cfg.model
+        ? [...cfg.model.alphabet]
+        : 'abcdefghijklmnopqrstuvwxyz'.split(''),
   };
   return { generateFillState };
 }
 
 export function togglePauseCollapse() {
   if (!state) return false;
+  const root = (state.table && state.table.ownerDocument) || document;
   if (state.paused) {
     state.paused = false;
     state.segmentStart = Date.now();
@@ -522,11 +554,29 @@ export function togglePauseCollapse() {
       }
     }
   }
+  const pauseBtn = root.querySelector('#btn-collapse-pause');
+  if (pauseBtn) pauseBtn.textContent = state.paused ? 'Resume' : 'Pause';
   if (state.audio) {
     state.audio.sfx.playPause(state.paused);
     state.audio.setTelemetry({ paused: state.paused });
   }
   return state.paused;
+}
+
+export function resumeCollapseSilently() {
+  if (!state || !state.paused) return;
+  state.paused = false;
+  state.segmentStart = Date.now();
+  const root = (state.table && state.table.ownerDocument) || document;
+  const pauseBtn = root.querySelector('#btn-collapse-pause');
+  if (pauseBtn) pauseBtn.textContent = 'Pause';
+  if (state.audio) {
+    state.audio.setTelemetry({ paused: false });
+  }
+}
+
+export function isCollapsePaused() {
+  return !!(state && state.paused);
 }
 
 export function stopCollapse() {

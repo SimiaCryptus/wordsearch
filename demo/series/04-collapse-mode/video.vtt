@@ -1,22 +1,22 @@
 WEBVTT
 
 1
-00:00:02.776 --> 00:00:12.456
+00:00:02.876 --> 00:00:12.556
 Collapse mode turns the Markov grid into an endless word-clearing arcade game. Before we jump in, let's tune the typography and allow real words in the filler.
 
 2
-00:00:13.519 --> 00:00:23.839
+00:00:13.481 --> 00:00:23.801
 Switch the Game Mode to Collapse and click Apply and Play. Now any real three-letter or longer dictionary word, or any letter run, can be cleared for points.
 
 3
-00:00:24.815 --> 00:00:35.055
+00:00:24.628 --> 00:00:34.868
 Click the first and last letter of a hidden word. Matched tiles flash, vanish, and gravity pulls the remaining letters down while the Markov model refills the top.
 
 4
-00:00:35.968 --> 00:00:43.168
+00:00:35.727 --> 00:00:42.927
 Every collapse reshapes the board and creates fresh opportunities. Let's clear a couple more words and watch the score climb.
 
 5
-00:00:46.808 --> 00:00:58.568
+00:00:46.145 --> 00:00:57.905
 That wraps up our tour of Predictive Markov Wordsearch — custom Markov camouflage, hexagonal lattices, themes, adaptive audio, Play, and Collapse all running locally in your browser.
 

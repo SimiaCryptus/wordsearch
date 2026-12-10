@@ -5,8 +5,22 @@ import { generatePuzzle } from '../generator.js';
 import { renderGrid, gridToPNG, gridToText } from './render.js';
 import { readConfig, wireFileUpload, wireConfigPersistence } from './controls.js';
 import { loadExternalWordList } from '../grid/wordlist.js';
-import { initPlay, stopPlay, togglePausePlay } from './playMode.js';
-import { initCollapse, stopCollapse, togglePauseCollapse } from './collapseMode.js';
+import {
+  initPlay,
+  stopPlay,
+  togglePausePlay,
+  resumePlaySilently,
+  isPlayPaused,
+  isPlayFinished,
+} from './playMode.js';
+import {
+  initCollapse,
+  stopCollapse,
+  togglePauseCollapse,
+  resumeCollapseSilently,
+  isCollapsePaused,
+} from './collapseMode.js';
+import { getBestRecord, formatBestTime } from './bestScores.js';
 import { AudioManager } from '../audio/audioManager.js';
 import { initThemePicker } from './themePicker.js';
 import {
@@ -32,10 +46,153 @@ let lastReverseModel = null;
 let activeMode = 'play';
 let configOpen = false;
 let configDirty = false;
+let welcomeOpen = false;
+let welcomeChangedConfig = false;
+let helpOpen = false;
+let lastFocusBeforeHelp = null;
 let audio = null;
 let audioTick = null;
 
 const FONT_ONLY_IDS = new Set(['cfg-fontscale', 'cfg-fontfamily']);
+const MARKOV_CONTROL_IDS = [
+  'cfg-order',
+  'cfg-lattice',
+  'cfg-combiner',
+  'cfg-sampling',
+  'cfg-no-backwards',
+];
+
+function isClassicActive(root) {
+  return !!(root.querySelector('#cfg-classic') || {}).checked;
+}
+
+function updateClassicUi(root) {
+  const classic = isClassicActive(root);
+  const modeVal = (root.querySelector('#cfg-mode') || {}).value === 'collapse' ? 'collapse' : 'play';
+
+  // HUD badges and 1-click Classic toggle
+  const playBadge = root.querySelector('#classic-badge');
+  const collapseBadge = root.querySelector('#collapse-classic-badge');
+  if (playBadge) playBadge.hidden = !classic;
+  if (collapseBadge) collapseBadge.hidden = !classic;
+
+  const toggleBtn = root.querySelector('#btn-toggle-classic');
+  if (toggleBtn) {
+    toggleBtn.classList.toggle('active', classic);
+    toggleBtn.setAttribute('aria-pressed', String(classic));
+    toggleBtn.textContent = classic ? 'Classic: On' : 'Classic Mode';
+  }
+
+  // Config hint & Markov control dimming
+  const hint = root.querySelector('#cfg-classic-hint');
+  if (hint) hint.hidden = !classic;
+  for (const id of MARKOV_CONTROL_IDS) {
+    const el = root.querySelector(`#${id}`);
+    if (el) {
+      el.disabled = classic;
+      const lbl = el.closest('label') || root.querySelector(`label[for="${id}"]`);
+      if (lbl) lbl.classList.toggle('cfg-disabled', classic);
+    }
+  }
+
+  // Welcome segmented controls & description
+  const sigBtn = root.querySelector('#btn-welcome-signature');
+  const clsBtn = root.querySelector('#btn-welcome-classic');
+  if (sigBtn) {
+    sigBtn.classList.toggle('active', !classic);
+    sigBtn.setAttribute('aria-pressed', String(!classic));
+  }
+  if (clsBtn) {
+    clsBtn.classList.toggle('active', classic);
+    clsBtn.setAttribute('aria-pressed', String(classic));
+  }
+  const desc = root.querySelector('#welcome-variant-desc');
+  if (desc) {
+    desc.textContent = classic
+      ? 'Classic square grid · Uniform-random letter filler · 8 directions'
+      : 'Markov-camouflaged letter filler · Custom lattice & presets';
+  }
+
+  const playModeBtn = root.querySelector('#btn-welcome-playmode');
+  const collapseModeBtn = root.querySelector('#btn-welcome-collapse');
+  if (playModeBtn) {
+    playModeBtn.classList.toggle('active', modeVal === 'play');
+    playModeBtn.setAttribute('aria-pressed', String(modeVal === 'play'));
+  }
+  if (collapseModeBtn) {
+    collapseModeBtn.classList.toggle('active', modeVal === 'collapse');
+    collapseModeBtn.setAttribute('aria-pressed', String(modeVal === 'collapse'));
+  }
+
+  // Personal best strip on Welcome Overlay (isolated by Signature vs Classic & Play vs Collapse)
+  const bestEl = root.querySelector('#welcome-best');
+  if (bestEl) {
+    const rec = getBestRecord(classic, modeVal);
+    const label = classic ? 'Classic' : 'Signature';
+    if (modeVal === 'collapse') {
+      bestEl.textContent =
+        rec && rec.bestScore ? `${label} Collapse Best: ${rec.bestScore} pts` : `${label} Collapse · No best yet`;
+    } else {
+      bestEl.textContent =
+        rec && rec.bestTimeMs
+          ? `${label} Best Time: ${formatBestTime(rec.bestTimeMs)}`
+          : `${label} Wordsearch · No best time yet`;
+    }
+  }
+}
+
+function setWelcomeOpen(root, open) {
+  const overlay = root.querySelector('#welcome-overlay');
+  welcomeOpen = !!open;
+  if (overlay) overlay.hidden = !welcomeOpen;
+  if (welcomeOpen) {
+    welcomeChangedConfig = false;
+    updateClassicUi(root);
+    const playBtn = root.querySelector('#btn-welcome-play');
+    if (playBtn) setTimeout(() => playBtn.focus(), 0);
+  }
+}
+
+function setHelpOpen(root, open) {
+  const modal = root.querySelector('#help-modal');
+  if (!modal) return;
+  if (open === helpOpen) return;
+  helpOpen = !!open;
+  modal.hidden = !helpOpen;
+  if (helpOpen) {
+    lastFocusBeforeHelp = document.activeElement;
+    const closeBtn = root.querySelector('#btn-help-close');
+    if (closeBtn) closeBtn.focus();
+  } else if (lastFocusBeforeHelp && typeof lastFocusBeforeHelp.focus === 'function') {
+    lastFocusBeforeHelp.focus();
+    lastFocusBeforeHelp = null;
+  }
+}
+
+function dismissWelcomeAndPlay(root) {
+  if (!welcomeOpen) return;
+  setWelcomeOpen(root, false);
+  if (audio && !audio.unlocked) {
+    audio.unlockAndStartMusic();
+  }
+  if (audio) audio.sfx.playUiClick();
+  if (welcomeChangedConfig) {
+    welcomeChangedConfig = false;
+    startGame(root, { push: false, forceNewSeed: false });
+  } else if (activeMode === 'collapse') {
+    resumeCollapseSilently();
+  } else {
+    resumePlaySilently();
+  }
+}
+
+function shouldBypassWelcome(urlParams) {
+  const auto = urlParams.get('autostart');
+  if (auto === '1' || auto === 'true') return true;
+  if (urlParams.has('room') && urlParams.get('room').trim()) return true;
+  if (urlParams.has('seed') && urlParams.get('seed').trim()) return true;
+  return false;
+}
 
 function generateSeed() {
   const bytes = new Uint8Array(4);
@@ -112,7 +269,7 @@ function updatePanelsVisibility(root) {
   }
 }
 
-function startGame(root, { push = false, forceNewSeed = false } = {}) {
+function startGame(root, { push = false, forceNewSeed = false, startPaused = false } = {}) {
   stopPlay();
   stopCollapse();
   ensureSeed(root, { forceNew: forceNewSeed });
@@ -124,6 +281,7 @@ function startGame(root, { push = false, forceNewSeed = false } = {}) {
   configOpen = false;
   configDirty = false;
   updatePanelsVisibility(root);
+  updateClassicUi(root);
   persistConfigToUrl(root, { push });
 
   if (activeMode === 'collapse') {
@@ -132,15 +290,16 @@ function startGame(root, { push = false, forceNewSeed = false } = {}) {
       model: lastModel,
       reverseModel: lastReverseModel,
       audio,
+      startPaused,
     });
   } else {
-    initPlay(root, lastGrid, lastPlacement, { ...cfg, audio });
+    initPlay(root, lastGrid, lastPlacement, { ...cfg, audio, startPaused });
   }
   if (audio) {
     audio.setTelemetry({
       mode: activeMode,
       configOpen: false,
-      paused: false,
+      paused: startPaused,
       progress: 0,
       streak: 0,
       cascadeBoost: 0,
@@ -166,7 +325,7 @@ function setConfigOpen(root, open) {
   }
 }
 
-async function syncFromUrl(root) {
+async function syncFromUrl(root, { isInitial = false } = {}) {
   const urlParams = new URLSearchParams(window.location.search);
   const presetEl = root.querySelector('#cfg-preset');
   const chosenPreset =
@@ -178,7 +337,9 @@ async function syncFromUrl(root) {
   }
 
   // Apply URL overrides on top of preset defaults.
-  if (hasUrlConfig(urlParams)) {
+  const classicEl = root.querySelector('#cfg-classic');
+  if (classicEl) classicEl.checked = false;
+  if (hasUrlConfig(urlParams) || urlParams.get('mode') === 'classic') {
     applyConfigFromUrl(root, urlParams);
   }
 
@@ -207,7 +368,13 @@ async function syncFromUrl(root) {
   const wlUrl = (wordlistEl && wordlistEl.value && wordlistEl.value.trim()) || 'wordlist.txt';
   await loadExternalWordList(wlUrl);
 
-  startGame(root, { push: false });
+  const showWelcome = isInitial && !shouldBypassWelcome(urlParams);
+  startGame(root, { push: false, startPaused: showWelcome });
+  if (showWelcome) {
+    setWelcomeOpen(root, true);
+  } else {
+    setWelcomeOpen(root, false);
+  }
 }
 
 export async function initApp(root = document) {
@@ -353,6 +520,9 @@ export async function initApp(root = document) {
 
   // Persist config changes to URL and mark config dirty when puzzle settings change.
   wireConfigPersistence(root, (changedId) => {
+    if (changedId === 'cfg-classic' || changedId === 'cfg-mode') {
+      updateClassicUi(root);
+    }
     if (FONT_ONLY_IDS.has(changedId)) return;
     configDirty = true;
     if (configOpen && changedId === 'cfg-debug' && lastGrid) {
@@ -363,6 +533,198 @@ export async function initApp(root = document) {
         fontScale: cfg.fontScale,
         fontFamily: cfg.fontFamily,
       });
+    }
+  });
+
+  // 1-click Classic Mode toggle in Play HUD.
+  const toggleClassicBtn = root.querySelector('#btn-toggle-classic');
+  if (toggleClassicBtn) {
+    toggleClassicBtn.addEventListener('click', () => {
+      unlockAudioOnGesture();
+      if (audio) audio.sfx.playUiClick();
+      const classicEl = root.querySelector('#cfg-classic');
+      if (classicEl) {
+        classicEl.checked = !classicEl.checked;
+        updateClassicUi(root);
+        startGame(root, { push: true, forceNewSeed: true });
+      }
+    });
+  }
+
+  // Welcome Overlay controls.
+  const setWelcomeClassic = (classic) => {
+    const classicEl = root.querySelector('#cfg-classic');
+    if (classicEl && classicEl.checked !== classic) {
+      classicEl.checked = classic;
+      welcomeChangedConfig = true;
+      persistConfigToUrl(root);
+      updateClassicUi(root);
+    }
+    if (audio) audio.sfx.playUiClick();
+  };
+  const welcomeSigBtn = root.querySelector('#btn-welcome-signature');
+  if (welcomeSigBtn) welcomeSigBtn.addEventListener('click', () => setWelcomeClassic(false));
+  const welcomeClsBtn = root.querySelector('#btn-welcome-classic');
+  if (welcomeClsBtn) welcomeClsBtn.addEventListener('click', () => setWelcomeClassic(true));
+
+  const setWelcomeMode = (mode) => {
+    const modeEl = root.querySelector('#cfg-mode');
+    if (modeEl && modeEl.value !== mode) {
+      modeEl.value = mode;
+      welcomeChangedConfig = true;
+      persistConfigToUrl(root);
+      updateClassicUi(root);
+    }
+    if (audio) audio.sfx.playUiClick();
+  };
+  const welcomePlayModeBtn = root.querySelector('#btn-welcome-playmode');
+  if (welcomePlayModeBtn) welcomePlayModeBtn.addEventListener('click', () => setWelcomeMode('play'));
+  const welcomeCollapseBtn = root.querySelector('#btn-welcome-collapse');
+  if (welcomeCollapseBtn) {
+    welcomeCollapseBtn.addEventListener('click', () => setWelcomeMode('collapse'));
+  }
+
+  const welcomePlayBtn = root.querySelector('#btn-welcome-play');
+  if (welcomePlayBtn) {
+    welcomePlayBtn.addEventListener('click', () => dismissWelcomeAndPlay(root));
+  }
+  const welcomeHelpBtn = root.querySelector('#btn-welcome-help');
+  if (welcomeHelpBtn) {
+    welcomeHelpBtn.addEventListener('click', () => {
+      if (audio) audio.sfx.playUiClick();
+      setHelpOpen(root, true);
+    });
+  }
+  const welcomeConfigBtn = root.querySelector('#btn-welcome-config');
+  if (welcomeConfigBtn) {
+    welcomeConfigBtn.addEventListener('click', () => {
+      if (audio) audio.sfx.playUiClick();
+      setWelcomeOpen(root, false);
+      setConfigOpen(root, true);
+    });
+  }
+
+  // Help & Keyboard Shortcuts modal controls.
+  const helpBtn = root.querySelector('#btn-help');
+  if (helpBtn) {
+    helpBtn.addEventListener('click', () => {
+      if (audio) audio.sfx.playUiClick();
+      setHelpOpen(root, !helpOpen);
+    });
+  }
+  const helpCloseBtn = root.querySelector('#btn-help-close');
+  if (helpCloseBtn) {
+    helpCloseBtn.addEventListener('click', () => {
+      if (audio) audio.sfx.playUiClick();
+      setHelpOpen(root, false);
+    });
+  }
+  const helpModal = root.querySelector('#help-modal');
+  if (helpModal) {
+    helpModal.addEventListener('click', (e) => {
+      if (e.target === helpModal) setHelpOpen(root, false);
+    });
+  }
+
+  // Canonical keyboard shortcuts: Escape, ?, P, M, Enter/Space on Welcome.
+  window.addEventListener('keydown', (e) => {
+    // Never swallow browser/OS shortcuts (Ctrl/Cmd/Alt) or Alt+G (<cognotik-game-bar>).
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const active = document.activeElement;
+    const isTyping =
+      active &&
+      (active.tagName === 'INPUT' ||
+        active.tagName === 'TEXTAREA' ||
+        active.tagName === 'SELECT' ||
+        active.isContentEditable);
+
+    if (e.key === 'Escape') {
+      if (isTyping && active && typeof active.blur === 'function') {
+        active.blur();
+      }
+      if (helpOpen) {
+        e.preventDefault();
+        setHelpOpen(root, false);
+        return;
+      }
+      if (welcomeOpen) {
+        e.preventDefault();
+        dismissWelcomeAndPlay(root);
+        return;
+      }
+      const themeDropdown = root.querySelector('#theme-dropdown');
+      if (themeDropdown && themeDropdown.open) {
+        e.preventDefault();
+        themeDropdown.open = false;
+        return;
+      }
+      if (audioDrawer && !audioDrawer.hidden) {
+        e.preventDefault();
+        audioDrawer.hidden = true;
+        if (audioDrawerBtn) {
+          audioDrawerBtn.classList.remove('active');
+          audioDrawerBtn.setAttribute('aria-expanded', 'false');
+        }
+        return;
+      }
+      if (configOpen) {
+        e.preventDefault();
+        setConfigOpen(root, false);
+        return;
+      }
+      // Otherwise toggle Pause in active gameplay.
+      e.preventDefault();
+      if (activeMode === 'collapse') {
+        togglePauseCollapse();
+      } else {
+        togglePausePlay();
+      }
+      return;
+    }
+
+    if (isTyping) return;
+
+    if (e.key === '?' || e.key === 'F1') {
+      e.preventDefault();
+      setHelpOpen(root, !helpOpen);
+      return;
+    }
+
+    if (welcomeOpen && !helpOpen && (e.key === 'Enter' || e.key === ' ')) {
+      if (!active || active === document.body || active.id === 'btn-welcome-play') {
+        e.preventDefault();
+        dismissWelcomeAndPlay(root);
+      }
+      return;
+    }
+
+    if (helpOpen || welcomeOpen || configOpen) return;
+
+    if (e.key === 'p' || e.key === 'P') {
+      e.preventDefault();
+      if (activeMode === 'collapse') {
+        togglePauseCollapse();
+      } else {
+        togglePausePlay();
+      }
+    } else if (e.key === 'm' || e.key === 'M') {
+      e.preventDefault();
+      if (audio) {
+        const muted = audio.toggleMute();
+        syncMuteButton(muted);
+      }
+    }
+  });
+
+  // Auto-pause live timer when switching tabs or backgrounding the window.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    if (welcomeOpen || configOpen) return;
+    if (activeMode === 'collapse') {
+      if (!isCollapsePaused()) togglePauseCollapse();
+    } else {
+      if (!isPlayPaused() && !isPlayFinished()) togglePausePlay();
     }
   });
 
@@ -494,7 +856,7 @@ export async function initApp(root = document) {
 
   // Browser Back/Forward navigation between game configurations.
   window.addEventListener('popstate', () => {
-    syncFromUrl(root);
+    syncFromUrl(root, { isInitial: false });
   });
 
   // Re-fit the grid when the viewport changes size (debounced).
@@ -512,18 +874,19 @@ export async function initApp(root = document) {
           fontFamily: cfg.fontFamily,
         });
       } else if (activeMode === 'play' && lastPlacement) {
-        initPlay(root, lastGrid, lastPlacement, { ...cfg, audio });
+        initPlay(root, lastGrid, lastPlacement, { ...cfg, audio, startPaused: welcomeOpen || isPlayPaused() });
       } else if (activeMode === 'collapse') {
         initCollapse(root, lastGrid, {
           ...cfg,
           model: lastModel,
           reverseModel: lastReverseModel,
           audio,
+          startPaused: welcomeOpen || isCollapsePaused(),
         });
       }
     }, 150);
   });
 
-  // Load initial state from URL (or defaults) and immediately start playing!
-  await syncFromUrl(root);
+  // Load initial state from URL (or defaults) and show Welcome Overlay (unless bypassed).
+  await syncFromUrl(root, { isInitial: true });
 }
