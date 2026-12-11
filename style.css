@@ -168,8 +168,7 @@ body {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   margin: 0;
   padding: calc(max(1.25rem, var(--cognotik-safe-top, 0px)) + env(safe-area-inset-top, 0px))
-    calc(1.25rem + env(safe-area-inset-right, 0px))
-    calc(1.25rem + env(safe-area-inset-bottom, 0px))
+    calc(1.25rem + env(safe-area-inset-right, 0px)) calc(1.25rem + env(safe-area-inset-bottom, 0px))
     calc(1.25rem + env(safe-area-inset-left, 0px));
   min-height: calc(100vh - var(--cognotik-bar-height, 0px));
   min-height: calc(100dvh - var(--cognotik-bar-height, 0px));
@@ -1110,10 +1109,8 @@ tartlet-player {
   z-index: 60;
   display: grid;
   place-items: center;
-  padding: calc(1rem + env(safe-area-inset-top, 0px))
-    calc(1rem + env(safe-area-inset-right, 0px))
-    calc(1rem + env(safe-area-inset-bottom, 0px))
-    calc(1rem + env(safe-area-inset-left, 0px));
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) calc(1rem + env(safe-area-inset-right, 0px))
+    calc(1rem + env(safe-area-inset-bottom, 0px)) calc(1rem + env(safe-area-inset-left, 0px));
   background: color-mix(in oklab, var(--color-canvas) 78%, transparent);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -1123,7 +1120,9 @@ tartlet-player {
 
 .modal-card {
   width: min(460px, 100%);
-  max-height: calc(100dvh - 2.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: calc(
+    100dvh - 2.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+  );
   overflow-y: auto;
   touch-action: pan-y;
   background: var(--color-surface-1);
@@ -1486,7 +1485,11 @@ table.ws-grid-play td.bonus-cell[data-seat]:hover {
   background: color-mix(in oklab, var(--seat-color, var(--color-success)) 20%, transparent);
   border-color: color-mix(in oklab, var(--seat-color, var(--color-success)) 60%, transparent);
   color: var(--seat-color, var(--color-success));
-  text-decoration-color: color-mix(in oklab, var(--seat-color, var(--color-success)) 80%, transparent);
+  text-decoration-color: color-mix(
+    in oklab,
+    var(--seat-color, var(--color-success)) 80%,
+    transparent
+  );
 }
 
 .mp-finder-badge {

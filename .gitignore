@@ -1,4 +1,8 @@
 node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
 e2e/node_modules/
 e2e/.tts-cache/
 e2e/test-results/

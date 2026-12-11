@@ -69,7 +69,8 @@ function isClassicActive(root) {
 
 function updateClassicUi(root) {
   const classic = isClassicActive(root);
-  const modeVal = (root.querySelector('#cfg-mode') || {}).value === 'collapse' ? 'collapse' : 'play';
+  const modeVal =
+    (root.querySelector('#cfg-mode') || {}).value === 'collapse' ? 'collapse' : 'play';
 
   // HUD badges and 1-click Classic toggle
   const playBadge = root.querySelector('#classic-badge');
@@ -132,7 +133,9 @@ function updateClassicUi(root) {
     const label = classic ? 'Classic' : 'Signature';
     if (modeVal === 'collapse') {
       bestEl.textContent =
-        rec && rec.bestScore ? `${label} Collapse Best: ${rec.bestScore} pts` : `${label} Collapse · No best yet`;
+        rec && rec.bestScore
+          ? `${label} Collapse Best: ${rec.bestScore} pts`
+          : `${label} Collapse · No best yet`;
     } else {
       bestEl.textContent =
         rec && rec.bestTimeMs
@@ -329,8 +332,7 @@ function setConfigOpen(root, open) {
 async function syncFromUrl(root, { isInitial = false } = {}) {
   const urlParams = new URLSearchParams(window.location.search);
   const presetEl = root.querySelector('#cfg-preset');
-  const chosenPreset =
-    (urlParams.has('preset') && urlParams.get('preset')) || DEFAULT_PRESET;
+  const chosenPreset = (urlParams.has('preset') && urlParams.get('preset')) || DEFAULT_PRESET;
 
   if (presetEl) {
     presetEl.value = chosenPreset;
@@ -580,7 +582,8 @@ export async function initApp(root = document) {
     if (audio) audio.sfx.playUiClick();
   };
   const welcomePlayModeBtn = root.querySelector('#btn-welcome-playmode');
-  if (welcomePlayModeBtn) welcomePlayModeBtn.addEventListener('click', () => setWelcomeMode('play'));
+  if (welcomePlayModeBtn)
+    welcomePlayModeBtn.addEventListener('click', () => setWelcomeMode('play'));
   const welcomeCollapseBtn = root.querySelector('#btn-welcome-collapse');
   if (welcomeCollapseBtn) {
     welcomeCollapseBtn.addEventListener('click', () => setWelcomeMode('collapse'));
@@ -876,7 +879,9 @@ export async function initApp(root = document) {
       if (!lastGrid) return;
       const cfg = readConfig(root);
       const container = root.querySelector('#grid');
-      if (!resizeGrid(container, lastGrid, { fontScale: cfg.fontScale, fontFamily: cfg.fontFamily })) {
+      if (
+        !resizeGrid(container, lastGrid, { fontScale: cfg.fontScale, fontFamily: cfg.fontFamily })
+      ) {
         renderGrid(container, lastGrid, {
           debug: cfg.debug,
           lattice: cfg.lattice,
@@ -931,11 +936,11 @@ export async function initApp(root = document) {
 
       const setVal = (id, v) => {
         const el = docRoot.querySelector(`#${id}`);
-        if (el && v != null) el.value = String(v);
+        if (el && v !== null && v !== undefined) el.value = String(v);
       };
       const setChk = (id, v) => {
         const el = docRoot.querySelector(`#${id}`);
-        if (el && v != null) el.checked = Boolean(v);
+        if (el && v !== null && v !== undefined) el.checked = Boolean(v);
       };
 
       const chosenPreset = s.preset || DEFAULT_PRESET;
@@ -944,17 +949,20 @@ export async function initApp(root = document) {
 
       setVal('cfg-mode', targetMode);
       setChk('cfg-classic', Boolean(s.classic));
-      if (s.w != null) setVal('cfg-width', s.w);
-      if (s.h != null) setVal('cfg-height', s.h);
-      if (s.order != null) setVal('cfg-order', s.order);
-      if (s.lattice != null) setVal('cfg-lattice', s.lattice);
-      if (s.combiner != null) setVal('cfg-combiner', s.combiner);
-      if (s.sampling != null) setVal('cfg-sampling', s.sampling);
-      if (s.wordcount != null) setVal('cfg-wordcount', s.wordcount);
-      if (s.maxadj != null) setVal('cfg-max-adjacency', s.maxadj);
-      if (s.nobackwards != null) setChk('cfg-no-backwards', s.nobackwards);
-      if (s.noavoidwords != null) setChk('cfg-no-avoid-words', s.noavoidwords);
-      if (s.wordlisturl != null) setVal('cfg-wordlist-url', s.wordlisturl);
+      if (s.w !== undefined && s.w !== null) setVal('cfg-width', s.w);
+      if (s.h !== undefined && s.h !== null) setVal('cfg-height', s.h);
+      if (s.order !== undefined && s.order !== null) setVal('cfg-order', s.order);
+      if (s.lattice !== undefined && s.lattice !== null) setVal('cfg-lattice', s.lattice);
+      if (s.combiner !== undefined && s.combiner !== null) setVal('cfg-combiner', s.combiner);
+      if (s.sampling !== undefined && s.sampling !== null) setVal('cfg-sampling', s.sampling);
+      if (s.wordcount !== undefined && s.wordcount !== null) setVal('cfg-wordcount', s.wordcount);
+      if (s.maxadj !== undefined && s.maxadj !== null) setVal('cfg-max-adjacency', s.maxadj);
+      if (s.nobackwards !== undefined && s.nobackwards !== null)
+        setChk('cfg-no-backwards', s.nobackwards);
+      if (s.noavoidwords !== undefined && s.noavoidwords !== null)
+        setChk('cfg-no-avoid-words', s.noavoidwords);
+      if (s.wordlisturl !== undefined && s.wordlisturl !== null)
+        setVal('cfg-wordlist-url', s.wordlisturl);
       setVal('cfg-seed', String(opts.seed || '1'));
 
       const wlUrl = (s.wordlisturl && String(s.wordlisturl).trim()) || 'wordlist.txt';

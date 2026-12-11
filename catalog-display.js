@@ -58,7 +58,7 @@ export function createCatalogDisplay({ THREE, group, accentColor }) {
     // Arrange in an expansive cloud framing left, right, and above the focused cabinet
     const col = i % 8;
     const row = Math.floor(i / 8);
-    let x = -9.8 + col * 2.8 + (row % 2) * 0.9;
+    const x = -9.8 + col * 2.8 + (row % 2) * 0.9;
     let y = 0.2 + row * 1.9 + (col % 3) * 0.35;
     // Keep center right behind cabinet slightly higher so letters crown it cleanly
     if (Math.abs(x) < 2.6 && y < 2.6) y += 3.2;

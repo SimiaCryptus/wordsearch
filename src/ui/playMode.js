@@ -72,7 +72,7 @@ function updateWordList(root) {
     if (state.found.has(p.word)) {
       li.classList.add('found');
       const owner = state.owners && state.owners.get(p.word);
-      if (owner != null) {
+      if (owner !== null && owner !== undefined) {
         li.dataset.seat = String(owner.seatIndex);
         const badge = document.createElement('span');
         badge.className = 'mp-finder-badge';
@@ -102,7 +102,7 @@ function updateBonusList(root) {
     li.appendChild(label);
     li.classList.add('found', 'bonus');
     const owner = state.bonusOwners && state.bonusOwners.get(w);
-    if (owner != null) {
+    if (owner !== null && owner !== undefined) {
       li.dataset.seat = String(owner.seatIndex);
       const badge = document.createElement('span');
       badge.className = 'mp-finder-badge';
@@ -173,9 +173,7 @@ function launchConfetti(root) {
     '--color-warning',
     '--color-danger',
   ];
-  const colors = tokenVars
-    .map((v) => cs.getPropertyValue(v).trim())
-    .filter(Boolean);
+  const colors = tokenVars.map((v) => cs.getPropertyValue(v).trim()).filter(Boolean);
   const layer = document.createElement('div');
   layer.className = 'confetti-layer';
   for (let i = 0; i < 80; i++) {
@@ -197,7 +195,7 @@ function markFound(cells, cls = 'found-cell', seatIndex = null) {
     const td = cellAt(state.table, c.x, c.y);
     if (td) {
       td.classList.add(cls);
-      if (seatIndex != null) {
+      if (seatIndex !== null && seatIndex !== undefined) {
         td.dataset.seat = String(seatIndex);
       }
     }
@@ -286,7 +284,9 @@ function checkMatchCandidate(cells) {
 function isAlreadyClaimedSelection(cells) {
   const word = readSelection(cells);
   const rev = [...word].reverse().join('');
-  return state.found.has(word) || state.found.has(rev) || state.bonus.has(word) || state.bonus.has(rev);
+  return (
+    state.found.has(word) || state.found.has(rev) || state.bonus.has(word) || state.bonus.has(rev)
+  );
 }
 
 function tryMatch(cells) {
@@ -554,10 +554,17 @@ export function applyRemoteClaim(root, claim) {
   let resolvedCells = null;
   if (Array.isArray(claim.cells) && claim.cells.length >= 2) {
     const parsePt = (pt) =>
-      Array.isArray(pt) ? { x: Number(pt[0]), y: Number(pt[1]) } : { x: Number(pt.x), y: Number(pt.y) };
+      Array.isArray(pt)
+        ? { x: Number(pt[0]), y: Number(pt[1]) }
+        : { x: Number(pt.x), y: Number(pt.y) };
     const start = parsePt(claim.cells[0]);
     const end = parsePt(claim.cells[claim.cells.length - 1]);
-    if (Number.isFinite(start.x) && Number.isFinite(start.y) && Number.isFinite(end.x) && Number.isFinite(end.y)) {
+    if (
+      Number.isFinite(start.x) &&
+      Number.isFinite(start.y) &&
+      Number.isFinite(end.x) &&
+      Number.isFinite(end.y)
+    ) {
       resolvedCells = lineCells(start, end);
     }
   }
@@ -613,7 +620,11 @@ export function applyRemoteClaim(root, claim) {
     }
   }
 
-  if (state.found.size === state.placements.length && state.placements.length > 0 && !state.finished) {
+  if (
+    state.found.size === state.placements.length &&
+    state.placements.length > 0 &&
+    !state.finished
+  ) {
     clearInterval(state.tick);
     state.finished = true;
     if (!replayed) {

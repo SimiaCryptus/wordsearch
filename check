@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+echo "==> Checking formatting..."
+npm run format:check
+
+echo "==> Linting..."
+npm run lint
+
+if node -e "const p=require('./package.json'); process.exit(p.scripts?.['solve:theme'] ? 0 : 1)"; then
+  echo "==> Validating ThemeCAD palette..."
+  npm run solve:theme >/dev/null
+fi
+
+if node -e "const p=require('./package.json'); process.exit(p.scripts?.['check:audio'] ? 0 : 1)"; then
+  echo "==> Validating Tartlet soundtrack..."
+  npm run check:audio >/dev/null
+fi
+
+echo "==> Running unit tests with coverage..."
+./test --coverage
+
+echo "==> Building standalone bundle..."
+STANDALONE=1 ./build
+
+echo ""
+echo "All checks passed!"

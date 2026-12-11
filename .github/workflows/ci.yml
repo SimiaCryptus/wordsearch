@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, Test & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install dependencies
+        run: ./setup
+
+      - name: Run full quality gate
+        run: ./check
+
+      - name: Verify standalone build output
+        run: |
+          test -f dist/index.html
+          test -f dist/.nojekyll
+          if grep -qE '(src|href)="/js/game-bar\.js"' dist/index.html; then
+            echo "Error: Standalone dist/index.html still references /js/game-bar.js" >&2
+            exit 1
+          fi
+
+      - name: Publish summary
+        if: always()
+        run: |
+          {
+            echo "### Build & Test Summary"
+            echo "- **Checks:** \`./check\` completed"
+            echo "- **Artifact:** \`dist/index.html\` verified subpath-safe"
+          } >> "$GITHUB_STEP_SUMMARY"

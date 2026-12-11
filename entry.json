@@ -1,23 +1,23 @@
 {
-    "id": "wordsearch",
-    "title": "Wordsearch",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "video": "demo/demo.mp4",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
-        "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
-        "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
-        "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
-        "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
-        "demo/series/03-play-mode/screenshots/04-04-victory-confetti.png"
-    ],
-    "display": "catalog-display.js",
-    "order": 2,
-    "section": "games",
-    "icon": "WS",
-    "launchLabel": "Open Wordsearch",
-    "pitch": "Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode."
+  "id": "wordsearch",
+  "title": "Wordsearch",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "video": "demo/demo.mp4",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/03-play-mode/screenshots/02-02-first-word-found.png",
+    "demo/series/02-watch-and-lattices/screenshots/03-03-hex-play-ready.png",
+    "demo/series/01-design-and-camouflage/screenshots/02-02-highlight-targets.png",
+    "demo/series/04-collapse-mode/screenshots/02-02-collapse-ready.png",
+    "demo/series/02-watch-and-lattices/screenshots/04-04-terracotta-theme.png",
+    "demo/series/03-play-mode/screenshots/04-04-victory-confetti.png"
+  ],
+  "display": "catalog-display.js",
+  "order": 2,
+  "section": "games",
+  "icon": "WS",
+  "launchLabel": "Open Wordsearch",
+  "pitch": "Hunt hidden words on a square or honeycomb letter grid where the background letters form convincing fake word fragments in every direction — or clear endless cascading words in Collapse mode."
 }

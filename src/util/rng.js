@@ -36,6 +36,6 @@ export function mulberry32(seed) {
  * @returns {() => number}
  */
 export function makeRng(seedStr) {
-  if (seedStr == null || seedStr === '') return Math.random;
+  if (seedStr === null || seedStr === undefined || seedStr === '') return Math.random;
   return mulberry32(hashSeed(String(seedStr)));
 }

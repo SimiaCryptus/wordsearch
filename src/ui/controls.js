@@ -27,7 +27,9 @@ export function readConfig(root = document) {
   const fontScale = Number.isFinite(fontScaleRaw) && fontScaleRaw > 0 ? fontScaleRaw : 1;
   const fontFamily = val('cfg-fontfamily', "'JetBrains Mono', monospace");
   const debug = !!(root.querySelector('#cfg-debug') || {}).checked;
-  const includeBackwards = classicMode ? true : !(root.querySelector('#cfg-no-backwards') || {}).checked;
+  const includeBackwards = classicMode
+    ? true
+    : !(root.querySelector('#cfg-no-backwards') || {}).checked;
   // Maximum number of other words a placed word may overlap/touch.
   // 0 disables intersection-seeking entirely. Range 0–5, default 1.
   const maxAdjacencyRaw = parseInt(val('cfg-max-adjacency', '1'), 10);

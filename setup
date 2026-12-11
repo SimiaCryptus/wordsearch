@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Error: Node.js (>=20.11.0) is required. Install it from https://nodejs.org/" >&2
+  exit 1
+fi
+
+NODE_MAJOR="$(node -p "process.versions.node.split('.')[0]")"
+if [ "$NODE_MAJOR" -lt 20 ]; then
+  echo "Error: Node.js 20+ is required (found $(node -v)). Install LTS from https://nodejs.org/" >&2
+  exit 1
+fi
+
+if [ -f package-lock.json ]; then
+  npm ci
+elif [ -f package.json ]; then
+  npm install
+fi
+
+echo ""
+echo "Setup complete! Next steps:"
+echo "  ./serve   — play and experiment locally at http://localhost:8080"
+echo "  ./test    — run unit tests"
+echo "  ./check   — run full lint, format, test, and build checks"

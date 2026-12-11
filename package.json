@@ -1,15 +1,32 @@
 {
   "name": "predictive-markov-wordsearch",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "private": true,
   "description": "PWA wordsearch generator with Markov-predicted filler letters.",
   "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
   "scripts": {
-    "test": "mocha tests/**/*.test.js",
-    "serve": "npx http-server . -p 8080 -c-1",
+    "setup": "./setup",
+    "serve": "npx --yes http-server . -p ${PORT:-8080} -c-1",
+    "dev": "npm run serve",
+    "build": "node scripts/build.mjs",
+    "preview": "npx --yes http-server dist -p ${PORT:-8080} -c-1",
+    "test": "node --test tests/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=60 tests/**/*.test.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check:audio": "node .tartlet/tartlet.mjs check audio/soundtrack.tartlet --json && node .tartlet/tartlet.mjs sanity audio/soundtrack.tartlet --cycles 8",
-    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json",
+    "check": "./check"
   },
   "devDependencies": {
-    "mocha": "^10.2.0"
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.0"
   }
 }

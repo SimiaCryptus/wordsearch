@@ -31,7 +31,7 @@ export async function fetchText(url) {
  */
 export async function loadReferenceFromUrl(root, url) {
   const text = await fetchText(url);
-  if (text == null) return false;
+  if (text === null || text === undefined) return false;
   const el = root.querySelector('#cfg-reftext');
   if (el) el.value = text;
   return true;
@@ -45,7 +45,7 @@ export async function loadReferenceFromUrl(root, url) {
  */
 export async function loadWordsFromUrl(root, url) {
   const text = await fetchText(url);
-  if (text == null) return false;
+  if (text === null || text === undefined) return false;
   const el = root.querySelector('#cfg-words');
   if (el) el.value = text;
   return true;

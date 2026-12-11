@@ -1,0 +1,7 @@
+* text=auto eol=lf
+setup text eol=lf
+serve text eol=lf
+build text eol=lf
+test text eol=lf
+check text eol=lf
+*.sh text eol=lf

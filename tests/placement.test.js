@@ -1,4 +1,5 @@
-import assert from 'assert';
+import { describe, it } from 'node:test';
+import assert from 'node:assert';
 import { Grid } from '../src/grid/Grid.js';
 import { placeWords } from '../src/grid/placement.js';
 import { generatePuzzle } from '../src/generator.js';

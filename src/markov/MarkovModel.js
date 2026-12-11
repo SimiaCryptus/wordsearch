@@ -62,7 +62,7 @@ export class MarkovModel {
    * @returns {Map<string, number>} normalised distribution
    */
   predict(context) {
-    let ctx = context == null ? '' : String(context);
+    let ctx = context === null || context === undefined ? '' : String(context);
     if (ctx.length > this.order) ctx = ctx.slice(ctx.length - this.order);
 
     while (ctx.length > 0 && !this.table.has(ctx)) {

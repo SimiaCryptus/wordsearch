@@ -157,7 +157,8 @@ function isHost() {
 }
 
 function summarizeWinner(standings) {
-  if (!standings || !standings.length) return { winnerName: 'Everyone', isTie: true, standings: [] };
+  if (!standings || !standings.length)
+    return { winnerName: 'Everyone', isTie: true, standings: [] };
   const top = standings[0];
   const tied = standings.filter((r) => r.score === top.score && r.targets === top.targets);
   if (tied.length > 1) {
@@ -221,7 +222,8 @@ function renderBanner() {
   const waitingForPlayers = connectedPlayers.length < 2;
   const showQr = qrUserToggled ? qrExpanded : waitingForPlayers;
   const shareUrl = mpState.shareUrl || window.location.href;
-  const qrSvg = showQr && mp && typeof mp.renderQrSvg === 'function' ? mp.renderQrSvg(shareUrl, 128) : '';
+  const qrSvg =
+    showQr && mp && typeof mp.renderQrSvg === 'function' ? mp.renderQrSvg(shareUrl, 128) : '';
 
   const modeLabel = mode === 'collapse_race' ? 'Collapse Race' : 'Communal Hunt';
   const progress = mode === 'communal' ? getPlayProgress() : null;
@@ -299,11 +301,7 @@ function renderBanner() {
     <ul class="mp-leaderboard">
       ${rowsHtml || '<li class="mp-row mp-row-off">Connecting to room…</li>'}
     </ul>
-    ${
-      hostRoundBtn
-        ? `<div class="mp-footer-actions">${hostRoundBtn}</div>`
-        : ''
-    }
+    ${hostRoundBtn ? `<div class="mp-footer-actions">${hostRoundBtn}</div>` : ''}
   `;
 
   banner.querySelectorAll('[data-mp-action]').forEach((btn) => {
@@ -360,8 +358,7 @@ async function launchRound({ seed, roundId, durationMs, roundStartTs }) {
   resetRoundScores();
 
   const effectiveDuration = Number(durationMs) || DEFAULT_COLLAPSE_DURATION_MS;
-  roundEndsAt =
-    mode === 'collapse_race' ? (roundStartTs || Date.now()) + effectiveDuration : 0;
+  roundEndsAt = mode === 'collapse_race' ? (roundStartTs || Date.now()) + effectiveDuration : 0;
 
   if (!hooksRef) return;
 
@@ -375,8 +372,7 @@ async function launchRound({ seed, roundId, durationMs, roundStartTs }) {
     onLocalClaim: ({ kind, word, cells, points }) => {
       if (!window.CognotikMultiplayer) return;
       const upper = String(word || '').toUpperCase();
-      const claimKey =
-        currentRoundId === 1 ? `word:${upper}` : `word:r${currentRoundId}:${upper}`;
+      const claimKey = currentRoundId === 1 ? `word:${upper}` : `word:r${currentRoundId}:${upper}`;
       const start = cells[0];
       const end = cells[cells.length - 1];
       window.CognotikMultiplayer.send(
@@ -559,7 +555,13 @@ export function initMultiplayer(root, hooks) {
     gameId: 'wordsearch',
     modes: [
       { id: 'communal', label: 'Communal Hunt', minPlayers: 2, maxPlayers: 8, turnMode: false },
-      { id: 'collapse_race', label: 'Collapse Race (3m)', minPlayers: 2, maxPlayers: 8, turnMode: false },
+      {
+        id: 'collapse_race',
+        label: 'Collapse Race (3m)',
+        minPlayers: 2,
+        maxPlayers: 8,
+        turnMode: false,
+      },
     ],
 
     getSettings: (modeId) => {

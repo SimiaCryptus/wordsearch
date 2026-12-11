@@ -64,7 +64,12 @@
     const override = localStorage.getItem('cognotik:theme:game:wordsearch');
     const siteChoice = localStorage.getItem('cognotik:theme');
     const legacyChoice = !siteChoice ? localStorage.getItem('wordsearch-theme') : null;
-    const choice = urlTheme || (override && supported.has(override) ? override : null) || siteChoice || legacyChoice || 'auto';
+    const choice =
+      urlTheme ||
+      (override && supported.has(override) ? override : null) ||
+      siteChoice ||
+      legacyChoice ||
+      'auto';
 
     const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
     let resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;

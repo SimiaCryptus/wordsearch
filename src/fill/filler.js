@@ -90,7 +90,7 @@ function forbiddenChars(grid, x, y, dirs, forbidden, lattice) {
           let ch;
           if (lineIdx < before.length) ch = before[lineIdx];
           else ch = after[lineIdx - before.length - 1];
-          if (ch == null || ch !== word[i]) {
+          if (ch === null || ch === undefined || ch !== word[i]) {
             ok = false;
             break;
           }

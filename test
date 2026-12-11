@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+if [[ " $* " == *" --coverage "* ]]; then
+  npm run test:coverage
+else
+  npm test -- "$@"
+fi

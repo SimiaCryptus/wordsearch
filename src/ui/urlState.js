@@ -124,7 +124,7 @@ export function serializeConfigToParams(root = document) {
       params.set(f.key, el.checked ? '1' : '0');
     } else {
       const v = el.value;
-      if (v != null && v !== '') params.set(f.key, v);
+      if (v !== null && v !== undefined && v !== '') params.set(f.key, v);
     }
   }
   return params;

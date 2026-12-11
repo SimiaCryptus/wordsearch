@@ -66,7 +66,7 @@ function vote(dists) {
         bestChar = c;
       }
     }
-    if (bestChar != null) {
+    if (bestChar !== null) {
       out.set(bestChar, (out.get(bestChar) || 0) + 1);
     }
   }
