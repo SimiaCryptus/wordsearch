@@ -252,7 +252,7 @@ function generateCurrentPuzzle(root, { renderPreview = false } = {}) {
     return cfg;
   } catch (err) {
     if (status) status.textContent = `Error: ${err.message}`;
-     
+
     console.error(err);
     return null;
   }
