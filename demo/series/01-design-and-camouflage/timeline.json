@@ -65,12 +65,7 @@
         "badge": "Episode 1",
         "title": "Design Mode & Markov Camouflage",
         "subtitle": "Hide target words inside multi-directional Markov filler that reads like natural language.",
-        "commands": [
-          "Design",
-          "Highlight Targets",
-          "Presets",
-          "Combiners"
-        ],
+        "commands": ["Design", "Highlight Targets", "Presets", "Combiners"],
         "theme": "system"
       },
       "id": 1,

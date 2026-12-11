@@ -1,41 +1,331 @@
-<!DOCTYPE html>
-<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#0f123c"},{"id":"bgSurface","type":"color","label":"Surface","default":"#231f4b"},{"id":"brandColor","type":"color","label":"Brand","default":"#a991ff"},{"id":"accentColor","type":"color","label":"Accent","default":"#d9d042"},{"id":"textColor","type":"color","label":"Text","default":"#dfe5ff"},{"id":"textMuted","type":"color","label":"Muted","default":"#b5bee6"}]'>
-<head>
-  <meta charset="utf-8" />
-  <title>Wordsearch — Main Demo Video</title>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #0f123c); overflow: hidden; }
-    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
-    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #0f123c); z-index: 0; }
-  </style>
-</head>
-<body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="56.9" data-width="1920" data-height="1080">
-    <div class="backdrop"></div>
-    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Games&quot;,&quot;title&quot;:&quot;Markov Wordsearch&quot;,&quot;subtitle&quot;:&quot;Plausible language camouflage, honeycomb grids, and cascading Collapse mode.&quot;,&quot;badges&quot;:[&quot;Markov Camouflage&quot;,&quot;Square &amp; Hex Grids&quot;,&quot;Collapse Mode&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
-    <video id="clip-1" class="clip" src="assets/clips/01-design-and-camouflage.mp4" data-start="3.2" data-duration="19.5" data-media-start="3.647" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
-    <video id="clip-2" class="clip" src="assets/clips/02-watch-and-lattices.mp4" data-start="22.7" data-duration="11.1" data-media-start="13.592" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
-    <video id="clip-3" class="clip" src="assets/clips/03-play-mode.mp4" data-start="33.8" data-duration="8.2" data-media-start="10.885" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
-    <video id="clip-4" class="clip" src="assets/clips/04-collapse-mode.mp4" data-start="42" data-duration="11.1" data-media-start="24.593" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
-    <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · Wordsearch&quot;,&quot;title&quot;:&quot;Markov Camouflage &amp; Target Reveal&quot;}" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
-    <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · Wordsearch&quot;,&quot;title&quot;:&quot;Hexagonal Honeycomb Lattices&quot;}" data-start="22.85" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
-    <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · Wordsearch&quot;,&quot;title&quot;:&quot;Play Mode: Hunting Hidden Words&quot;}" data-start="33.95" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
-    <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · Wordsearch&quot;,&quot;title&quot;:&quot;Collapse Mode &amp; Gravity Refill&quot;}" data-start="42.15" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
-    <div id="fx-1-1" class="clip" data-composition-id="fx-1-1" data-composition-src="compositions/generated/fx-1-1.html" data-variable-values="{&quot;x&quot;:362,&quot;y&quot;:117,&quot;label&quot;:&quot;⚙ Configure&quot;}" data-start="16.152" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:50;"></div>
-    <div id="fx-1-2" class="clip" data-composition-id="fx-1-2" data-composition-src="compositions/generated/fx-1-2.html" data-variable-values="{&quot;x&quot;:261,&quot;y&quot;:540,&quot;label&quot;:&quot;cfg-debug&quot;}" data-start="18.908" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:51;"></div>
-    <div id="fx-2-1" class="clip" data-composition-id="fx-2-1" data-composition-src="compositions/generated/fx-2-1.html" data-variable-values="{&quot;x&quot;:362,&quot;y&quot;:117,&quot;label&quot;:&quot;⚙ Configure&quot;}" data-start="24.28" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:52;"></div>
-    <div id="fx-2-2" class="clip" data-composition-id="fx-2-2" data-composition-src="compositions/generated/fx-2-2.html" data-variable-values="{&quot;x&quot;:261,&quot;y&quot;:540,&quot;label&quot;:&quot;cfg-debug&quot;}" data-start="29.685" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:53;"></div>
-    <div id="fx-3-1" class="clip" data-composition-id="fx-3-1" data-composition-src="compositions/generated/fx-3-1.html" data-variable-values="{&quot;x&quot;:1144,&quot;y&quot;:307,&quot;label&quot;:&quot;J&quot;}" data-start="35.336" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:54;"></div>
-    <div id="fx-3-2" class="clip" data-composition-id="fx-3-2" data-composition-src="compositions/generated/fx-3-2.html" data-variable-values="{&quot;x&quot;:1144,&quot;y&quot;:721,&quot;label&quot;:&quot;H&quot;}" data-start="37.549" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:55;"></div>
-    <div id="fx-4-1" class="clip" data-composition-id="fx-4-1" data-composition-src="compositions/generated/fx-4-1.html" data-variable-values="{&quot;x&quot;:1092,&quot;y&quot;:514,&quot;label&quot;:&quot;M&quot;}" data-start="43.566" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:56;"></div>
-    <div id="fx-4-2" class="clip" data-composition-id="fx-4-2" data-composition-src="compositions/generated/fx-4-2.html" data-variable-values="{&quot;x&quot;:1351,&quot;y&quot;:773,&quot;label&quot;:&quot;W&quot;}" data-start="45.755" data-duration="1.1" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:57;"></div>
-    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Play Wordsearch&quot;,&quot;subtitle&quot;:&quot;Play free in your browser — zero installs, open source on GitHub.&quot;,&quot;url&quot;:&quot;games.cognotik.com/games/wordsearch/&quot;,&quot;cta&quot;:&quot;Play Now&quot;}" data-start="53.1" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
-  </div>
-  <script>
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = gsap.timeline({ paused: true });
-  </script>
-</body>
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#0f123c"},{"id":"bgSurface","type":"color","label":"Surface","default":"#231f4b"},{"id":"brandColor","type":"color","label":"Brand","default":"#a991ff"},{"id":"accentColor","type":"color","label":"Accent","default":"#d9d042"},{"id":"textColor","type":"color","label":"Text","default":"#dfe5ff"},{"id":"textMuted","type":"color","label":"Muted","default":"#b5bee6"}]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Wordsearch — Main Demo Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bgCanvas, #0f123c);
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        background: var(--bgCanvas, #0f123c);
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="56.9"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div class="backdrop"></div>
+      <div
+        id="intro"
+        class="clip"
+        data-composition-id="intro"
+        data-composition-src="compositions/intro.html"
+        data-variable-values='{"durationSec":3.2,"eyebrow":"Cognotik Games","title":"Markov Wordsearch","subtitle":"Plausible language camouflage, honeycomb grids, and cascading Collapse mode.","badges":["Markov Camouflage","Square &amp; Hex Grids","Collapse Mode"]}'
+        data-start="0"
+        data-duration="3.2"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 20"
+      ></div>
+      <video
+        id="clip-1"
+        class="clip"
+        src="assets/clips/01-design-and-camouflage.mp4"
+        data-start="3.2"
+        data-duration="19.5"
+        data-media-start="3.647"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 10;
+        "
+      ></video>
+      <video
+        id="clip-2"
+        class="clip"
+        src="assets/clips/02-watch-and-lattices.mp4"
+        data-start="22.7"
+        data-duration="11.1"
+        data-media-start="13.592"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 11;
+        "
+      ></video>
+      <video
+        id="clip-3"
+        class="clip"
+        src="assets/clips/03-play-mode.mp4"
+        data-start="33.8"
+        data-duration="8.2"
+        data-media-start="10.885"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 12;
+        "
+      ></video>
+      <video
+        id="clip-4"
+        class="clip"
+        src="assets/clips/04-collapse-mode.mp4"
+        data-start="42"
+        data-duration="11.1"
+        data-media-start="24.593"
+        data-playback-rate="1"
+        data-track-index="1"
+        playsinline
+        data-has-audio="true"
+        style="
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 1920px;
+          height: 1080px;
+          object-fit: contain;
+          z-index: 13;
+        "
+      ></video>
+      <div
+        id="banner-1"
+        class="clip"
+        data-composition-id="banner-1"
+        data-composition-src="compositions/generated/banner-1.html"
+        data-variable-values='{"eyebrow":"01 · Wordsearch","title":"Markov Camouflage &amp; Target Reveal"}'
+        data-start="3.35"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 30"
+      ></div>
+      <div
+        id="banner-2"
+        class="clip"
+        data-composition-id="banner-2"
+        data-composition-src="compositions/generated/banner-2.html"
+        data-variable-values='{"eyebrow":"02 · Wordsearch","title":"Hexagonal Honeycomb Lattices"}'
+        data-start="22.85"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 31"
+      ></div>
+      <div
+        id="banner-3"
+        class="clip"
+        data-composition-id="banner-3"
+        data-composition-src="compositions/generated/banner-3.html"
+        data-variable-values='{"eyebrow":"03 · Wordsearch","title":"Play Mode: Hunting Hidden Words"}'
+        data-start="33.95"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 32"
+      ></div>
+      <div
+        id="banner-4"
+        class="clip"
+        data-composition-id="banner-4"
+        data-composition-src="compositions/generated/banner-4.html"
+        data-variable-values='{"eyebrow":"04 · Wordsearch","title":"Collapse Mode &amp; Gravity Refill"}'
+        data-start="42.15"
+        data-duration="3"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 33"
+      ></div>
+      <div
+        id="fx-1-1"
+        class="clip"
+        data-composition-id="fx-1-1"
+        data-composition-src="compositions/generated/fx-1-1.html"
+        data-variable-values='{"x":362,"y":117,"label":"⚙ Configure"}'
+        data-start="16.152"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 50"
+      ></div>
+      <div
+        id="fx-1-2"
+        class="clip"
+        data-composition-id="fx-1-2"
+        data-composition-src="compositions/generated/fx-1-2.html"
+        data-variable-values='{"x":261,"y":540,"label":"cfg-debug"}'
+        data-start="18.908"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 51"
+      ></div>
+      <div
+        id="fx-2-1"
+        class="clip"
+        data-composition-id="fx-2-1"
+        data-composition-src="compositions/generated/fx-2-1.html"
+        data-variable-values='{"x":362,"y":117,"label":"⚙ Configure"}'
+        data-start="24.28"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 52"
+      ></div>
+      <div
+        id="fx-2-2"
+        class="clip"
+        data-composition-id="fx-2-2"
+        data-composition-src="compositions/generated/fx-2-2.html"
+        data-variable-values='{"x":261,"y":540,"label":"cfg-debug"}'
+        data-start="29.685"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 53"
+      ></div>
+      <div
+        id="fx-3-1"
+        class="clip"
+        data-composition-id="fx-3-1"
+        data-composition-src="compositions/generated/fx-3-1.html"
+        data-variable-values='{"x":1144,"y":307,"label":"J"}'
+        data-start="35.336"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 54"
+      ></div>
+      <div
+        id="fx-3-2"
+        class="clip"
+        data-composition-id="fx-3-2"
+        data-composition-src="compositions/generated/fx-3-2.html"
+        data-variable-values='{"x":1144,"y":721,"label":"H"}'
+        data-start="37.549"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 55"
+      ></div>
+      <div
+        id="fx-4-1"
+        class="clip"
+        data-composition-id="fx-4-1"
+        data-composition-src="compositions/generated/fx-4-1.html"
+        data-variable-values='{"x":1092,"y":514,"label":"M"}'
+        data-start="43.566"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 56"
+      ></div>
+      <div
+        id="fx-4-2"
+        class="clip"
+        data-composition-id="fx-4-2"
+        data-composition-src="compositions/generated/fx-4-2.html"
+        data-variable-values='{"x":1351,"y":773,"label":"W"}'
+        data-start="45.755"
+        data-duration="1.1"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 57"
+      ></div>
+      <div
+        id="outro"
+        class="clip"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-variable-values='{"durationSec":3.8,"heading":"Play Wordsearch","subtitle":"Play free in your browser — zero installs, open source on GitHub.","url":"games.cognotik.com/games/wordsearch/","cta":"Play Now"}'
+        data-start="53.1"
+        data-duration="3.8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="position: absolute; inset: 0; z-index: 80"
+      ></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
 </html>

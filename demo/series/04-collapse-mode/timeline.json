@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Collapse Mode & Live Typography",
         "subtitle": "Customize grid fonts, then clear real words as tiles collapse and Markov filler refills from above.",
-        "commands": [
-          "Typography",
-          "Collapse",
-          "Gravity Refill",
-          "Score"
-        ],
+        "commands": ["Typography", "Collapse", "Gravity Refill", "Score"],
         "theme": "system"
       },
       "id": 1,

@@ -62,7 +62,7 @@ function enqueue(fn) {
   eventChain = eventChain
     .then(() => fn())
     .catch((err) => {
-      // eslint-disable-next-line no-console
+       
       console.error('[wordsearch:mp] event error:', err);
     });
   return eventChain;

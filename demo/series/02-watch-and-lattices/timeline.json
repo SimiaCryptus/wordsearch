@@ -65,12 +65,7 @@
         "badge": "Episode 2",
         "title": "Hexagonal Lattices, Themes & Audio",
         "subtitle": "Explore 6-direction honeycomb grids, perceptual OKLCH color themes, and the Tartlet adaptive soundtrack.",
-        "commands": [
-          "Hexagonal Lattice",
-          "Apply & Play",
-          "Theme Picker",
-          "Synth Drawer"
-        ],
+        "commands": ["Hexagonal Lattice", "Apply & Play", "Theme Picker", "Synth Drawer"],
         "theme": "system"
       },
       "id": 1,

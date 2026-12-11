@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .banner-pill {
       position: absolute;
       left: 112px;
@@ -20,7 +25,12 @@
       color: #c2b0ff;
       margin-bottom: 6px;
     }
-    .banner-title { font-size: 36px; font-weight: 800; margin: 0; color: #ffffff; }
+    .banner-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 0;
+      color: #ffffff;
+    }
   </style>
   <div id="root" data-composition-id="banner-3" data-width="1920" data-height="1080">
     <div class="banner-pill">
@@ -29,11 +39,15 @@
     </div>
   </div>
   <script>
-    const hostRoot = document.currentScript.parentElement.querySelector("#root");
-    const pill = hostRoot.querySelector(".banner-pill");
+    const hostRoot = document.currentScript.parentElement.querySelector('#root');
+    const pill = hostRoot.querySelector('.banner-pill');
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(pill, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.05)
-      .to(pill, { opacity: 0, x: -24, duration: 0.28, ease: "power2.in" }, 2.55);
-    window.__timelines["banner-3"] = tl;
+    tl.fromTo(
+      pill,
+      { opacity: 0, x: -36 },
+      { opacity: 1, x: 0, duration: 0.32, ease: 'power3.out' },
+      0.05
+    ).to(pill, { opacity: 0, x: -24, duration: 0.28, ease: 'power2.in' }, 2.55);
+    window.__timelines['banner-3'] = tl;
   </script>
 </template>

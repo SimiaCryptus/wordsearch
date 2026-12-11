@@ -65,12 +65,7 @@
         "badge": "Episode 3",
         "title": "Play Mode: Hunting Hidden Words",
         "subtitle": "Solve a seeded Markov wordsearch with live timer, anti-cheat pause, and confetti victory.",
-        "commands": [
-          "Play Mode",
-          "Select Words",
-          "Pause / Resume",
-          "Solved!"
-        ],
+        "commands": ["Play Mode", "Select Words", "Pause / Resume", "Solved!"],
         "theme": "system"
       },
       "id": 1,

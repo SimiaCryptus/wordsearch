@@ -1,6 +1,11 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
     .fx-ring {
       position: absolute;
       left: __FX_X__px;
@@ -18,10 +23,15 @@
     <div class="fx-ring" data-layout-ignore></div>
   </div>
   <script>
-    const hostRoot = document.currentScript.parentElement.querySelector("#root");
-    const ring = hostRoot.querySelector(".fx-ring");
+    const hostRoot = document.currentScript.parentElement.querySelector('#root');
+    const ring = hostRoot.querySelector('.fx-ring');
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(ring, { opacity: 0.95, scale: 0.45 }, { opacity: 0, scale: 2.2, duration: 0.72, ease: "power2.out" }, 0.02);
-    window.__timelines["fx-overlay"] = tl;
+    tl.fromTo(
+      ring,
+      { opacity: 0.95, scale: 0.45 },
+      { opacity: 0, scale: 2.2, duration: 0.72, ease: 'power2.out' },
+      0.02
+    );
+    window.__timelines['fx-overlay'] = tl;
   </script>
 </template>
