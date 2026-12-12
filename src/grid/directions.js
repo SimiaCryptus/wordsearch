@@ -90,10 +90,11 @@ const TRI_META = {
  * @param {number} y row index (needed for hex/tri parity)
  * @param {object} [opts]
  * @param {boolean} [opts.includeBackwards=true]
+ * @param {boolean} [opts.allowDiagonals=true]
  * @returns {Array<{name:string,dx:number,dy:number,forward:boolean}>}
  */
 export function latticeDirections(lattice = 'square', y = 0, opts = {}) {
-  const { includeBackwards = true } = opts;
+  const { includeBackwards = true, allowDiagonals = true } = opts;
   let list;
   if (lattice === 'hex') {
     const v = hexVectors(y);
@@ -116,6 +117,15 @@ export function latticeDirections(lattice = 'square', y = 0, opts = {}) {
     list = DIRECTION_LIST.map((d) => ({ ...d, forward: isForward(d) }));
   }
   if (!includeBackwards) list = list.filter((d) => d.forward);
+  if (!allowDiagonals) {
+    if (lattice === 'hex') {
+      list = list.filter(
+        (d) => d.name === 'E' || d.name === 'W' || d.name === 'SE' || d.name === 'NW'
+      );
+    } else {
+      list = list.filter((d) => d.dx === 0 || d.dy === 0);
+    }
+  }
   return list;
 }
 

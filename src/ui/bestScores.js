@@ -21,10 +21,16 @@ function writeStore(data) {
   }
 }
 
-export function bestBucketKey(classicMode, mode = 'play', language = 'words') {
+export function bestBucketKey(
+  classicMode,
+  mode = 'play',
+  language = 'words',
+  difficulty = 'grade-10'
+) {
   const variant = classicMode ? 'classic' : 'signature';
   const safeMode = mode === 'collapse' ? 'collapse' : 'play';
-  return language === 'math' ? `${variant}:math:${safeMode}` : `${variant}:${safeMode}`;
+  const base = language === 'math' ? `${variant}:math:${safeMode}` : `${variant}:${safeMode}`;
+  return difficulty && difficulty !== 'grade-10' ? `${base}:${difficulty}` : base;
 }
 
 export function formatBestTime(ms) {
@@ -35,18 +41,23 @@ export function formatBestTime(ms) {
   return `${mm}:${ss}`;
 }
 
-export function getBestRecord(classicMode, mode = 'play', language = 'words') {
+export function getBestRecord(
+  classicMode,
+  mode = 'play',
+  language = 'words',
+  difficulty = 'grade-10'
+) {
   const store = readStore();
-  return store[bestBucketKey(classicMode, mode, language)] || null;
+  return store[bestBucketKey(classicMode, mode, language, difficulty)] || null;
 }
 
 /**
  * Record a completed Play mode solve time. Returns `{ isNewBest, bestTimeMs }`.
  */
-export function recordPlayTime(classicMode, timeMs, language = 'words') {
+export function recordPlayTime(classicMode, timeMs, language = 'words', difficulty = 'grade-10') {
   if (!Number.isFinite(timeMs) || timeMs <= 0) return { isNewBest: false, bestTimeMs: null };
   const store = readStore();
-  const bucket = bestBucketKey(classicMode, 'play', language);
+  const bucket = bestBucketKey(classicMode, 'play', language, difficulty);
   const prev = store[bucket] || {};
   const prevBest = Number.isFinite(prev.bestTimeMs) ? prev.bestTimeMs : Infinity;
   const isNewBest = timeMs < prevBest;
@@ -63,10 +74,15 @@ export function recordPlayTime(classicMode, timeMs, language = 'words') {
 /**
  * Record a Collapse mode score. Returns `{ isNewBest, bestScore }`.
  */
-export function recordCollapseScore(classicMode, score, language = 'words') {
+export function recordCollapseScore(
+  classicMode,
+  score,
+  language = 'words',
+  difficulty = 'grade-10'
+) {
   if (!Number.isFinite(score) || score <= 0) return { isNewBest: false, bestScore: 0 };
   const store = readStore();
-  const bucket = bestBucketKey(classicMode, 'collapse', language);
+  const bucket = bestBucketKey(classicMode, 'collapse', language, difficulty);
   const prev = store[bucket] || {};
   const prevBest = Number.isFinite(prev.bestScore) ? prev.bestScore : 0;
   const isNewBest = score > prevBest;

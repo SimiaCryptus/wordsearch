@@ -2,6 +2,8 @@
 import { updateGridFont } from './render.js';
 import { persistConfigToUrl } from './urlState.js';
 import { makeRng } from '../util/rng.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
+import { DEFAULT_DIFFICULTY } from '../difficultySync.js';
 
 /**
  * Collect config values from form elements.
@@ -12,12 +14,14 @@ export function readConfig(root = document) {
     const el = root.querySelector(`#${id}`);
     return el ? el.value : def;
   };
+  const difficultyCfg = getDifficultyConfig(val('cfg-difficulty', DEFAULT_DIFFICULTY));
   const mode = val('cfg-mode', 'play') === 'collapse' ? 'collapse' : 'play';
   const language = val('cfg-language', 'words') === 'math' ? 'math' : 'words';
   const classicMode = !!(root.querySelector('#cfg-classic') || {}).checked;
   const width = Math.max(5, Math.min(40, parseInt(val('cfg-width', '15'), 10) || 15));
   const height = Math.max(5, Math.min(40, parseInt(val('cfg-height', '15'), 10) || 15));
-  const order = Math.max(0, Math.min(6, parseInt(val('cfg-order', '3'), 10) || 3));
+  const orderRaw = parseInt(val('cfg-order', '3'), 10);
+  const order = Number.isFinite(orderRaw) ? Math.max(0, Math.min(6, orderRaw)) : 3;
   const combiner = val('cfg-combiner', 'product');
   const sampling = val('cfg-sampling', 'weighted');
   const lattice = classicMode ? 'square' : val('cfg-lattice', 'square');
@@ -31,6 +35,7 @@ export function readConfig(root = document) {
   const includeBackwards = classicMode
     ? true
     : !(root.querySelector('#cfg-no-backwards') || {}).checked;
+  const allowDiagonals = classicMode ? true : difficultyCfg.allowDiagonals;
   // Maximum number of other words a placed word may overlap/touch.
   // 0 disables intersection-seeking entirely. Range 0–5, default 1.
   const maxAdjacencyRaw = parseInt(val('cfg-max-adjacency', '1'), 10);
@@ -53,6 +58,7 @@ export function readConfig(root = document) {
     .filter(Boolean);
 
   return {
+    difficulty: difficultyCfg.id,
     mode,
     language,
     classicMode,
@@ -68,6 +74,9 @@ export function readConfig(root = document) {
     fontFamily,
     debug,
     includeBackwards,
+    allowDiagonals,
+    minWordLength: difficultyCfg.minWordLength,
+    maxWordLength: difficultyCfg.maxWordLength,
     maxAdjacency,
     wordCount: Number.isFinite(wordCount) && wordCount > 0 ? wordCount : 0,
     seed,

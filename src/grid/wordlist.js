@@ -78,25 +78,71 @@ export function cleanWordList(words = [], opts = {}) {
 /**
  * Randomly select up to `count` words from the cleaned list. When count is
  * 0 / falsy or >= list length, the whole (cleaned) list is returned.
+ * Supports optional soft length preferences (`minWordLength`, `maxWordLength`)
+ * and grid-fit filtering (`maxGridDim`) so grade-level difficulty tiers prefer
+ * age-appropriate word lengths without ever starving a preset.
  * Uses a partial Fisher–Yates shuffle so it scales to large lists.
  * @param {string[]} words
  * @param {number} count
  * @param {() => number} [rng]
  * @param {object} [opts]
  * @param {'words'|'math'} [opts.language]
+ * @param {number} [opts.minWordLength]
+ * @param {number} [opts.maxWordLength]
+ * @param {number} [opts.maxGridDim]
  * @returns {string[]}
  */
 export function selectWords(words = [], count = 0, rng = Math.random, opts = {}) {
-  const clean = cleanWordList(words, opts);
-  if (!count || count >= clean.length) return clean;
-  const arr = clean.slice();
-  for (let i = 0; i < count; i++) {
-    const j = i + Math.floor(rng() * (arr.length - i));
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
+  const { minWordLength = 0, maxWordLength = 0, maxGridDim = 0 } = opts;
+  let clean = cleanWordList(words, opts);
+
+  if (maxGridDim > 0) {
+    const fitting = clean.filter((w) => w.length <= maxGridDim);
+    if (fitting.length) clean = fitting;
   }
-  return arr.slice(0, count);
+
+  const shuffleSample = (arr, limit) => {
+    const copy = arr.slice();
+    const take = limit > 0 && limit < copy.length ? limit : copy.length;
+    for (let i = 0; i < take; i++) {
+      const j = i + Math.floor(rng() * (copy.length - i));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy.slice(0, take);
+  };
+
+  const hasLengthPref = maxWordLength > 0 || minWordLength > 3;
+  if (hasLengthPref && clean.length > 0) {
+    const matchesPref = (w) =>
+      (minWordLength <= 0 || w.length >= minWordLength) &&
+      (maxWordLength <= 0 || w.length <= maxWordLength);
+    const preferred = clean.filter(matchesPref);
+    const fallback = clean.filter((w) => !matchesPref(w));
+
+    if (count > 0) {
+      const picked = shuffleSample(preferred, count);
+      if (picked.length < count && fallback.length > 0) {
+        // Sort fallback closest to preferred range (shortest first if capped, longest first if floored).
+        fallback.sort((a, b) => (maxWordLength > 0 ? a.length - b.length : b.length - a.length));
+        picked.push(...fallback.slice(0, count - picked.length));
+      }
+      return picked;
+    }
+
+    // When count === 0 (use all), apply minWordLength soft preference while
+    // keeping a healthy puzzle size (at least 12 words if the list has them).
+    const minKeep = Math.min(12, clean.length);
+    if (preferred.length >= minKeep) {
+      return preferred;
+    }
+    fallback.sort((a, b) => (maxWordLength > 0 ? a.length - b.length : b.length - a.length));
+    return [...preferred, ...fallback.slice(0, Math.max(0, minKeep - preferred.length))];
+  }
+
+  if (!count || count >= clean.length) return clean;
+  return shuffleSample(clean, count);
 }
 
 /**

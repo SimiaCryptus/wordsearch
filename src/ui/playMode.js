@@ -21,7 +21,7 @@ function prefersReducedMotion() {
 function updateBestDisplay(root) {
   const el = root.querySelector('#play-best');
   if (!el || !state) return;
-  const rec = getBestRecord(state.classicMode, 'play', state.language);
+  const rec = getBestRecord(state.classicMode, 'play', state.language, state.difficulty);
   el.textContent = rec && rec.bestTimeMs ? formatBestTime(rec.bestTimeMs) : '--:--';
 }
 
@@ -326,7 +326,12 @@ function finishIfDone(root) {
     clearInterval(state.tick);
     state.finished = true;
     const finalMs = elapsed();
-    const { isNewBest } = recordPlayTime(state.classicMode, finalMs, state.language);
+    const { isNewBest } = recordPlayTime(
+      state.classicMode,
+      finalMs,
+      state.language,
+      state.difficulty
+    );
     updateBestDisplay(root);
     const status = root.querySelector('#play-status');
     if (status) {
@@ -378,6 +383,7 @@ export function initPlay(root, grid, placement, cfg = {}) {
     table,
     lattice: grid.lattice || 'square',
     language,
+    difficulty: cfg.difficulty || 'grade-10',
     classicMode: !!cfg.classicMode,
     placements: placement.placed.slice(),
     found: new Set(),

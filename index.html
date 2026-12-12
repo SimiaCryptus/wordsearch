@@ -113,6 +113,12 @@
               title="Arithmetic equation pseudolanguage (Mathsearch)"
               >MATH</span
             >
+            <span
+              id="difficulty-badge"
+              class="difficulty-badge"
+              hidden
+              title="Current difficulty level"
+            ></span>
           </div>
           <p id="play-instructions">Click the first letter, then the last letter of a word.</p>
           <ul id="play-words"></ul>
@@ -167,6 +173,12 @@
               title="Arithmetic equation pseudolanguage (Mathsearch)"
               >MATH</span
             >
+            <span
+              id="collapse-difficulty-badge"
+              class="difficulty-badge"
+              hidden
+              title="Current difficulty level"
+            ></span>
           </div>
           <p id="collapse-rules">
             Find ANY real word (3+ letters) hidden in the grid, or a run of 3+ identical letters
@@ -202,6 +214,9 @@
         <div id="config-controls">
           <fieldset>
             <legend>Game Mode</legend>
+            <label for="cfg-difficulty">Difficulty</label>
+            <select id="cfg-difficulty"></select>
+            <p id="cfg-difficulty-hint" class="field-hint"></p>
             <label for="cfg-mode">Mode</label>
             <select id="cfg-mode">
               <option value="play" selected>Wordsearch (find hidden list)</option>
@@ -423,6 +438,11 @@
               Collapse
             </button>
           </div>
+        </div>
+
+        <div class="welcome-group">
+          <label class="welcome-label" for="welcome-difficulty">Difficulty</label>
+          <select id="welcome-difficulty" class="welcome-select"></select>
         </div>
 
         <div id="welcome-best" class="welcome-best" aria-live="polite"></div>

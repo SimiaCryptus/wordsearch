@@ -41,8 +41,11 @@ import {
   persistConfigToUrl,
   getModeFromUrl,
   getLanguageFromUrl,
+  getDifficultyFromUrl,
 } from './urlState.js';
 import { initMultiplayer, isMultiplayerActive } from './multiplayer.js';
+import { createDifficultySync, DEFAULT_DIFFICULTY } from '../difficultySync.js';
+import { getDifficultyConfig, applyDifficultyToControls } from '../difficultyConfig.js';
 
 let lastGrid = null;
 let lastPlacement = null;
@@ -58,6 +61,8 @@ let helpOpen = false;
 let lastFocusBeforeHelp = null;
 let audio = null;
 let audioTick = null;
+let difficultySync = null;
+let appInitialized = false;
 
 const FONT_ONLY_IDS = new Set(['cfg-fontscale', 'cfg-fontfamily']);
 const MARKOV_CONTROL_IDS = [
@@ -74,6 +79,12 @@ function isClassicActive(root) {
 
 function getActiveLanguage(root) {
   return (root.querySelector('#cfg-language') || {}).value === 'math' ? 'math' : 'words';
+}
+
+function getActiveDifficulty(root) {
+  const el = root.querySelector('#cfg-difficulty');
+  if (el && el.value) return getDifficultyConfig(el.value);
+  return getDifficultyConfig(difficultySync ? difficultySync.get() : DEFAULT_DIFFICULTY);
 }
 
 async function switchLanguagePreset(root, targetLang) {
@@ -107,6 +118,30 @@ function updateClassicUi(root) {
   const collapseMathBadge = root.querySelector('#collapse-math-badge');
   if (mathBadge) mathBadge.hidden = !isMath;
   if (collapseMathBadge) collapseMathBadge.hidden = !isMath;
+
+  const diffCfg = getActiveDifficulty(root);
+  const showDiffBadge = diffCfg.id !== DEFAULT_DIFFICULTY;
+  for (const badgeId of ['#difficulty-badge', '#collapse-difficulty-badge']) {
+    const badge = root.querySelector(badgeId);
+    if (badge) {
+      badge.hidden = !showDiffBadge;
+      badge.textContent = diffCfg.shortLabel;
+      badge.title = `${diffCfg.label} — ${diffCfg.description}`;
+    }
+  }
+  const diffHint = root.querySelector('#cfg-difficulty-hint');
+  if (diffHint) {
+    const dirSummary = diffCfg.includeBackwards
+      ? 'all directions'
+      : diffCfg.allowDiagonals
+        ? 'forward + diagonals'
+        : 'horizontal & vertical';
+    diffHint.textContent = `${diffCfg.label}: ${diffCfg.width}×${diffCfg.height} grid · ${dirSummary} · Markov order ${diffCfg.order}`;
+  }
+  const welcomeDiffEl = root.querySelector('#welcome-difficulty');
+  if (welcomeDiffEl && welcomeDiffEl.value !== diffCfg.id) {
+    welcomeDiffEl.value = diffCfg.id;
+  }
 
   const toggleBtn = root.querySelector('#btn-toggle-classic');
   if (toggleBtn) {
@@ -208,23 +243,24 @@ function updateClassicUi(root) {
     collapseModeBtn.setAttribute('aria-pressed', String(modeVal === 'collapse'));
   }
 
-  // Personal best strip on Welcome Overlay (isolated by Signature vs Classic, Words vs Math, Play vs Collapse)
+  // Personal best strip on Welcome Overlay (isolated by Signature vs Classic, Words vs Math, Play vs Collapse, Difficulty)
   const bestEl = root.querySelector('#welcome-best');
   if (bestEl) {
-    const rec = getBestRecord(classic, modeVal, lang);
+    const rec = getBestRecord(classic, modeVal, lang, diffCfg.id);
     const variantLabel = classic ? 'Classic' : 'Signature';
     const langPrefix = isMath ? 'Math ' : '';
+    const diffSuffix = diffCfg.id !== DEFAULT_DIFFICULTY ? ` (${diffCfg.shortLabel})` : '';
     if (modeVal === 'collapse') {
       bestEl.textContent =
         rec && rec.bestScore
-          ? `${variantLabel} ${langPrefix}Collapse Best: ${rec.bestScore} pts`
-          : `${variantLabel} ${langPrefix}Collapse · No best yet`;
+          ? `${variantLabel} ${langPrefix}Collapse${diffSuffix} Best: ${rec.bestScore} pts`
+          : `${variantLabel} ${langPrefix}Collapse${diffSuffix} · No best yet`;
     } else {
       const gameName = isMath ? 'Mathsearch' : 'Wordsearch';
       bestEl.textContent =
         rec && rec.bestTimeMs
-          ? `${variantLabel} ${gameName} Best: ${formatBestTime(rec.bestTimeMs)}`
-          : `${variantLabel} ${gameName} · No best time yet`;
+          ? `${variantLabel} ${gameName}${diffSuffix} Best: ${formatBestTime(rec.bestTimeMs)}`
+          : `${variantLabel} ${gameName}${diffSuffix} · No best time yet`;
     }
   }
 }
@@ -432,10 +468,15 @@ async function syncFromUrl(root, { isInitial = false } = {}) {
     await applyPreset(root, presetEl.value || DEFAULT_PRESET);
   }
 
-  // Apply URL overrides on top of preset defaults.
+  // Apply calibrated difficulty defaults before any individual URL overrides.
+  const urlDiff = getDifficultyFromUrl(urlParams);
+  const activeDiffId = urlDiff || (difficultySync ? difficultySync.get() : DEFAULT_DIFFICULTY);
+  applyDifficultyToControls(root, activeDiffId);
+
+  // Apply URL overrides on top of preset & difficulty defaults.
   const classicEl = root.querySelector('#cfg-classic');
   if (classicEl) classicEl.checked = false;
-  if (hasUrlConfig(urlParams) || urlParams.get('mode') === 'classic' || urlLang) {
+  if (hasUrlConfig(urlParams) || urlParams.get('mode') === 'classic' || urlLang || urlDiff) {
     applyConfigFromUrl(root, urlParams);
   }
 
@@ -477,6 +518,63 @@ export async function initApp(root = document) {
   wireFileUpload(root);
   wireSidebarResize(root);
 
+  // Initialize site-wide 11-level difficulty sync (cognotik:difficulty + ?difficulty= + game bar).
+  if (difficultySync) difficultySync.destroy();
+  difficultySync = createDifficultySync({
+    onApply(info, { source }) {
+      applyDifficultyToControls(root, info.id);
+      updateClassicUi(root);
+      if (!appInitialized || source === 'boot' || source === 'url') return;
+      if (source === 'bar' || source === 'storage') {
+        persistConfigToUrl(root);
+        if (isMultiplayerActive()) return;
+        if (welcomeOpen) {
+          welcomeChangedConfig = true;
+        } else if (configOpen) {
+          configDirty = true;
+          stopPlay();
+          stopCollapse();
+          generateCurrentPuzzle(root, { renderPreview: true });
+        } else {
+          startGame(root, { push: false, forceNewSeed: true });
+        }
+      }
+    },
+  });
+
+  const cfgDiffEl = root.querySelector('#cfg-difficulty');
+  if (cfgDiffEl) {
+    difficultySync.populateSelect(cfgDiffEl);
+    cfgDiffEl.addEventListener('change', () => {
+      const nextId = cfgDiffEl.value;
+      difficultySync.set(nextId);
+      applyDifficultyToControls(root, nextId);
+      updateClassicUi(root);
+      configDirty = true;
+      persistConfigToUrl(root);
+      if (audio) audio.sfx.playUiClick();
+      if (configOpen) {
+        stopPlay();
+        stopCollapse();
+        generateCurrentPuzzle(root, { renderPreview: true });
+      }
+    });
+  }
+
+  const welcomeDiffEl = root.querySelector('#welcome-difficulty');
+  if (welcomeDiffEl) {
+    difficultySync.populateSelect(welcomeDiffEl);
+    welcomeDiffEl.addEventListener('change', () => {
+      const nextId = welcomeDiffEl.value;
+      difficultySync.set(nextId);
+      applyDifficultyToControls(root, nextId);
+      welcomeChangedConfig = true;
+      persistConfigToUrl(root);
+      updateClassicUi(root);
+      if (audio) audio.sfx.playUiClick();
+    });
+  }
+
   // Initialize extensible ThemeCAD swatch picker (persists selection in localStorage).
   initThemePicker({
     dropdownEl: root.querySelector('#theme-dropdown'),
@@ -501,7 +599,7 @@ export async function initApp(root = document) {
   syncMuteButton(audio.muted);
   audio.loadSoundtrack('./audio/soundtrack.tartlet');
   if (typeof window !== 'undefined') {
-    window.__game = { audio };
+    window.__game = { audio, difficultySync };
   }
   if (audioTick) clearInterval(audioTick);
   audioTick = setInterval(() => {
@@ -1035,6 +1133,7 @@ export async function initApp(root = document) {
 
   // Load initial state from URL (or defaults) and show Welcome Overlay (unless bypassed).
   await syncFromUrl(root, { isInitial: true });
+  appInitialized = true;
 
   // Register online multiplayer adapter (zero network activity unless ?room= or user opens panel).
   initMultiplayer(root, {
@@ -1047,14 +1146,16 @@ export async function initApp(root = document) {
         const el = docRoot.querySelector(`#${id}`);
         return el ? Boolean(el.checked) : def;
       };
+      const orderRaw = parseInt(val('cfg-order', '3'), 10);
       return {
+        difficulty: val('cfg-difficulty', DEFAULT_DIFFICULTY) || DEFAULT_DIFFICULTY,
         mode: mpMode === 'collapse_race' ? 'collapse' : 'play',
         lang: val('cfg-language', 'words') === 'math' ? 'math' : 'words',
         classic: chk('cfg-classic', false),
         preset: val('cfg-preset', DEFAULT_PRESET) || DEFAULT_PRESET,
         w: parseInt(val('cfg-width', '15'), 10) || 15,
         h: parseInt(val('cfg-height', '15'), 10) || 15,
-        order: parseInt(val('cfg-order', '3'), 10) || 3,
+        order: Number.isFinite(orderRaw) ? orderRaw : 3,
         lattice: val('cfg-lattice', 'square') || 'square',
         combiner: val('cfg-combiner', 'vote') || 'vote',
         sampling: val('cfg-sampling', 'weighted') || 'weighted',
@@ -1092,6 +1193,9 @@ export async function initApp(root = document) {
       setVal('cfg-preset', chosenPreset);
       await applyPreset(docRoot, chosenPreset);
 
+      if (s.difficulty !== undefined && s.difficulty !== null) {
+        applyDifficultyToControls(docRoot, s.difficulty);
+      }
       setVal('cfg-mode', targetMode);
       setChk('cfg-classic', Boolean(s.classic));
       if (s.w !== undefined && s.w !== null) setVal('cfg-width', s.w);
@@ -1172,6 +1276,8 @@ export async function initApp(root = document) {
         'btn-config',
         'btn-toggle-classic',
         'btn-toggle-math',
+        'cfg-difficulty',
+        'welcome-difficulty',
       ];
       for (const id of ids) {
         const el = docRoot.querySelector(`#${id}`);

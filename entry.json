@@ -1,11 +1,7 @@
 {
   "id": "wordsearch",
   "title": "Wordsearch",
-  "tags": [
-    "Puzzle & Math",
-    "Word",
-    "Educational"
-  ],
+  "tags": ["Puzzle & Math", "Word", "Educational"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",

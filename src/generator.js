@@ -30,7 +30,10 @@ export function generatePuzzle(opts) {
     rng = Math.random,
     lattice = 'square',
     includeBackwards = true,
+    allowDiagonals = true,
     wordCount = 0,
+    minWordLength = 0,
+    maxWordLength = 0,
     avoidWords = true,
     classicMode = false,
     language = 'words',
@@ -40,8 +43,14 @@ export function generatePuzzle(opts) {
   } = opts;
   const effectiveLattice = classicMode ? 'square' : lattice;
   const effectiveIncludeBackwards = classicMode ? true : includeBackwards;
+  const effectiveAllowDiagonals = classicMode ? true : allowDiagonals;
   // Sample down (potentially large) word lists to the configured count.
-  const selectedWords = selectWords(words, wordCount, rng, { language });
+  const selectedWords = selectWords(words, wordCount, rng, {
+    language,
+    minWordLength,
+    maxWordLength,
+    maxGridDim: Math.max(width, height),
+  });
 
   const model = classicMode
     ? null
@@ -57,6 +66,7 @@ export function generatePuzzle(opts) {
   const placement = placeWords(grid, selectedWords, rng, {
     lattice: effectiveLattice,
     includeBackwards: effectiveIncludeBackwards,
+    allowDiagonals: effectiveAllowDiagonals,
     language,
     ...(maxAdjacency !== undefined ? { maxAdjacency } : {}),
   });
@@ -92,7 +102,10 @@ export function preparePuzzle(opts) {
     rng = Math.random,
     lattice = 'square',
     includeBackwards = true,
+    allowDiagonals = true,
     wordCount = 0,
+    minWordLength = 0,
+    maxWordLength = 0,
     classicMode = false,
     language = 'words',
     maxAdjacency,
@@ -101,8 +114,14 @@ export function preparePuzzle(opts) {
   } = opts;
   const effectiveLattice = classicMode ? 'square' : lattice;
   const effectiveIncludeBackwards = classicMode ? true : includeBackwards;
+  const effectiveAllowDiagonals = classicMode ? true : allowDiagonals;
   // Sample down (potentially large) word lists to the configured count.
-  const selectedWords = selectWords(words, wordCount, rng, { language });
+  const selectedWords = selectWords(words, wordCount, rng, {
+    language,
+    minWordLength,
+    maxWordLength,
+    maxGridDim: Math.max(width, height),
+  });
   const model = classicMode
     ? null
     : providedModel || new MarkovModel(order).train(referenceText, order, { language });
@@ -115,6 +134,7 @@ export function preparePuzzle(opts) {
   const placement = placeWords(grid, selectedWords, rng, {
     lattice: effectiveLattice,
     includeBackwards: effectiveIncludeBackwards,
+    allowDiagonals: effectiveAllowDiagonals,
     language,
     ...(maxAdjacency !== undefined ? { maxAdjacency } : {}),
   });

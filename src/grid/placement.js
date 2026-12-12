@@ -109,6 +109,7 @@ function tryPlaceWord(grid, word, rng, opts = {}, tries = 200) {
   const {
     lattice = 'square',
     includeBackwards = true,
+    allowDiagonals = true,
     maxAdjacency = 1,
     ownership = new Map(),
   } = opts;
@@ -120,7 +121,10 @@ function tryPlaceWord(grid, word, rng, opts = {}, tries = 200) {
     const x = Math.floor(rng() * grid.width);
     const y = Math.floor(rng() * grid.height);
     // Direction vectors depend on the row for hex/tri lattices.
-    const dirs = shuffle(latticeDirections(lattice, y, { includeBackwards }).slice(), rng);
+    const dirs = shuffle(
+      latticeDirections(lattice, y, { includeBackwards, allowDiagonals }).slice(),
+      rng
+    );
     for (const dir of dirs) {
       const res = evaluatePlacement(grid, word, x, y, dir.name, lattice);
       if (!res) continue;

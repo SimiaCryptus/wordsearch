@@ -1,8 +1,11 @@
 // Persist and restore form configuration via URL query parameters.
 // This enables navigable, shareable, linkable puzzle/game configurations.
 
+import { DEFAULT_DIFFICULTY, normalizeDifficulty } from '../difficultySync.js';
+
 // Map of form control ids <-> URL param keys.
 const FIELDS = [
+  { id: 'cfg-difficulty', key: 'difficulty', type: 'value', omitDefault: DEFAULT_DIFFICULTY },
   { id: 'cfg-mode', key: 'mode', type: 'value' },
   { id: 'cfg-language', key: 'lang', type: 'value', omitDefault: 'words' },
   { id: 'cfg-classic', key: 'classic', type: 'checked', omitFalse: true },
@@ -28,9 +31,20 @@ const FIELDS = [
   { id: 'cfg-no-avoid-words', key: 'noavoidwords', type: 'checked' },
 ];
 
-const KNOWN_KEYS = new Set([...FIELDS.map((f) => f.key), 'math']);
+const KNOWN_KEYS = new Set([...FIELDS.map((f) => f.key), 'math', 'diff']);
 const VALID_MODES = new Set(['play', 'collapse']);
 const VALID_LANGUAGES = new Set(['words', 'math']);
+
+/**
+ * Read the canonical difficulty ID from the URL (?difficulty= or ?diff=), or null if absent.
+ * @param {URLSearchParams} [params]
+ * @returns {string|null}
+ */
+export function getDifficultyFromUrl(params = new URLSearchParams(window.location.search)) {
+  const raw = params.get('difficulty') || params.get('diff');
+  if (!raw) return null;
+  return normalizeDifficulty(raw);
+}
 
 /**
  * Read the current language from the URL ('words' or 'math'), or null if absent.
@@ -111,6 +125,8 @@ export function applyConfigFromUrl(
     const raw = params.get(f.key);
     if (f.type === 'checked') {
       el.checked = raw === '1' || raw === 'true';
+    } else if (f.key === 'difficulty') {
+      el.value = normalizeDifficulty(raw);
     } else if (f.key === 'mode') {
       el.value = VALID_MODES.has(raw) ? raw : 'play';
     } else if (f.key === 'lang') {
@@ -118,6 +134,11 @@ export function applyConfigFromUrl(
     } else {
       el.value = raw;
     }
+  }
+  // Support ?diff= alias alongside ?difficulty=
+  if (!params.has('difficulty') && params.has('diff')) {
+    const diffEl = root.querySelector('#cfg-difficulty');
+    if (diffEl) diffEl.value = normalizeDifficulty(params.get('diff'));
   }
   // Support ?mode=classic alias alongside ?classic=1
   if (params.get('mode') === 'classic') {

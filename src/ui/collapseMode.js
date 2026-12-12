@@ -31,7 +31,7 @@ function prefersReducedMotion() {
 function updateBestDisplay(root) {
   const el = root.querySelector('#collapse-best');
   if (!el || !state) return;
-  const rec = getBestRecord(state.classicMode, 'collapse', state.language);
+  const rec = getBestRecord(state.classicMode, 'collapse', state.language, state.difficulty);
   el.textContent = String(rec && rec.bestScore ? rec.bestScore : 0);
 }
 
@@ -438,6 +438,7 @@ export function initCollapse(root, grid, cfg = {}) {
     table,
     lattice: grid.lattice || 'square',
     language,
+    difficulty: cfg.difficulty || 'grade-10',
     classicMode: !!cfg.classicMode,
     dict,
     foundList: [],
@@ -493,7 +494,7 @@ export function initCollapse(root, grid, cfg = {}) {
       state.foundList.unshift(match);
       state.foundList = state.foundList.slice(0, 30);
       if (!state.mp || !state.mp.active) {
-        recordCollapseScore(state.classicMode, state.score, state.language);
+        recordCollapseScore(state.classicMode, state.score, state.language, state.difficulty);
       } else if (typeof state.mp.onClear === 'function') {
         state.mp.onClear({
           score: state.score,
