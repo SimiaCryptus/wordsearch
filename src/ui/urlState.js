@@ -4,6 +4,7 @@
 // Map of form control ids <-> URL param keys.
 const FIELDS = [
   { id: 'cfg-mode', key: 'mode', type: 'value' },
+  { id: 'cfg-language', key: 'lang', type: 'value', omitDefault: 'words' },
   { id: 'cfg-classic', key: 'classic', type: 'checked', omitFalse: true },
   { id: 'cfg-preset', key: 'preset', type: 'value' },
   { id: 'cfg-width', key: 'w', type: 'value' },
@@ -27,8 +28,23 @@ const FIELDS = [
   { id: 'cfg-no-avoid-words', key: 'noavoidwords', type: 'checked' },
 ];
 
-const KNOWN_KEYS = new Set(FIELDS.map((f) => f.key));
+const KNOWN_KEYS = new Set([...FIELDS.map((f) => f.key), 'math']);
 const VALID_MODES = new Set(['play', 'collapse']);
+const VALID_LANGUAGES = new Set(['words', 'math']);
+
+/**
+ * Read the current language from the URL ('words' or 'math'), or null if absent.
+ * Supports `?lang=math` and `?math=1` / `?math=true`.
+ * @param {URLSearchParams} [params]
+ * @returns {'words'|'math'|null}
+ */
+export function getLanguageFromUrl(params = new URLSearchParams(window.location.search)) {
+  const mathFlag = params.get('math');
+  if (mathFlag === '1' || mathFlag === 'true') return 'math';
+  const raw = params.get('lang');
+  if (VALID_LANGUAGES.has(raw)) return raw;
+  return null;
+}
 
 /**
  * Read the current game mode from the URL, if valid.
@@ -97,6 +113,8 @@ export function applyConfigFromUrl(
       el.checked = raw === '1' || raw === 'true';
     } else if (f.key === 'mode') {
       el.value = VALID_MODES.has(raw) ? raw : 'play';
+    } else if (f.key === 'lang') {
+      el.value = VALID_LANGUAGES.has(raw) ? raw : 'words';
     } else {
       el.value = raw;
     }
@@ -105,6 +123,12 @@ export function applyConfigFromUrl(
   if (params.get('mode') === 'classic') {
     const classicEl = root.querySelector('#cfg-classic');
     if (classicEl) classicEl.checked = true;
+  }
+  // Support ?math=1 / ?math=true alias alongside ?lang=math
+  const mathFlag = params.get('math');
+  if (mathFlag === '1' || mathFlag === 'true') {
+    const langEl = root.querySelector('#cfg-language');
+    if (langEl) langEl.value = 'math';
   }
 }
 
@@ -124,6 +148,7 @@ export function serializeConfigToParams(root = document) {
       params.set(f.key, el.checked ? '1' : '0');
     } else {
       const v = el.value;
+      if (f.omitDefault !== undefined && v === f.omitDefault) continue;
       if (v !== null && v !== undefined && v !== '') params.set(f.key, v);
     }
   }

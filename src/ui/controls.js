@@ -13,6 +13,7 @@ export function readConfig(root = document) {
     return el ? el.value : def;
   };
   const mode = val('cfg-mode', 'play') === 'collapse' ? 'collapse' : 'play';
+  const language = val('cfg-language', 'words') === 'math' ? 'math' : 'words';
   const classicMode = !!(root.querySelector('#cfg-classic') || {}).checked;
   const width = Math.max(5, Math.min(40, parseInt(val('cfg-width', '15'), 10) || 15));
   const height = Math.max(5, Math.min(40, parseInt(val('cfg-height', '15'), 10) || 15));
@@ -53,6 +54,7 @@ export function readConfig(root = document) {
 
   return {
     mode,
+    language,
     classicMode,
     width,
     height,
@@ -114,6 +116,7 @@ export function wireLiveFontControls(container, root = document) {
 export function wireConfigPersistence(root = document, onChange) {
   const ids = [
     'cfg-mode',
+    'cfg-language',
     'cfg-classic',
     'cfg-preset',
     'cfg-width',

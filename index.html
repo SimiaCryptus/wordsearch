@@ -106,16 +106,32 @@
               title="Classic square grid with uniform-random filler"
               >CLASSIC</span
             >
+            <span
+              id="math-badge"
+              class="math-badge"
+              hidden
+              title="Arithmetic equation pseudolanguage (Mathsearch)"
+              >MATH</span
+            >
           </div>
-          <p>Click the first letter, then the last letter of a word.</p>
+          <p id="play-instructions">Click the first letter, then the last letter of a word.</p>
           <ul id="play-words"></ul>
           <div id="play-bonus-wrap" hidden>
-            <strong>Bonus words found:</strong>
+            <strong id="play-bonus-title">Bonus words found:</strong>
             <ul id="play-bonus"></ul>
           </div>
           <div class="actions">
             <button id="btn-play-pause" class="secondary" type="button">Pause</button>
             <button id="btn-play-new" type="button">New game</button>
+            <button
+              id="btn-toggle-math"
+              class="secondary small-btn"
+              type="button"
+              aria-pressed="false"
+              title="Toggle Mathsearch arithmetic equation mode (?lang=math)"
+            >
+              Mathsearch
+            </button>
             <button
               id="btn-toggle-classic"
               class="secondary small-btn"
@@ -144,13 +160,20 @@
               title="Classic square grid with uniform-random filler"
               >CLASSIC</span
             >
+            <span
+              id="collapse-math-badge"
+              class="math-badge"
+              hidden
+              title="Arithmetic equation pseudolanguage (Mathsearch)"
+              >MATH</span
+            >
           </div>
-          <p>
+          <p id="collapse-rules">
             Find ANY real word (3+ letters) hidden in the grid, or a run of 3+ identical letters
             (e.g. AAA) or consecutive letters (e.g. XYZ). Matched tiles are removed, the tiles above
             drop down, and new letters fill in from the top.
           </p>
-          <p>Click the first letter, then the last letter of a word.</p>
+          <p id="collapse-instructions">Click the first letter, then the last letter of a word.</p>
           <strong>Found:</strong>
           <ul id="collapse-found"></ul>
           <div class="actions">
@@ -184,6 +207,15 @@
               <option value="play" selected>Wordsearch (find hidden list)</option>
               <option value="collapse">Collapse (endless word-clearing)</option>
             </select>
+            <label for="cfg-language">Language</label>
+            <select id="cfg-language">
+              <option value="words" selected>Words (English A–Z)</option>
+              <option value="math">Mathsearch (Arithmetic Equations)</option>
+            </select>
+            <p id="cfg-math-hint" class="field-hint" hidden>
+              Mathsearch active: Markov model trained on arithmetic equations (0–9, +, -, ×, ÷, =).
+              Bonus &amp; Collapse accept any mathematically true equation.
+            </p>
             <label class="classic-toggle-label">
               <input id="cfg-classic" type="checkbox" />
               Classic Mode (square 8-dir grid, uniform-random filler)
@@ -365,6 +397,18 @@
         </div>
 
         <div class="welcome-group">
+          <span class="welcome-label">Language</span>
+          <div class="segmented-control" role="group" aria-label="Puzzle language">
+            <button id="btn-welcome-words" class="seg-btn active" type="button" aria-pressed="true">
+              Words
+            </button>
+            <button id="btn-welcome-math" class="seg-btn" type="button" aria-pressed="false">
+              Mathsearch
+            </button>
+          </div>
+        </div>
+
+        <div class="welcome-group">
           <span class="welcome-label">Play Style</span>
           <div class="segmented-control" role="group" aria-label="Play style">
             <button
@@ -434,8 +478,16 @@
             separately from Signature Mode.
           </p>
           <p>
-            <strong>Collapse Mode:</strong> Find any real 3+ letter word or 3+ identical/sequential
-            letter run to clear tiles and trigger gravity drops.
+            <strong>Mathsearch (<code>?lang=math</code>):</strong> Uses an arithmetic equation
+            pseudolanguage (<code>0–9</code>, <code>+</code>, <code>-</code>, <code>×</code>,
+            <code>÷</code>, <code>=</code>). In Signature mode, Markov camouflage generates
+            plausible false-equation decoys around true hidden equations; any extra true equation
+            scores a bonus in Play mode or clears tiles in Collapse mode.
+          </p>
+          <p>
+            <strong>Collapse Mode:</strong> Find any real 3+ letter word (or any true arithmetic
+            equation in Mathsearch) or a 3+ identical/sequential run to clear tiles and trigger
+            gravity drops.
           </p>
           <h3>Keyboard Shortcuts</h3>
           <table class="shortcuts-table">

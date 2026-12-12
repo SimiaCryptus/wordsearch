@@ -27,9 +27,12 @@ import {
   populatePresetSelect,
   applyPreset,
   DEFAULT_PRESET,
+  getPresetLanguage,
+  pickRandomPreset,
   presetReferenceUrl,
   presetWordsUrl,
 } from './presets.js';
+import { makeRng } from '../util/rng.js';
 import { loadReferenceFromUrl, loadWordsFromUrl } from './remoteText.js';
 import { wireSidebarResize } from './sidebarResize.js';
 import {
@@ -37,6 +40,7 @@ import {
   hasUrlConfig,
   persistConfigToUrl,
   getModeFromUrl,
+  getLanguageFromUrl,
 } from './urlState.js';
 import { initMultiplayer, isMultiplayerActive } from './multiplayer.js';
 
@@ -49,6 +53,7 @@ let configOpen = false;
 let configDirty = false;
 let welcomeOpen = false;
 let welcomeChangedConfig = false;
+let pendingPresetSwitch = Promise.resolve();
 let helpOpen = false;
 let lastFocusBeforeHelp = null;
 let audio = null;
@@ -67,16 +72,41 @@ function isClassicActive(root) {
   return !!(root.querySelector('#cfg-classic') || {}).checked;
 }
 
+function getActiveLanguage(root) {
+  return (root.querySelector('#cfg-language') || {}).value === 'math' ? 'math' : 'words';
+}
+
+async function switchLanguagePreset(root, targetLang) {
+  const lang = targetLang === 'math' ? 'math' : 'words';
+  const langEl = root.querySelector('#cfg-language');
+  if (langEl) langEl.value = lang;
+  const presetEl = root.querySelector('#cfg-preset');
+  if (presetEl && getPresetLanguage(presetEl.value) !== lang) {
+    const nextPreset = pickRandomPreset({ language: lang });
+    presetEl.value = nextPreset;
+    const p = applyPreset(root, nextPreset);
+    pendingPresetSwitch = p;
+    await p;
+  }
+}
+
 function updateClassicUi(root) {
   const classic = isClassicActive(root);
+  const lang = getActiveLanguage(root);
+  const isMath = lang === 'math';
   const modeVal =
     (root.querySelector('#cfg-mode') || {}).value === 'collapse' ? 'collapse' : 'play';
 
-  // HUD badges and 1-click Classic toggle
+  // HUD badges and 1-click Classic / Mathsearch toggles
   const playBadge = root.querySelector('#classic-badge');
   const collapseBadge = root.querySelector('#collapse-classic-badge');
   if (playBadge) playBadge.hidden = !classic;
   if (collapseBadge) collapseBadge.hidden = !classic;
+
+  const mathBadge = root.querySelector('#math-badge');
+  const collapseMathBadge = root.querySelector('#collapse-math-badge');
+  if (mathBadge) mathBadge.hidden = !isMath;
+  if (collapseMathBadge) collapseMathBadge.hidden = !isMath;
 
   const toggleBtn = root.querySelector('#btn-toggle-classic');
   if (toggleBtn) {
@@ -85,9 +115,42 @@ function updateClassicUi(root) {
     toggleBtn.textContent = classic ? 'Classic: On' : 'Classic Mode';
   }
 
-  // Config hint & Markov control dimming
+  const mathToggleBtn = root.querySelector('#btn-toggle-math');
+  if (mathToggleBtn) {
+    mathToggleBtn.classList.toggle('active', isMath);
+    mathToggleBtn.setAttribute('aria-pressed', String(isMath));
+    mathToggleBtn.textContent = isMath ? 'Math: On' : 'Mathsearch';
+  }
+
+  // Adaptive Play / Collapse copy for Words vs Mathsearch
+  const playInstr = root.querySelector('#play-instructions');
+  if (playInstr) {
+    playInstr.textContent = isMath
+      ? 'Click the first symbol, then the last symbol of an equation.'
+      : 'Click the first letter, then the last letter of a word.';
+  }
+  const bonusTitle = root.querySelector('#play-bonus-title');
+  if (bonusTitle) {
+    bonusTitle.textContent = isMath ? 'Bonus equations found:' : 'Bonus words found:';
+  }
+  const collapseRules = root.querySelector('#collapse-rules');
+  if (collapseRules) {
+    collapseRules.textContent = isMath
+      ? 'Find ANY true arithmetic equation (e.g. 6×7=42, 14+9=23) hidden in the grid, or a run of 3+ identical or consecutive digits (e.g. 777, 123). Matched tiles clear, tiles above drop down, and new symbols fill in from the top.'
+      : 'Find ANY real word (3+ letters) hidden in the grid, or a run of 3+ identical letters (e.g. AAA) or consecutive letters (e.g. XYZ). Matched tiles are removed, the tiles above drop down, and new letters fill in from the top.';
+  }
+  const collapseInstr = root.querySelector('#collapse-instructions');
+  if (collapseInstr) {
+    collapseInstr.textContent = isMath
+      ? 'Click the first symbol, then the last symbol of an equation.'
+      : 'Click the first letter, then the last letter of a word.';
+  }
+
+  // Config hints & Markov control dimming
   const hint = root.querySelector('#cfg-classic-hint');
   if (hint) hint.hidden = !classic;
+  const mathHint = root.querySelector('#cfg-math-hint');
+  if (mathHint) mathHint.hidden = !isMath;
   for (const id of MARKOV_CONTROL_IDS) {
     const el = root.querySelector(`#${id}`);
     if (el) {
@@ -98,6 +161,8 @@ function updateClassicUi(root) {
   }
 
   // Welcome segmented controls & description
+  const welcomeTitle = root.querySelector('#welcome-title');
+  if (welcomeTitle) welcomeTitle.textContent = isMath ? 'Mathsearch' : 'Wordsearch';
   const sigBtn = root.querySelector('#btn-welcome-signature');
   const clsBtn = root.querySelector('#btn-welcome-classic');
   if (sigBtn) {
@@ -108,16 +173,33 @@ function updateClassicUi(root) {
     clsBtn.classList.toggle('active', classic);
     clsBtn.setAttribute('aria-pressed', String(classic));
   }
+  const wordsLangBtn = root.querySelector('#btn-welcome-words');
+  const mathLangBtn = root.querySelector('#btn-welcome-math');
+  if (wordsLangBtn) {
+    wordsLangBtn.classList.toggle('active', !isMath);
+    wordsLangBtn.setAttribute('aria-pressed', String(!isMath));
+  }
+  if (mathLangBtn) {
+    mathLangBtn.classList.toggle('active', isMath);
+    mathLangBtn.setAttribute('aria-pressed', String(isMath));
+  }
   const desc = root.querySelector('#welcome-variant-desc');
   if (desc) {
-    desc.textContent = classic
-      ? 'Classic square grid · Uniform-random letter filler · 8 directions'
-      : 'Markov-camouflaged letter filler · Custom lattice & presets';
+    if (isMath) {
+      desc.textContent = classic
+        ? 'Classic math grid · Uniform-random digits & operators · 8 directions'
+        : 'Markov-camouflaged arithmetic equations · Plausible false-equation decoys';
+    } else {
+      desc.textContent = classic
+        ? 'Classic square grid · Uniform-random letter filler · 8 directions'
+        : 'Markov-camouflaged letter filler · Custom lattice & presets';
+    }
   }
 
   const playModeBtn = root.querySelector('#btn-welcome-playmode');
   const collapseModeBtn = root.querySelector('#btn-welcome-collapse');
   if (playModeBtn) {
+    playModeBtn.textContent = isMath ? 'Mathsearch' : 'Wordsearch';
     playModeBtn.classList.toggle('active', modeVal === 'play');
     playModeBtn.setAttribute('aria-pressed', String(modeVal === 'play'));
   }
@@ -126,21 +208,23 @@ function updateClassicUi(root) {
     collapseModeBtn.setAttribute('aria-pressed', String(modeVal === 'collapse'));
   }
 
-  // Personal best strip on Welcome Overlay (isolated by Signature vs Classic & Play vs Collapse)
+  // Personal best strip on Welcome Overlay (isolated by Signature vs Classic, Words vs Math, Play vs Collapse)
   const bestEl = root.querySelector('#welcome-best');
   if (bestEl) {
-    const rec = getBestRecord(classic, modeVal);
-    const label = classic ? 'Classic' : 'Signature';
+    const rec = getBestRecord(classic, modeVal, lang);
+    const variantLabel = classic ? 'Classic' : 'Signature';
+    const langPrefix = isMath ? 'Math ' : '';
     if (modeVal === 'collapse') {
       bestEl.textContent =
         rec && rec.bestScore
-          ? `${label} Collapse Best: ${rec.bestScore} pts`
-          : `${label} Collapse · No best yet`;
+          ? `${variantLabel} ${langPrefix}Collapse Best: ${rec.bestScore} pts`
+          : `${variantLabel} ${langPrefix}Collapse · No best yet`;
     } else {
+      const gameName = isMath ? 'Mathsearch' : 'Wordsearch';
       bestEl.textContent =
         rec && rec.bestTimeMs
-          ? `${label} Best Time: ${formatBestTime(rec.bestTimeMs)}`
-          : `${label} Wordsearch · No best time yet`;
+          ? `${variantLabel} ${gameName} Best: ${formatBestTime(rec.bestTimeMs)}`
+          : `${variantLabel} ${gameName} · No best time yet`;
     }
   }
 }
@@ -173,8 +257,9 @@ function setHelpOpen(root, open) {
   }
 }
 
-function dismissWelcomeAndPlay(root) {
+async function dismissWelcomeAndPlay(root) {
   if (!welcomeOpen) return;
+  await pendingPresetSwitch;
   setWelcomeOpen(root, false);
   if (audio && !audio.unlocked) {
     audio.unlockAndStartMusic();
@@ -244,10 +329,11 @@ function generateCurrentPuzzle(root, { renderPreview = false } = {}) {
       });
     }
     if (status) {
+      const noun = cfg.language === 'math' ? 'equation(s)' : 'word(s)';
       const failed = placement.failed.length
         ? ` (couldn't place: ${placement.failed.join(', ')})`
         : '';
-      status.textContent = `Placed ${placement.placed.length} word(s)${failed}.`;
+      status.textContent = `Placed ${placement.placed.length} ${noun}${failed}.`;
     }
     return cfg;
   } catch (err) {
@@ -332,8 +418,15 @@ function setConfigOpen(root, open) {
 async function syncFromUrl(root, { isInitial = false } = {}) {
   const urlParams = new URLSearchParams(window.location.search);
   const presetEl = root.querySelector('#cfg-preset');
-  const chosenPreset = (urlParams.has('preset') && urlParams.get('preset')) || DEFAULT_PRESET;
+  const langEl = root.querySelector('#cfg-language');
+  const urlLang = getLanguageFromUrl(urlParams);
+  const urlPreset = urlParams.has('preset') && urlParams.get('preset');
+  const urlSeed = (urlParams.get('seed') || '').trim();
+  const presetRng = urlSeed ? makeRng(`preset:${urlSeed}`) : Math.random;
+  const chosenPreset = urlPreset || pickRandomPreset({ language: urlLang || null, rng: presetRng });
+  const resolvedLang = urlLang || getPresetLanguage(chosenPreset);
 
+  if (langEl) langEl.value = resolvedLang;
   if (presetEl) {
     presetEl.value = chosenPreset;
     await applyPreset(root, presetEl.value || DEFAULT_PRESET);
@@ -342,7 +435,7 @@ async function syncFromUrl(root, { isInitial = false } = {}) {
   // Apply URL overrides on top of preset defaults.
   const classicEl = root.querySelector('#cfg-classic');
   if (classicEl) classicEl.checked = false;
-  if (hasUrlConfig(urlParams) || urlParams.get('mode') === 'classic') {
+  if (hasUrlConfig(urlParams) || urlParams.get('mode') === 'classic' || urlLang) {
     applyConfigFromUrl(root, urlParams);
   }
 
@@ -461,7 +554,26 @@ export async function initApp(root = document) {
   if (presetEl) {
     populatePresetSelect(presetEl);
     presetEl.addEventListener('change', async () => {
+      const presetLang = getPresetLanguage(presetEl.value);
+      const langEl = root.querySelector('#cfg-language');
+      if (langEl) langEl.value = presetLang;
       await applyPreset(root, presetEl.value);
+      updateClassicUi(root);
+      configDirty = true;
+      persistConfigToUrl(root);
+      if (configOpen) {
+        stopPlay();
+        stopCollapse();
+        generateCurrentPuzzle(root, { renderPreview: true });
+      }
+    });
+  }
+
+  const langEl = root.querySelector('#cfg-language');
+  if (langEl) {
+    langEl.addEventListener('change', async () => {
+      await switchLanguagePreset(root, langEl.value);
+      updateClassicUi(root);
       configDirty = true;
       persistConfigToUrl(root);
       if (configOpen) {
@@ -523,7 +635,7 @@ export async function initApp(root = document) {
 
   // Persist config changes to URL and mark config dirty when puzzle settings change.
   wireConfigPersistence(root, (changedId) => {
-    if (changedId === 'cfg-classic' || changedId === 'cfg-mode') {
+    if (changedId === 'cfg-classic' || changedId === 'cfg-mode' || changedId === 'cfg-language') {
       updateClassicUi(root);
     }
     if (FONT_ONLY_IDS.has(changedId)) return;
@@ -538,6 +650,20 @@ export async function initApp(root = document) {
       });
     }
   });
+
+  // 1-click Mathsearch toggle in Play HUD.
+  const toggleMathBtn = root.querySelector('#btn-toggle-math');
+  if (toggleMathBtn) {
+    toggleMathBtn.addEventListener('click', async () => {
+      if (isMultiplayerActive()) return;
+      unlockAudioOnGesture();
+      if (audio) audio.sfx.playUiClick();
+      const nextLang = getActiveLanguage(root) === 'math' ? 'words' : 'math';
+      await switchLanguagePreset(root, nextLang);
+      updateClassicUi(root);
+      startGame(root, { push: true, forceNewSeed: true });
+    });
+  }
 
   // 1-click Classic Mode toggle in Play HUD.
   const toggleClassicBtn = root.querySelector('#btn-toggle-classic');
@@ -570,6 +696,21 @@ export async function initApp(root = document) {
   if (welcomeSigBtn) welcomeSigBtn.addEventListener('click', () => setWelcomeClassic(false));
   const welcomeClsBtn = root.querySelector('#btn-welcome-classic');
   if (welcomeClsBtn) welcomeClsBtn.addEventListener('click', () => setWelcomeClassic(true));
+
+  const setWelcomeLanguage = async (lang) => {
+    const current = getActiveLanguage(root);
+    if (current !== lang) {
+      await switchLanguagePreset(root, lang);
+      welcomeChangedConfig = true;
+      persistConfigToUrl(root);
+      updateClassicUi(root);
+    }
+    if (audio) audio.sfx.playUiClick();
+  };
+  const welcomeWordsBtn = root.querySelector('#btn-welcome-words');
+  if (welcomeWordsBtn) welcomeWordsBtn.addEventListener('click', () => setWelcomeLanguage('words'));
+  const welcomeMathBtn = root.querySelector('#btn-welcome-math');
+  if (welcomeMathBtn) welcomeMathBtn.addEventListener('click', () => setWelcomeLanguage('math'));
 
   const setWelcomeMode = (mode) => {
     const modeEl = root.querySelector('#cfg-mode');
@@ -908,6 +1049,7 @@ export async function initApp(root = document) {
       };
       return {
         mode: mpMode === 'collapse_race' ? 'collapse' : 'play',
+        lang: val('cfg-language', 'words') === 'math' ? 'math' : 'words',
         classic: chk('cfg-classic', false),
         preset: val('cfg-preset', DEFAULT_PRESET) || DEFAULT_PRESET,
         w: parseInt(val('cfg-width', '15'), 10) || 15,
@@ -943,7 +1085,10 @@ export async function initApp(root = document) {
         if (el && v !== null && v !== undefined) el.checked = Boolean(v);
       };
 
-      const chosenPreset = s.preset || DEFAULT_PRESET;
+      const mpPresetRng = makeRng(`preset:${String(opts.seed || '1')}`);
+      const chosenPreset =
+        s.preset || pickRandomPreset({ language: s.lang || null, rng: mpPresetRng });
+      setVal('cfg-language', s.lang || getPresetLanguage(chosenPreset));
       setVal('cfg-preset', chosenPreset);
       await applyPreset(docRoot, chosenPreset);
 
@@ -1026,6 +1171,7 @@ export async function initApp(root = document) {
         'btn-collapse-new',
         'btn-config',
         'btn-toggle-classic',
+        'btn-toggle-math',
       ];
       for (const id of ids) {
         const el = docRoot.querySelector(`#${id}`);

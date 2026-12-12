@@ -168,8 +168,9 @@ export function placeWords(grid, words, rng = Math.random, opts = {}) {
   const ownership = new Map();
   // Place longer words first (harder to fit, and they form the backbone
   // that shorter words can interlock with).
+  const language = opts.language || 'words';
   const clean = words
-    .map((w) => normaliseText(w))
+    .map((w) => normaliseText(w, { language }))
     .filter(Boolean)
     .sort((a, b) => b.length - a.length);
 

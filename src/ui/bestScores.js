@@ -21,10 +21,10 @@ function writeStore(data) {
   }
 }
 
-export function bestBucketKey(classicMode, mode = 'play') {
+export function bestBucketKey(classicMode, mode = 'play', language = 'words') {
   const variant = classicMode ? 'classic' : 'signature';
   const safeMode = mode === 'collapse' ? 'collapse' : 'play';
-  return `${variant}:${safeMode}`;
+  return language === 'math' ? `${variant}:math:${safeMode}` : `${variant}:${safeMode}`;
 }
 
 export function formatBestTime(ms) {
@@ -35,18 +35,18 @@ export function formatBestTime(ms) {
   return `${mm}:${ss}`;
 }
 
-export function getBestRecord(classicMode, mode = 'play') {
+export function getBestRecord(classicMode, mode = 'play', language = 'words') {
   const store = readStore();
-  return store[bestBucketKey(classicMode, mode)] || null;
+  return store[bestBucketKey(classicMode, mode, language)] || null;
 }
 
 /**
  * Record a completed Play mode solve time. Returns `{ isNewBest, bestTimeMs }`.
  */
-export function recordPlayTime(classicMode, timeMs) {
+export function recordPlayTime(classicMode, timeMs, language = 'words') {
   if (!Number.isFinite(timeMs) || timeMs <= 0) return { isNewBest: false, bestTimeMs: null };
   const store = readStore();
-  const bucket = bestBucketKey(classicMode, 'play');
+  const bucket = bestBucketKey(classicMode, 'play', language);
   const prev = store[bucket] || {};
   const prevBest = Number.isFinite(prev.bestTimeMs) ? prev.bestTimeMs : Infinity;
   const isNewBest = timeMs < prevBest;
@@ -63,10 +63,10 @@ export function recordPlayTime(classicMode, timeMs) {
 /**
  * Record a Collapse mode score. Returns `{ isNewBest, bestScore }`.
  */
-export function recordCollapseScore(classicMode, score) {
+export function recordCollapseScore(classicMode, score, language = 'words') {
   if (!Number.isFinite(score) || score <= 0) return { isNewBest: false, bestScore: 0 };
   const store = readStore();
-  const bucket = bestBucketKey(classicMode, 'collapse');
+  const bucket = bestBucketKey(classicMode, 'collapse', language);
   const prev = store[bucket] || {};
   const prevBest = Number.isFinite(prev.bestScore) ? prev.bestScore : 0;
   const isNewBest = score > prevBest;

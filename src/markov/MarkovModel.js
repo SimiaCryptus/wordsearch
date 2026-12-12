@@ -34,11 +34,12 @@ export class MarkovModel {
    * @param {number} [order]
    * @param {object} [opts]
    * @param {boolean} [opts.reverse] train on the reversed character stream
+   * @param {'words'|'math'} [opts.language]
    */
   train(text, order = this.order, opts = {}) {
-    const { reverse = false } = opts;
+    const { reverse = false, language = 'words' } = opts;
     this.order = order;
-    let clean = normaliseText(text);
+    let clean = normaliseText(text, { language });
     if (reverse) clean = [...clean].reverse().join('');
     for (const ch of clean) this.alphabet.add(ch);
 

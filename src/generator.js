@@ -33,28 +33,32 @@ export function generatePuzzle(opts) {
     wordCount = 0,
     avoidWords = true,
     classicMode = false,
+    language = 'words',
+    maxAdjacency,
     model: providedModel,
     reverseModel: providedReverseModel,
   } = opts;
   const effectiveLattice = classicMode ? 'square' : lattice;
   const effectiveIncludeBackwards = classicMode ? true : includeBackwards;
   // Sample down (potentially large) word lists to the configured count.
-  const selectedWords = selectWords(words, wordCount, rng);
+  const selectedWords = selectWords(words, wordCount, rng, { language });
 
   const model = classicMode
     ? null
-    : providedModel || new MarkovModel(order).train(referenceText, order);
+    : providedModel || new MarkovModel(order).train(referenceText, order, { language });
   // Reverse model only matters when backward-oriented vectors participate.
   const reverseModel =
     !classicMode && effectiveIncludeBackwards
       ? providedReverseModel ||
-        new MarkovModel(order).train(referenceText, order, { reverse: true })
+        new MarkovModel(order).train(referenceText, order, { reverse: true, language })
       : null;
 
   const grid = new Grid(width, height);
   const placement = placeWords(grid, selectedWords, rng, {
     lattice: effectiveLattice,
     includeBackwards: effectiveIncludeBackwards,
+    language,
+    ...(maxAdjacency !== undefined ? { maxAdjacency } : {}),
   });
   fillGrid(grid, model, {
     combiner,
@@ -66,8 +70,10 @@ export function generatePuzzle(opts) {
     words: selectedWords,
     avoidWords,
     uniformFill: classicMode,
+    language,
   });
   grid.lattice = effectiveLattice;
+  grid.language = language;
 
   return { grid, placement, model, reverseModel };
 }
@@ -88,25 +94,31 @@ export function preparePuzzle(opts) {
     includeBackwards = true,
     wordCount = 0,
     classicMode = false,
+    language = 'words',
+    maxAdjacency,
     model: providedModel,
     reverseModel: providedReverseModel,
   } = opts;
   const effectiveLattice = classicMode ? 'square' : lattice;
   const effectiveIncludeBackwards = classicMode ? true : includeBackwards;
   // Sample down (potentially large) word lists to the configured count.
-  const selectedWords = selectWords(words, wordCount, rng);
+  const selectedWords = selectWords(words, wordCount, rng, { language });
   const model = classicMode
     ? null
-    : providedModel || new MarkovModel(order).train(referenceText, order);
+    : providedModel || new MarkovModel(order).train(referenceText, order, { language });
   const reverseModel =
     !classicMode && effectiveIncludeBackwards
       ? providedReverseModel ||
-        new MarkovModel(order).train(referenceText, order, { reverse: true })
+        new MarkovModel(order).train(referenceText, order, { reverse: true, language })
       : null;
   const grid = new Grid(width, height);
   const placement = placeWords(grid, selectedWords, rng, {
     lattice: effectiveLattice,
     includeBackwards: effectiveIncludeBackwards,
+    language,
+    ...(maxAdjacency !== undefined ? { maxAdjacency } : {}),
   });
+  grid.lattice = effectiveLattice;
+  grid.language = language;
   return { grid, placement, model, reverseModel, selectedWords };
 }

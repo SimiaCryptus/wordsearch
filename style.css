@@ -1067,7 +1067,8 @@ tartlet-player {
   margin-bottom: 0.4rem;
 }
 
-.classic-badge {
+.classic-badge,
+.math-badge {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.55rem;
@@ -1081,7 +1082,14 @@ tartlet-player {
   color: var(--color-accent);
 }
 
-#btn-toggle-classic.active {
+.math-badge {
+  background: color-mix(in oklab, var(--color-bonus) 22%, transparent);
+  border-color: color-mix(in oklab, var(--color-bonus) 60%, transparent);
+  color: var(--color-bonus);
+}
+
+#btn-toggle-classic.active,
+#btn-toggle-math.active {
   background: var(--accent-grad);
   color: var(--color-canvas);
   border-color: transparent;

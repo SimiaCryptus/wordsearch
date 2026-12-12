@@ -9,6 +9,11 @@ import { getExternalWordList, cleanWordList, buildForbiddenIndex } from '../grid
 import { combine } from '../fill/combiners.js';
 import { select } from '../fill/filler.js';
 import { getBestRecord, recordCollapseScore } from './bestScores.js';
+import {
+  MATH_ALPHABET,
+  matchEquationSelection,
+  MIN_EQUATION_LEN,
+} from '../math/arithmeticLanguage.js';
 
 let state = null;
 
@@ -26,7 +31,7 @@ function prefersReducedMotion() {
 function updateBestDisplay(root) {
   const el = root.querySelector('#collapse-best');
   if (!el || !state) return;
-  const rec = getBestRecord(state.classicMode, 'collapse');
+  const rec = getBestRecord(state.classicMode, 'collapse', state.language);
   el.textContent = String(rec && rec.bestScore ? rec.bestScore : 0);
 }
 
@@ -133,8 +138,9 @@ function flashWrong(cells) {
  * alphabetical sequence (forwards or backwards)? Returns a descriptive
  * string ('repeat' | 'sequence') or null.
  */
-function detectRun(word) {
+function detectRun(word, language = 'words') {
   if (word.length < MIN_RUN_LEN) return null;
+  if (language === 'math' && !/^[0-9]+$/.test(word)) return null;
   // All identical?
   let allSame = true;
   for (let i = 1; i < word.length; i++) {
@@ -158,13 +164,28 @@ function detectRun(word) {
 
 /**
  * Evaluate a selection. Returns { word, points, type } or null.
- * Accepts any dictionary word (length >= MIN_WORD_LEN) in either reading
- * direction, or a qualifying run.
+ * In Words mode: accepts any dictionary word (length >= MIN_WORD_LEN) in
+ * either reading direction, or a qualifying run.
+ * In Math mode: accepts any mathematically true arithmetic equation
+ * (length >= MIN_EQUATION_LEN) in either direction, or a 3+ digit run.
  */
 function evaluateSelection(cells) {
   const word = readSelection(cells);
   if (word.length < MIN_WORD_LEN) return null;
   const rev = [...word].reverse().join('');
+  if (state.language === 'math') {
+    if (word.length >= MIN_EQUATION_LEN) {
+      const eqMatch = matchEquationSelection(word);
+      if (eqMatch) {
+        return { word: eqMatch.equation, points: eqMatch.equation.length, type: 'equation' };
+      }
+    }
+    const runType = detectRun(word, 'math') || detectRun(rev, 'math');
+    if (runType) {
+      return { word, points: word.length, type: 'run' };
+    }
+    return null;
+  }
   // Runs first (cheap to detect and always valid).
   const runType = detectRun(word) || detectRun(rev);
   if (runType) {
@@ -405,16 +426,18 @@ export function initCollapse(root, grid, cfg = {}) {
     fontFamily: cfg.fontFamily,
   });
 
-  const dictWords = cleanWordList(getExternalWordList());
+  const language = cfg.language || grid.language || 'words';
+  const dictWords = language === 'math' ? [] : cleanWordList(getExternalWordList());
   const dict = new Set(dictWords.filter((w) => w.length >= MIN_WORD_LEN));
 
   // Build the model + supporting fill state once so collapses can refill.
-  const { generateFillState } = buildFillState(grid, cfg, dictWords);
+  const { generateFillState } = buildFillState(grid, { ...cfg, language }, dictWords);
 
   state = {
     grid,
     table,
     lattice: grid.lattice || 'square',
+    language,
     classicMode: !!cfg.classicMode,
     dict,
     foundList: [],
@@ -470,7 +493,7 @@ export function initCollapse(root, grid, cfg = {}) {
       state.foundList.unshift(match);
       state.foundList = state.foundList.slice(0, 30);
       if (!state.mp || !state.mp.active) {
-        recordCollapseScore(state.classicMode, state.score);
+        recordCollapseScore(state.classicMode, state.score, state.language);
       } else if (typeof state.mp.onClear === 'function') {
         state.mp.onClear({
           score: state.score,
@@ -482,7 +505,8 @@ export function initCollapse(root, grid, cfg = {}) {
       updateBestDisplay(root);
       updateFoundList(root);
       if (status) {
-        const label = match.type === 'run' ? 'Run' : 'Word';
+        const label =
+          match.type === 'run' ? 'Run' : match.type === 'equation' ? 'Equation' : 'Word';
         status.textContent = `✨ ${label}: ${match.word.toUpperCase()} (+${match.points})`;
       }
       if (state.audio) {
@@ -518,7 +542,12 @@ export function initCollapse(root, grid, cfg = {}) {
         state.busy = false;
       });
     } else {
-      if (status) status.textContent = `Not a word — keep looking!`;
+      if (status) {
+        status.textContent =
+          state.language === 'math'
+            ? 'Not a valid equation — keep looking!'
+            : 'Not a word — keep looking!';
+      }
       state.streak = 0;
       if (state.audio) {
         state.audio.sfx.playWrong();
@@ -544,6 +573,8 @@ export function initCollapse(root, grid, cfg = {}) {
 function buildFillState(grid, cfg, dictWords) {
   // Lazy import avoided: generator already trains models, but to keep this
   // self-contained we (re)train from the supplied reference text.
+  const fallbackAlpha =
+    cfg.language === 'math' ? MATH_ALPHABET : 'abcdefghijklmnopqrstuvwxyz'.split('');
   const generateFillState = {
     model: cfg.model,
     reverseModel: cfg.reverseModel,
@@ -552,13 +583,13 @@ function buildFillState(grid, cfg, dictWords) {
     rng: cfg.rng || Math.random,
     lattice: cfg.lattice || 'square',
     includeBackwards: cfg.includeBackwards !== false,
-    // Collapse mode is about FINDING words, so we don't avoid forming them.
+    // Collapse mode is about FINDING words/equations, so we don't avoid forming them.
     forbidden: { set: new Set(), maxLen: 0 },
     uniformFill: !!cfg.classicMode,
     alphabet:
-      !cfg.classicMode && cfg.model
+      !cfg.classicMode && cfg.model && cfg.model.alphabet.size
         ? [...cfg.model.alphabet]
-        : 'abcdefghijklmnopqrstuvwxyz'.split(''),
+        : fallbackAlpha,
   };
   return { generateFillState };
 }

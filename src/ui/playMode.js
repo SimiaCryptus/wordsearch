@@ -4,6 +4,7 @@ import { renderInteractiveGrid, cellAt } from './render.js';
 import { latticeDirections, step } from '../grid/directions.js';
 import { getExternalWordList, cleanWordList } from '../grid/wordlist.js';
 import { getBestRecord, recordPlayTime, formatBestTime } from './bestScores.js';
+import { matchEquationSelection, MIN_EQUATION_LEN } from '../math/arithmeticLanguage.js';
 
 let state = null;
 
@@ -20,7 +21,7 @@ function prefersReducedMotion() {
 function updateBestDisplay(root) {
   const el = root.querySelector('#play-best');
   if (!el || !state) return;
-  const rec = getBestRecord(state.classicMode, 'play');
+  const rec = getBestRecord(state.classicMode, 'play', state.language);
   el.textContent = rec && rec.bestTimeMs ? formatBestTime(rec.bestTimeMs) : '--:--';
 }
 
@@ -268,10 +269,28 @@ function checkMatchCandidate(cells) {
       return { kind: 'target', word: p.word, points: scoreForWord('target', p.word) };
     }
   }
-  // Otherwise, see if the selection forms a real dictionary word. Grant a
-  // bonus only when the selection does NOT lie inline/overlapping with an
-  // expected placement (so players can't re-claim inline letters of an
-  // existing word). A single crossing intersection is allowed.
+  // Otherwise, check for a bonus find (real dictionary word in Words mode,
+  // or any valid true arithmetic equation in Math mode). Grant a bonus only
+  // when the selection does NOT lie inline/overlapping with an expected
+  // placement (so players can't re-claim inline cells of an existing target).
+  // A single crossing intersection is allowed.
+  if (state.language === 'math') {
+    if (
+      word.length >= MIN_EQUATION_LEN &&
+      cells.length >= MIN_EQUATION_LEN &&
+      !overlapsPlacement(cells)
+    ) {
+      const eqMatch = matchEquationSelection(word);
+      if (eqMatch && !state.bonus.has(eqMatch.equation) && !state.found.has(eqMatch.equation)) {
+        return {
+          kind: 'bonus',
+          word: eqMatch.equation,
+          points: scoreForWord('bonus', eqMatch.equation),
+        };
+      }
+    }
+    return null;
+  }
   if (word.length >= MIN_BONUS_LEN && cells.length >= MIN_BONUS_LEN && !overlapsPlacement(cells)) {
     const candidate = state.dict.has(word) ? word : state.dict.has(rev) ? rev : null;
     if (candidate && !state.bonus.has(candidate)) {
@@ -307,7 +326,7 @@ function finishIfDone(root) {
     clearInterval(state.tick);
     state.finished = true;
     const finalMs = elapsed();
-    const { isNewBest } = recordPlayTime(state.classicMode, finalMs);
+    const { isNewBest } = recordPlayTime(state.classicMode, finalMs, state.language);
     updateBestDisplay(root);
     const status = root.querySelector('#play-status');
     if (status) {
@@ -345,18 +364,20 @@ export function initPlay(root, grid, placement, cfg = {}) {
     fontFamily: cfg.fontFamily,
   });
 
+  const language = cfg.language || grid.language || 'words';
   // Build the bonus dictionary: external wordlist + the target words
   // themselves (so reversed/alternate finds of targets aren't mis-flagged).
-  const dictWords = cleanWordList([
-    ...getExternalWordList(),
-    ...(placement.placed || []).map((p) => p.word),
-  ]);
+  const dictWords =
+    language === 'math'
+      ? []
+      : cleanWordList([...getExternalWordList(), ...(placement.placed || []).map((p) => p.word)]);
   const dict = new Set(dictWords.filter((w) => w.length >= MIN_BONUS_LEN));
 
   state = {
     grid,
     table,
     lattice: grid.lattice || 'square',
+    language,
     classicMode: !!cfg.classicMode,
     placements: placement.placed.slice(),
     found: new Set(),
@@ -417,8 +438,9 @@ export function initPlay(root, grid, placement, cfg = {}) {
         }
       } else {
         if (status) {
+          const noun = state.language === 'math' ? 'equation' : 'word';
           status.textContent = isAlreadyClaimedSelection(cells)
-            ? 'Already claimed — find another word!'
+            ? `Already claimed — find another ${noun}!`
             : 'Not quite — keep looking!';
         }
         state.streak = 0;
@@ -444,7 +466,8 @@ export function initPlay(root, grid, placement, cfg = {}) {
         state.audio.setTelemetry({ progress, streak: state.streak, cascadeBoost: 0.35 });
       }
     } else if (matched && matched.type === 'bonus') {
-      if (status) status.textContent = `🌟 Bonus word: ${matched.word.toUpperCase()}!`;
+      const noun = state.language === 'math' ? 'equation' : 'word';
+      if (status) status.textContent = `🌟 Bonus ${noun}: ${matched.word.toUpperCase()}!`;
       state.streak += 1;
       if (state.audio) {
         state.audio.sfx.playBonusWord();

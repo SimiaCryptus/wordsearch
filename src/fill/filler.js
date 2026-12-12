@@ -2,8 +2,13 @@ import { latticeDirections, readContext, readLineAround } from '../grid/directio
 import { combine } from './combiners.js';
 import { pickNextCell } from './adjacency.js';
 import { buildForbiddenIndex } from '../grid/wordlist.js';
+import { MATH_ALPHABET, forbiddenMathChars } from '../math/arithmeticLanguage.js';
 
 const UNIFORM_ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('');
+
+function defaultAlphabet(language) {
+  return language === 'math' ? MATH_ALPHABET : UNIFORM_ALPHABET;
+}
 
 /**
  * Select a character from a distribution.
@@ -153,15 +158,24 @@ export function* fillGridSteps(grid, model, config = {}) {
     words = [],
     avoidWords = true,
     uniformFill = false,
+    language = 'words',
   } = config;
-  const alphabet = uniformFill || !model ? UNIFORM_ALPHABET : [...model.alphabet];
-  const forbidden = avoidWords ? buildForbiddenIndex(words) : { set: new Set(), maxLen: 0 };
+  const alphabet =
+    uniformFill || !model || !model.alphabet.size ? defaultAlphabet(language) : [...model.alphabet];
+  const forbidden = avoidWords
+    ? buildForbiddenIndex(words, undefined, 4, { language })
+    : { set: new Set(), maxLen: 0 };
   let cell;
   let guard = grid.width * grid.height + 1;
   while ((cell = pickNextCell(grid, rng, lattice)) && guard-- > 0) {
     const { x, y } = cell;
     const dirs = latticeDirections(lattice, y, { includeBackwards });
     const avoid = forbiddenChars(grid, x, y, dirs, forbidden, lattice);
+    if (language === 'math' && avoidWords) {
+      for (const ch of forbiddenMathChars(grid, x, y, dirs, lattice, readLineAround)) {
+        avoid.add(ch);
+      }
+    }
     const contexts = [];
     let ch;
     if (uniformFill || !model) {
@@ -215,9 +229,13 @@ export function fillGrid(grid, model, config = {}) {
     words = [],
     avoidWords = true,
     uniformFill = false,
+    language = 'words',
   } = config;
-  const alphabet = uniformFill || !model ? UNIFORM_ALPHABET : [...model.alphabet];
-  const forbidden = avoidWords ? buildForbiddenIndex(words) : { set: new Set(), maxLen: 0 };
+  const alphabet =
+    uniformFill || !model || !model.alphabet.size ? defaultAlphabet(language) : [...model.alphabet];
+  const forbidden = avoidWords
+    ? buildForbiddenIndex(words, undefined, 4, { language })
+    : { set: new Set(), maxLen: 0 };
 
   let cell;
   let guard = grid.width * grid.height + 1;
@@ -225,6 +243,11 @@ export function fillGrid(grid, model, config = {}) {
     const { x, y } = cell;
     const dirs = latticeDirections(lattice, y, { includeBackwards });
     const avoid = forbiddenChars(grid, x, y, dirs, forbidden, lattice);
+    if (language === 'math' && avoidWords) {
+      for (const ch of forbiddenMathChars(grid, x, y, dirs, lattice, readLineAround)) {
+        avoid.add(ch);
+      }
+    }
     let ch;
     if (uniformFill || !model) {
       ch = select(null, sampling, rng, alphabet, avoid);

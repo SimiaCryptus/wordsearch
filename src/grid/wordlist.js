@@ -57,13 +57,16 @@ export function getExternalWordList() {
 /**
  * Clean a raw word list: normalise, drop empties, de-duplicate.
  * @param {string[]} words
+ * @param {object} [opts]
+ * @param {'words'|'math'} [opts.language]
  * @returns {string[]}
  */
-export function cleanWordList(words = []) {
+export function cleanWordList(words = [], opts = {}) {
+  const { language = 'words' } = opts;
   const seen = new Set();
   const out = [];
   for (const w of words) {
-    const n = normaliseText(w);
+    const n = normaliseText(w, { language });
     if (n && !seen.has(n)) {
       seen.add(n);
       out.push(n);
@@ -79,10 +82,12 @@ export function cleanWordList(words = []) {
  * @param {string[]} words
  * @param {number} count
  * @param {() => number} [rng]
+ * @param {object} [opts]
+ * @param {'words'|'math'} [opts.language]
  * @returns {string[]}
  */
-export function selectWords(words = [], count = 0, rng = Math.random) {
-  const clean = cleanWordList(words);
+export function selectWords(words = [], count = 0, rng = Math.random, opts = {}) {
+  const clean = cleanWordList(words, opts);
   if (!count || count >= clean.length) return clean;
   const arr = clean.slice();
   for (let i = 0; i < count; i++) {
@@ -105,14 +110,25 @@ export function selectWords(words = [], count = 0, rng = Math.random) {
  * formed by the random fill letters.
  * @param {string[]} words
  * @param {string[]} [extraWords]
+ * @param {number} [minLen]
+ * @param {object} [opts]
+ * @param {'words'|'math'} [opts.language]
  * @returns {{set:Set<string>, maxLen:number}}
  */
-export function buildForbiddenIndex(words = [], extraWords = getExternalWordList(), minLen = 4) {
+export function buildForbiddenIndex(
+  words = [],
+  extraWords = getExternalWordList(),
+  minLen = 4,
+  opts = {}
+) {
+  const { language = 'words' } = opts;
   const set = new Set();
   let maxLen = 0;
-  const all = cleanWordList([...words, ...extraWords]);
+  // In math mode, skip the English external wordlist so we only index target equations.
+  const effectiveExtra = language === 'math' ? [] : extraWords;
+  const all = cleanWordList([...words, ...effectiveExtra], { language });
   console.log(
-    `[wordlist] buildForbiddenIndex: target=${words.length} extra=${extraWords.length} combined=${all.length}`
+    `[wordlist] buildForbiddenIndex: target=${words.length} extra=${effectiveExtra.length} combined=${all.length}`
   );
   for (const w of all) {
     // Short fragments (a, is, the, cat...) occur so often that forbidding
