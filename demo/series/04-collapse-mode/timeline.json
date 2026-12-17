@@ -3,8 +3,8 @@
   "slug": "04-collapse-mode",
   "title": "Episode 4 — Collapse Mode & Live Typography",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-10T20:40:56.662Z",
-  "clockOriginEpochMs": 1796935188936,
+  "generatedAt": "2026-12-17T06:26:01.126Z",
+  "clockOriginEpochMs": 1797488693474,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 62720,
-    "rawVideoDurationMs": 62200
+    "durationMs": 62600,
+    "rawVideoDurationMs": 62080
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2493,
+      "startMs": 2,
+      "endMs": 2490,
       "durationMs": 2488,
       "label": "Collapse Mode & Live Typography"
     },
     "gameplay": {
-      "startMs": 2493,
-      "endMs": 58378,
-      "durationMs": 55885,
+      "startMs": 2490,
+      "endMs": 58313,
+      "durationMs": 55823,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 58378,
-      "endMs": 62250,
-      "durationMs": 3872,
+      "startMs": 58313,
+      "endMs": 62182,
+      "durationMs": 3869,
       "label": "Explore Predictive Markov Wordsearch"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: Typography controls and Collapse gravity mode",
         "status": "passed",
         "startMs": 0,
-        "endMs": 62251,
-        "durationMs": 62315
+        "endMs": 62184,
+        "durationMs": 62253
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Collapse Mode & Live Typography",
-      "startMs": 5,
-      "endMs": 2493,
+      "startMs": 2,
+      "endMs": 2490,
       "box": {
         "x": 166.1,
         "y": 311,
@@ -65,7 +65,12 @@
         "badge": "Episode 4",
         "title": "Collapse Mode & Live Typography",
         "subtitle": "Customize grid fonts, then clear real words as tiles collapse and Markov filler refills from above.",
-        "commands": ["Typography", "Collapse", "Gravity Refill", "Score"],
+        "commands": [
+          "Typography",
+          "Collapse",
+          "Gravity Refill",
+          "Score"
+        ],
         "theme": "system"
       },
       "id": 1,
@@ -74,8 +79,8 @@
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2876,
-      "endMs": 12556,
+      "startMs": 2971,
+      "endMs": 12651,
       "durationMs": 9680,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "click",
       "label": "btn-config",
-      "startMs": 4757,
-      "endMs": 5360,
+      "startMs": 4598,
+      "endMs": 5143,
       "point": {
         "x": 166.1,
         "y": 108,
@@ -98,11 +103,11 @@
       },
       "box": {
         "x": 113.5,
-        "y": 92.9,
+        "y": 91,
         "width": 105.2,
         "height": 34.4,
         "normX": 0.0788,
-        "normY": 0.0929,
+        "normY": 0.091,
         "normWidth": 0.073,
         "normHeight": 0.0344
       },
@@ -114,29 +119,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 2876
+        "glideStartMs": 2971
       },
       "id": 3,
-      "durationMs": 603
+      "durationMs": 545
     },
     {
       "kind": "range",
       "label": "cfg-fontscale",
-      "startMs": 6028,
-      "endMs": 8079,
+      "startMs": 5737,
+      "endMs": 7838,
       "point": {
         "x": 202,
-        "y": 828.4,
+        "y": 827.9,
         "normX": 0.1403,
-        "normY": 0.8284
+        "normY": 0.8279
       },
       "box": {
         "x": 64.4,
-        "y": 810.6,
+        "y": 810.1,
         "width": 275.2,
         "height": 35.6,
         "normX": 0.0447,
-        "normY": 0.8106,
+        "normY": 0.8101,
         "normWidth": 0.1911,
         "normHeight": 0.0356
       },
@@ -148,26 +153,26 @@
         "value": 1.25
       },
       "id": 4,
-      "durationMs": 2051
+      "durationMs": 2101
     },
     {
       "kind": "select",
       "label": "cfg-fontfamily",
-      "startMs": 8079,
-      "endMs": 10258,
+      "startMs": 7838,
+      "endMs": 9974,
       "point": {
         "x": 200,
-        "y": 902.1,
+        "y": 901.6,
         "normX": 0.1389,
-        "normY": 0.9021
+        "normY": 0.9016
       },
       "box": {
         "x": 62.4,
-        "y": 881.8,
+        "y": 881.3,
         "width": 275.2,
         "height": 40.6,
         "normX": 0.0433,
-        "normY": 0.8818,
+        "normY": 0.8813,
         "normWidth": 0.1911,
         "normHeight": 0.0406
       },
@@ -180,13 +185,13 @@
         "value": "'Space Grotesk', system-ui, sans-serif"
       },
       "id": 5,
-      "durationMs": 2179
+      "durationMs": 2136
     },
     {
       "kind": "screenshot",
       "label": "01-custom-typography",
-      "startMs": 13019,
-      "endMs": 13481,
+      "startMs": 13116,
+      "endMs": 13668,
       "data": {
         "slug": "01-custom-typography",
         "narrative": "Live font-scale and font-family adjustments applied directly to the grid.",
@@ -194,13 +199,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 462
+      "durationMs": 552
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13481,
-      "endMs": 23801,
+      "startMs": 13668,
+      "endMs": 23988,
       "durationMs": 10320,
       "data": {
         "cueIndex": 2,
@@ -213,21 +218,21 @@
     {
       "kind": "select",
       "label": "cfg-mode",
-      "startMs": 13974,
-      "endMs": 16041,
+      "startMs": 14135,
+      "endMs": 16270,
       "point": {
         "x": 200,
-        "y": 414,
+        "y": 500.3,
         "normX": 0.1389,
-        "normY": 0.414
+        "normY": 0.5003
       },
       "box": {
         "x": 62.4,
-        "y": 393.7,
+        "y": 480,
         "width": 275.2,
         "height": 40.6,
         "normX": 0.0433,
-        "normY": 0.3937,
+        "normY": 0.48,
         "normWidth": 0.1911,
         "normHeight": 0.0406
       },
@@ -240,26 +245,26 @@
         "value": "collapse"
       },
       "id": 8,
-      "durationMs": 2067
+      "durationMs": 2135
     },
     {
       "kind": "click",
       "label": "btn-apply-play",
-      "startMs": 18316,
-      "endMs": 18968,
+      "startMs": 18277,
+      "endMs": 19014,
       "point": {
         "x": 103.9,
-        "y": 222.2,
+        "y": 195.2,
         "normX": 0.0722,
-        "normY": 0.2222
+        "normY": 0.1952
       },
       "box": {
         "x": 43.4,
-        "y": 202.1,
+        "y": 175.1,
         "width": 121.1,
         "height": 40.2,
         "normX": 0.0301,
-        "normY": 0.2021,
+        "normY": 0.1751,
         "normWidth": 0.0841,
         "normHeight": 0.0402
       },
@@ -270,16 +275,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 16531
+        "glideStartMs": 16686
       },
       "id": 9,
-      "durationMs": 652
+      "durationMs": 737
     },
     {
       "kind": "screenshot",
       "label": "02-collapse-ready",
-      "startMs": 24265,
-      "endMs": 24606,
+      "startMs": 24452,
+      "endMs": 24842,
       "data": {
         "slug": "02-collapse-ready",
         "narrative": "Collapse mode initialized with score tracker, timer, and interactive board.",
@@ -287,13 +292,13 @@
         "index": 2
       },
       "id": 10,
-      "durationMs": 341
+      "durationMs": 390
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24628,
-      "endMs": 34868,
+      "startMs": 24866,
+      "endMs": 35106,
       "durationMs": 10240,
       "data": {
         "cueIndex": 3,
@@ -306,8 +311,8 @@
     {
       "kind": "click",
       "label": "M",
-      "startMs": 26159,
-      "endMs": 26764,
+      "startMs": 26258,
+      "endMs": 26861,
       "point": {
         "x": 842,
         "y": 476,
@@ -330,16 +335,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24628
+        "glideStartMs": 24867
       },
       "id": 12,
-      "durationMs": 605
+      "durationMs": 603
     },
     {
       "kind": "click",
       "label": "W",
-      "startMs": 28348,
-      "endMs": 29244,
+      "startMs": 28476,
+      "endMs": 29335,
       "point": {
         "x": 1082,
         "y": 716,
@@ -362,16 +367,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26764
+        "glideStartMs": 26861
       },
       "id": 13,
-      "durationMs": 896
+      "durationMs": 859
     },
     {
       "kind": "screenshot",
       "label": "03-first-collapse",
-      "startMs": 35333,
-      "endMs": 35727,
+      "startMs": 35573,
+      "endMs": 35884,
       "data": {
         "slug": "03-first-collapse",
         "narrative": "Cleared \"MEADOW\", dropping tiles downward and refilling from the top.",
@@ -379,13 +384,13 @@
         "index": 3
       },
       "id": 14,
-      "durationMs": 394
+      "durationMs": 311
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 35727,
-      "endMs": 42927,
+      "startMs": 35884,
+      "endMs": 43084,
       "durationMs": 7200,
       "data": {
         "cueIndex": 4,
@@ -398,8 +403,8 @@
     {
       "kind": "click",
       "label": "E",
-      "startMs": 37741,
-      "endMs": 38286,
+      "startMs": 37881,
+      "endMs": 38408,
       "point": {
         "x": 650,
         "y": 572,
@@ -422,16 +427,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 36167
+        "glideStartMs": 36323
       },
       "id": 16,
-      "durationMs": 545
+      "durationMs": 527
     },
     {
       "kind": "click",
       "label": "E",
-      "startMs": 39858,
-      "endMs": 40758,
+      "startMs": 39912,
+      "endMs": 40773,
       "point": {
         "x": 650,
         "y": 764,
@@ -454,16 +459,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 38286
+        "glideStartMs": 38408
       },
       "id": 17,
-      "durationMs": 900
+      "durationMs": 861
     },
     {
       "kind": "click",
       "label": "P",
-      "startMs": 42759,
-      "endMs": 43296,
+      "startMs": 42714,
+      "endMs": 43251,
       "point": {
         "x": 890,
         "y": 284,
@@ -486,7 +491,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41192
+        "glideStartMs": 41214
       },
       "id": 18,
       "durationMs": 537
@@ -494,8 +499,8 @@
     {
       "kind": "click",
       "label": "A",
-      "startMs": 44788,
-      "endMs": 45765,
+      "startMs": 44787,
+      "endMs": 45639,
       "point": {
         "x": 1082,
         "y": 284,
@@ -518,16 +523,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43296
+        "glideStartMs": 43251
       },
       "id": 19,
-      "durationMs": 977
+      "durationMs": 852
     },
     {
       "kind": "screenshot",
       "label": "04-collapse-score",
-      "startMs": 45779,
-      "endMs": 46145,
+      "startMs": 45656,
+      "endMs": 46080,
       "data": {
         "slug": "04-collapse-score",
         "narrative": "Multiple words cleared with updated score and refilled Markov columns.",
@@ -535,13 +540,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 366
+      "durationMs": 424
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 46145,
-      "endMs": 57905,
+      "startMs": 46081,
+      "endMs": 57841,
       "durationMs": 11760,
       "data": {
         "cueIndex": 5,
@@ -554,8 +559,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Predictive Markov Wordsearch",
-      "startMs": 58378,
-      "endMs": 62250,
+      "startMs": 58313,
+      "endMs": 62182,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -583,7 +588,7 @@
         }
       },
       "id": 22,
-      "durationMs": 3872
+      "durationMs": 3869
     }
   ]
 }

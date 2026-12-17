@@ -3,8 +3,8 @@
   "slug": "01-design-and-camouflage",
   "title": "Episode 1 — Design Mode & Markov Camouflage",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-10T20:37:43.942Z",
-  "clockOriginEpochMs": 1796934997760,
+  "generatedAt": "2026-12-17T06:22:47.693Z",
+  "clockOriginEpochMs": 1797488501037,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 61120,
-    "rawVideoDurationMs": 60600
+    "durationMs": 61840,
+    "rawVideoDurationMs": 61320
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2547,
-      "durationMs": 2538,
+      "endMs": 2545,
+      "durationMs": 2536,
       "label": "Design Mode & Markov Camouflage"
     },
     "gameplay": {
-      "startMs": 2547,
-      "endMs": 56811,
-      "durationMs": 54264,
+      "startMs": 2545,
+      "endMs": 57474,
+      "durationMs": 54929,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 56811,
-      "endMs": 60699,
-      "durationMs": 3888,
+      "startMs": 57474,
+      "endMs": 61349,
+      "durationMs": 3875,
       "label": "Explore Predictive Markov Wordsearch"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Design mode, presets, and Markov camouflage",
         "status": "passed",
         "startMs": 0,
-        "endMs": 60700,
-        "durationMs": 60812
+        "endMs": 61350,
+        "durationMs": 61459
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "Design Mode & Markov Camouflage",
       "startMs": 9,
-      "endMs": 2547,
+      "endMs": 2545,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -65,17 +65,22 @@
         "badge": "Episode 1",
         "title": "Design Mode & Markov Camouflage",
         "subtitle": "Hide target words inside multi-directional Markov filler that reads like natural language.",
-        "commands": ["Design", "Highlight Targets", "Presets", "Combiners"],
+        "commands": [
+          "Design",
+          "Highlight Targets",
+          "Presets",
+          "Combiners"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2538
+      "durationMs": 2536
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3695,
-      "endMs": 14255,
+      "startMs": 3734,
+      "endMs": 14294,
       "durationMs": 10560,
       "data": {
         "cueIndex": 1,
@@ -88,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "01-fantasy-camouflage",
-      "startMs": 14727,
-      "endMs": 15206,
+      "startMs": 14767,
+      "endMs": 15274,
       "data": {
         "slug": "01-fantasy-camouflage",
         "narrative": "Initial 15x15 Fantasy wordsearch with Markov-predicted filler letters.",
@@ -97,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 479
+      "durationMs": 507
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 15206,
-      "endMs": 22486,
+      "startMs": 15274,
+      "endMs": 22554,
       "durationMs": 7280,
       "data": {
         "cueIndex": 2,
@@ -116,8 +121,8 @@
     {
       "kind": "click",
       "label": "btn-config",
-      "startMs": 16599,
-      "endMs": 17301,
+      "startMs": 16771,
+      "endMs": 17391,
       "point": {
         "x": 166.1,
         "y": 108,
@@ -142,29 +147,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15206
+        "glideStartMs": 15274
       },
       "id": 5,
-      "durationMs": 702
+      "durationMs": 620
     },
     {
       "kind": "click",
       "label": "cfg-debug",
-      "startMs": 19355,
-      "endMs": 20075,
+      "startMs": 19667,
+      "endMs": 20378,
       "point": {
         "x": 72.9,
-        "y": 499.7,
+        "y": 500.1,
         "normX": 0.0506,
-        "normY": 0.4997
+        "normY": 0.5001
       },
       "box": {
         "x": 66.4,
-        "y": 493.2,
+        "y": 493.6,
         "width": 13,
         "height": 13,
         "normX": 0.0461,
-        "normY": 0.4932,
+        "normY": 0.4936,
         "normWidth": 0.009,
         "normHeight": 0.013
       },
@@ -174,16 +179,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 17769
+        "glideStartMs": 17861
       },
       "id": 6,
-      "durationMs": 720
+      "durationMs": 711
     },
     {
       "kind": "screenshot",
       "label": "02-highlight-targets",
-      "startMs": 22954,
-      "endMs": 23364,
+      "startMs": 23022,
+      "endMs": 23617,
       "data": {
         "slug": "02-highlight-targets",
         "narrative": "Highlighting placed target words reveals how well they blend into the Markov background.",
@@ -191,13 +196,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 410
+      "durationMs": 595
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23364,
-      "endMs": 31124,
+      "startMs": 23617,
+      "endMs": 31377,
       "durationMs": 7760,
       "data": {
         "cueIndex": 3,
@@ -210,40 +215,40 @@
     {
       "kind": "select",
       "label": "cfg-preset",
-      "startMs": 23938,
-      "endMs": 26675,
+      "startMs": 24062,
+      "endMs": 26717,
       "point": {
         "x": 200,
-        "y": 500.2,
+        "y": 499.7,
         "normX": 0.1389,
-        "normY": 0.5002
+        "normY": 0.4997
       },
       "box": {
         "x": 62.4,
-        "y": 479.9,
+        "y": 479.4,
         "width": 275.2,
         "height": 40.6,
         "normX": 0.0433,
-        "normY": 0.4799,
+        "normY": 0.4794,
         "normWidth": 0.1911,
         "normHeight": 0.0406
       },
       "target": {
         "tag": "select",
         "id": "cfg-preset",
-        "text": "Science Fantasy Kids Computers Nature Space Ocean Food"
+        "text": "Science Fantasy Kids Computers Nature Space Ocean Food Math: Mixed Arithmetic Ma"
       },
       "data": {
         "value": "space"
       },
       "id": 9,
-      "durationMs": 2737
+      "durationMs": 2655
     },
     {
       "kind": "click",
       "label": "btn-regen",
-      "startMs": 28730,
-      "endMs": 30057,
+      "startMs": 28776,
+      "endMs": 30027,
       "point": {
         "x": 218.4,
         "y": 222.2,
@@ -268,16 +273,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27119
+        "glideStartMs": 27155
       },
       "id": 10,
-      "durationMs": 1327
+      "durationMs": 1251
     },
     {
       "kind": "screenshot",
       "label": "03-space-preset",
-      "startMs": 31595,
-      "endMs": 32100,
+      "startMs": 31851,
+      "endMs": 32376,
       "data": {
         "slug": "03-space-preset",
         "narrative": "Switching to the Space preset retrains the Markov model on space-themed text.",
@@ -285,13 +290,13 @@
         "index": 3
       },
       "id": 11,
-      "durationMs": 505
+      "durationMs": 525
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 32100,
-      "endMs": 41300,
+      "startMs": 32376,
+      "endMs": 41576,
       "durationMs": 9200,
       "data": {
         "cueIndex": 4,
@@ -304,21 +309,21 @@
     {
       "kind": "click",
       "label": "cfg-order",
-      "startMs": 34252,
-      "endMs": 34612,
+      "startMs": 34660,
+      "endMs": 34989,
       "point": {
         "x": 200,
-        "y": 742.3,
+        "y": 926.7,
         "normX": 0.1389,
-        "normY": 0.7423
+        "normY": 0.9267
       },
       "box": {
         "x": 62.4,
-        "y": 723,
+        "y": 907.4,
         "width": 275.2,
         "height": 38.6,
         "normX": 0.0433,
-        "normY": 0.723,
+        "normY": 0.9074,
         "normWidth": 0.1911,
         "normHeight": 0.0386
       },
@@ -328,29 +333,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 32586
+        "glideStartMs": 32865
       },
       "id": 13,
-      "durationMs": 360
+      "durationMs": 329
     },
     {
       "kind": "type",
       "label": "cfg-order",
-      "startMs": 34612,
-      "endMs": 35050,
+      "startMs": 34989,
+      "endMs": 35427,
       "point": {
         "x": 200,
-        "y": 742.3,
+        "y": 926.7,
         "normX": 0.1389,
-        "normY": 0.7423
+        "normY": 0.9267
       },
       "box": {
         "x": 62.4,
-        "y": 723,
+        "y": 907.4,
         "width": 275.2,
         "height": 38.6,
         "normX": 0.0433,
-        "normY": 0.723,
+        "normY": 0.9074,
         "normWidth": 0.1911,
         "normHeight": 0.0386
       },
@@ -367,21 +372,21 @@
     {
       "kind": "select",
       "label": "cfg-combiner",
-      "startMs": 35050,
-      "endMs": 37204,
+      "startMs": 35427,
+      "endMs": 37738,
       "point": {
         "x": 200,
-        "y": 912.3,
+        "y": 1096.7,
         "normX": 0.1389,
-        "normY": 0.9123
+        "normY": 1.0967
       },
       "box": {
         "x": 62.4,
-        "y": 892,
+        "y": 1076.4,
         "width": 275.2,
         "height": 40.6,
         "normX": 0.0433,
-        "normY": 0.892,
+        "normY": 1.0764,
         "normWidth": 0.1911,
         "normHeight": 0.0406
       },
@@ -394,13 +399,13 @@
         "value": "product"
       },
       "id": 15,
-      "durationMs": 2154
+      "durationMs": 2311
     },
     {
       "kind": "click",
       "label": "btn-regen",
-      "startMs": 39268,
-      "endMs": 40476,
+      "startMs": 39850,
+      "endMs": 41086,
       "point": {
         "x": 218.4,
         "y": 222.2,
@@ -425,16 +430,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37629
+        "glideStartMs": 38134
       },
       "id": 16,
-      "durationMs": 1208
+      "durationMs": 1236
     },
     {
       "kind": "screenshot",
       "label": "04-order-and-combiner",
-      "startMs": 41769,
-      "endMs": 42196,
+      "startMs": 42045,
+      "endMs": 42694,
       "data": {
         "slug": "04-order-and-combiner",
         "narrative": "Order 4 with the Product (AND) combiner demands plausible language across all eight directions.",
@@ -442,13 +447,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 427
+      "durationMs": 649
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 42196,
-      "endMs": 49476,
+      "startMs": 42694,
+      "endMs": 49974,
       "durationMs": 7280,
       "data": {
         "cueIndex": 5,
@@ -461,21 +466,21 @@
     {
       "kind": "click",
       "label": "cfg-seed",
-      "startMs": 44337,
-      "endMs": 44632,
+      "startMs": 45198,
+      "endMs": 45602,
       "point": {
         "x": 200,
-        "y": 698.8,
+        "y": 698.3,
         "normX": 0.1389,
-        "normY": 0.6988
+        "normY": 0.6983
       },
       "box": {
         "x": 62.4,
-        "y": 679.5,
+        "y": 679,
         "width": 275.2,
         "height": 38.6,
         "normX": 0.0433,
-        "normY": 0.6795,
+        "normY": 0.679,
         "normWidth": 0.1911,
         "normHeight": 0.0386
       },
@@ -485,29 +490,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 42705
+        "glideStartMs": 43282
       },
       "id": 19,
-      "durationMs": 295
+      "durationMs": 404
     },
     {
       "kind": "type",
       "label": "cfg-seed",
-      "startMs": 44632,
-      "endMs": 45429,
+      "startMs": 45603,
+      "endMs": 46409,
       "point": {
         "x": 200,
-        "y": 698.8,
+        "y": 698.3,
         "normX": 0.1389,
-        "normY": 0.6988
+        "normY": 0.6983
       },
       "box": {
         "x": 62.4,
-        "y": 679.5,
+        "y": 679,
         "width": 275.2,
         "height": 38.6,
         "normX": 0.0433,
-        "normY": 0.6795,
+        "normY": 0.679,
         "normWidth": 0.1911,
         "normHeight": 0.0386
       },
@@ -519,13 +524,13 @@
         "text": "nebula-99"
       },
       "id": 20,
-      "durationMs": 797
+      "durationMs": 806
     },
     {
       "kind": "click",
       "label": "btn-regen",
-      "startMs": 47865,
-      "endMs": 49046,
+      "startMs": 48658,
+      "endMs": 49854,
       "point": {
         "x": 218.4,
         "y": 222.2,
@@ -550,16 +555,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45836
+        "glideStartMs": 46925
       },
       "id": 21,
-      "durationMs": 1181
+      "durationMs": 1196
     },
     {
       "kind": "screenshot",
       "label": "05-seeded-puzzle",
-      "startMs": 49950,
-      "endMs": 50339,
+      "startMs": 50454,
+      "endMs": 50994,
       "data": {
         "slug": "05-seeded-puzzle",
         "narrative": "Seeded configuration persisted directly into the shareable URL.",
@@ -567,13 +572,13 @@
         "index": 5
       },
       "id": 22,
-      "durationMs": 389
+      "durationMs": 540
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 50339,
-      "endMs": 56339,
+      "startMs": 50994,
+      "endMs": 56994,
       "durationMs": 6000,
       "data": {
         "cueIndex": 6,
@@ -586,8 +591,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Predictive Markov Wordsearch",
-      "startMs": 56811,
-      "endMs": 60699,
+      "startMs": 57474,
+      "endMs": 61349,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -615,7 +620,7 @@
         }
       },
       "id": 24,
-      "durationMs": 3888
+      "durationMs": 3875
     }
   ]
 }

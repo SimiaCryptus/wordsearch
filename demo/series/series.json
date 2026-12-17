@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-10T20:40:56.879Z",
+  "generatedAt": "2026-12-17T06:26:01.345Z",
   "episodes": [
     {
       "slug": "01-design-and-camouflage",
       "title": "Episode 1 — Design Mode & Markov Camouflage",
-      "duration": "61.1s",
-      "durationSec": 61.12,
+      "duration": "61.8s",
+      "durationSec": 61.84,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-watch-and-lattices",
       "title": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio",
-      "duration": "66.6s",
-      "durationSec": 66.56,
+      "duration": "66.8s",
+      "durationSec": 66.8,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-play-mode",
       "title": "Episode 3 — Play Mode: Hunting Hidden Words",
-      "duration": "48.9s",
-      "durationSec": 48.92,
+      "duration": "49.5s",
+      "durationSec": 49.48,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-collapse-mode",
       "title": "Episode 4 — Collapse Mode & Live Typography",
-      "duration": "62.7s",
-      "durationSec": 62.72,
+      "duration": "62.6s",
+      "durationSec": 62.6,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,

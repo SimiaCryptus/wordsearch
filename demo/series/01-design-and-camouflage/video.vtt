@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:03.695 --> 00:00:14.255
+00:00:03.734 --> 00:00:14.294
 Welcome to Predictive Markov Wordsearch. Instead of random noise, a character-level Markov model fills empty cells so the entire grid reads like plausible language.
 
 2
-00:00:15.206 --> 00:00:22.486
+00:00:15.274 --> 00:00:22.554
 Let's toggle Highlight placed words to see where the hidden Fantasy targets actually sit inside the language-textured camouflage.
 
 3
-00:00:23.364 --> 00:00:31.124
+00:00:23.617 --> 00:00:31.377
 You can switch corpora anytime. Let's pick the Space preset and regenerate to give the filler a completely different linguistic texture.
 
 4
-00:00:32.100 --> 00:00:41.300
+00:00:32.376 --> 00:00:41.576
 For finer difficulty control, adjust the Markov order and switch the multi-directional combiner from vote to product so all eight directions must agree.
 
 5
-00:00:42.196 --> 00:00:49.476
+00:00:42.694 --> 00:00:49.974
 Set a repeatable seed to share an exact puzzle link via the URL, or export the finished grid as plain text.
 
 6
-00:00:50.339 --> 00:00:56.339
+00:00:50.994 --> 00:00:56.994
 Next up, we will switch to a hexagonal lattice and explore color themes and the adaptive soundtrack.
 
