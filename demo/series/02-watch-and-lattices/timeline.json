@@ -3,8 +3,8 @@
   "slug": "02-watch-and-lattices",
   "title": "Episode 2 — Hexagonal Lattices, Themes & Adaptive Audio",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-17T06:23:59.824Z",
-  "clockOriginEpochMs": 1797488567815,
+  "generatedAt": "2026-12-17T15:07:37.155Z",
+  "clockOriginEpochMs": 1797519927431,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 66800,
-    "rawVideoDurationMs": 66280
+    "durationMs": 92680,
+    "rawVideoDurationMs": 92160
   },
   "segments": {
     "introSplash": {
-      "startMs": 2,
-      "endMs": 2494,
-      "durationMs": 2492,
+      "startMs": 17,
+      "endMs": 2863,
+      "durationMs": 2846,
       "label": "Hexagonal Lattices, Themes & Audio"
     },
     "gameplay": {
-      "startMs": 2494,
-      "endMs": 62461,
-      "durationMs": 59967,
+      "startMs": 2863,
+      "endMs": 88127,
+      "durationMs": 85264,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 62461,
-      "endMs": 66336,
-      "durationMs": 3875,
+      "startMs": 88127,
+      "endMs": 92224,
+      "durationMs": 4097,
       "label": "Explore Predictive Markov Wordsearch"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Hexagonal lattices, ThemeCAD palettes, and Tartlet adaptive audio",
         "status": "passed",
         "startMs": 0,
-        "endMs": 66337,
-        "durationMs": 66407
+        "endMs": 92225,
+        "durationMs": 92516
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Hexagonal Lattices, Themes & Audio",
-      "startMs": 2,
-      "endMs": 2494,
+      "startMs": 17,
+      "endMs": 2863,
       "box": {
-        "x": 167.2,
-        "y": 313.7,
-        "width": 1105.6,
-        "height": 403.5,
-        "normX": 0.1161,
-        "normY": 0.3137,
-        "normWidth": 0.7678,
-        "normHeight": 0.4035
+        "x": 160.8,
+        "y": 297.6,
+        "width": 1118.4,
+        "height": 408.2,
+        "normX": 0.1117,
+        "normY": 0.2976,
+        "normWidth": 0.7767,
+        "normHeight": 0.4082
       },
       "data": {
         "badge": "Episode 2",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2492
+      "durationMs": 2846
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3185,
-      "endMs": 12785,
+      "startMs": 5817,
+      "endMs": 15417,
       "durationMs": 9600,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "01-square-baseline",
-      "startMs": 13250,
-      "endMs": 13856,
+      "startMs": 15939,
+      "endMs": 17191,
       "data": {
         "slug": "01-square-baseline",
         "narrative": "Initial 11x11 Science wordsearch on the default square 8-direction lattice.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 606
+      "durationMs": 1252
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13856,
-      "endMs": 22416,
+      "startMs": 17192,
+      "endMs": 25752,
       "durationMs": 8560,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "click",
       "label": "btn-config",
-      "startMs": 15307,
-      "endMs": 15868,
+      "startMs": 20912,
+      "endMs": 21912,
       "point": {
         "x": 166.1,
         "y": 108,
@@ -147,16 +147,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13856
+        "glideStartMs": 17192
       },
       "id": 5,
-      "durationMs": 561
+      "durationMs": 1000
     },
     {
       "kind": "select",
       "label": "cfg-lattice",
-      "startMs": 16565,
-      "endMs": 18647,
+      "startMs": 23104,
+      "endMs": 28711,
       "point": {
         "x": 200,
         "y": 958.2,
@@ -182,13 +182,13 @@
         "value": "hex"
       },
       "id": 6,
-      "durationMs": 2082
+      "durationMs": 5607
     },
     {
       "kind": "click",
       "label": "cfg-debug",
-      "startMs": 20812,
-      "endMs": 21384,
+      "startMs": 32762,
+      "endMs": 33694,
       "point": {
         "x": 72.9,
         "y": 500.5,
@@ -211,16 +211,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19037
+        "glideStartMs": 29529
       },
       "id": 7,
-      "durationMs": 572
+      "durationMs": 932
     },
     {
       "kind": "click",
       "label": "btn-regen",
-      "startMs": 23406,
-      "endMs": 24383,
+      "startMs": 38358,
+      "endMs": 41183,
       "point": {
         "x": 218.4,
         "y": 222.2,
@@ -245,16 +245,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21785
+        "glideStartMs": 34343
       },
       "id": 8,
-      "durationMs": 977
+      "durationMs": 2825
     },
     {
       "kind": "screenshot",
       "label": "02-hex-lattice-preview",
-      "startMs": 24399,
-      "endMs": 24970,
+      "startMs": 41290,
+      "endMs": 42547,
       "data": {
         "slug": "02-hex-lattice-preview",
         "narrative": "Hexagonal 6-direction lattice preview with highlighted placed target words.",
@@ -262,13 +262,13 @@
         "index": 2
       },
       "id": 9,
-      "durationMs": 571
+      "durationMs": 1257
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24970,
-      "endMs": 32730,
+      "startMs": 42547,
+      "endMs": 50307,
       "durationMs": 7760,
       "data": {
         "cueIndex": 3,
@@ -281,8 +281,8 @@
     {
       "kind": "click",
       "label": "cfg-debug",
-      "startMs": 27152,
-      "endMs": 27686,
+      "startMs": 47206,
+      "endMs": 48006,
       "point": {
         "x": 72.9,
         "y": 500.5,
@@ -305,16 +305,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 25537
+        "glideStartMs": 43348
       },
       "id": 11,
-      "durationMs": 534
+      "durationMs": 800
     },
     {
       "kind": "click",
       "label": "btn-apply-play",
-      "startMs": 29856,
-      "endMs": 30843,
+      "startMs": 52886,
+      "endMs": 56180,
       "point": {
         "x": 103.9,
         "y": 222.2,
@@ -338,16 +338,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28235
+        "glideStartMs": 48948
       },
       "id": 12,
-      "durationMs": 987
+      "durationMs": 3294
     },
     {
       "kind": "screenshot",
       "label": "03-hex-play-ready",
-      "startMs": 33194,
-      "endMs": 33635,
+      "startMs": 56270,
+      "endMs": 57575,
       "data": {
         "slug": "03-hex-play-ready",
         "narrative": "Live hexagonal honeycomb board ready to play.",
@@ -355,13 +355,13 @@
         "index": 3
       },
       "id": 13,
-      "durationMs": 441
+      "durationMs": 1305
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 33635,
-      "endMs": 43395,
+      "startMs": 57575,
+      "endMs": 67335,
       "durationMs": 9760,
       "data": {
         "cueIndex": 4,
@@ -374,8 +374,8 @@
     {
       "kind": "click",
       "label": "Theme",
-      "startMs": 35135,
-      "endMs": 35686,
+      "startMs": 61501,
+      "endMs": 62643,
       "point": {
         "x": 255,
         "y": 63.5,
@@ -399,16 +399,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33635
+        "glideStartMs": 57575
       },
       "id": 15,
-      "durationMs": 551
+      "durationMs": 1142
     },
     {
       "kind": "click",
       "label": "Quest Log",
-      "startMs": 37230,
-      "endMs": 37968,
+      "startMs": 66278,
+      "endMs": 67580,
       "point": {
         "x": 290.2,
         "y": 344.8,
@@ -432,16 +432,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35686
+        "glideStartMs": 62643
       },
       "id": 16,
-      "durationMs": 738
+      "durationMs": 1302
     },
     {
       "kind": "screenshot",
       "label": "04-terracotta-theme",
-      "startMs": 43859,
-      "endMs": 44307,
+      "startMs": 67841,
+      "endMs": 68852,
       "data": {
         "slug": "04-terracotta-theme",
         "narrative": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
@@ -449,13 +449,13 @@
         "index": 4
       },
       "id": 17,
-      "durationMs": 448
+      "durationMs": 1011
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44308,
-      "endMs": 52628,
+      "startMs": 68852,
+      "endMs": 77172,
       "durationMs": 8320,
       "data": {
         "cueIndex": 5,
@@ -468,8 +468,8 @@
     {
       "kind": "click",
       "label": "btn-audio-drawer",
-      "startMs": 45850,
-      "endMs": 46481,
+      "startMs": 72429,
+      "endMs": 74018,
       "point": {
         "x": 174.9,
         "y": 63.5,
@@ -494,16 +494,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44308
+        "glideStartMs": 68852
       },
       "id": 19,
-      "durationMs": 631
+      "durationMs": 1589
     },
     {
       "kind": "screenshot",
       "label": "05-tartlet-synth-drawer",
-      "startMs": 53096,
-      "endMs": 53511,
+      "startMs": 77670,
+      "endMs": 79112,
       "data": {
         "slug": "05-tartlet-synth-drawer",
         "narrative": "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle.",
@@ -511,13 +511,13 @@
         "index": 5
       },
       "id": 20,
-      "durationMs": 415
+      "durationMs": 1442
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 53511,
-      "endMs": 61991,
+      "startMs": 79112,
+      "endMs": 87592,
       "durationMs": 8480,
       "data": {
         "cueIndex": 6,
@@ -530,8 +530,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Predictive Markov Wordsearch",
-      "startMs": 62461,
-      "endMs": 66336,
+      "startMs": 88127,
+      "endMs": 92224,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -559,7 +559,7 @@
         }
       },
       "id": 22,
-      "durationMs": 3875
+      "durationMs": 4097
     }
   ]
 }

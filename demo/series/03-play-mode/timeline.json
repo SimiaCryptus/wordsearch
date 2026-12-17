@@ -3,8 +3,8 @@
   "slug": "03-play-mode",
   "title": "Episode 3 — Play Mode: Hunting Hidden Words",
   "projectName": "Predictive Markov Wordsearch",
-  "generatedAt": "2026-12-17T06:24:53.355Z",
-  "clockOriginEpochMs": 1797488639932,
+  "generatedAt": "2026-12-17T15:08:48.890Z",
+  "clockOriginEpochMs": 1797520057598,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 49480,
-    "rawVideoDurationMs": 48960
+    "durationMs": 63240,
+    "rawVideoDurationMs": 62720
   },
   "segments": {
     "introSplash": {
-      "startMs": 3,
-      "endMs": 2488,
-      "durationMs": 2485,
+      "startMs": 18,
+      "endMs": 2864,
+      "durationMs": 2846,
       "label": "Play Mode: Hunting Hidden Words"
     },
     "gameplay": {
-      "startMs": 2488,
-      "endMs": 45138,
-      "durationMs": 42650,
+      "startMs": 2864,
+      "endMs": 58886,
+      "durationMs": 56022,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 45138,
-      "endMs": 49014,
-      "durationMs": 3876,
+      "startMs": 58886,
+      "endMs": 62803,
+      "durationMs": 3917,
       "label": "Explore Predictive Markov Wordsearch"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Interactive Play mode, pause overlay, and victory",
         "status": "passed",
         "startMs": 0,
-        "endMs": 49015,
-        "durationMs": 49078
+        "endMs": 62804,
+        "durationMs": 62986
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Play Mode: Hunting Hidden Words",
-      "startMs": 3,
-      "endMs": 2488,
+      "startMs": 18,
+      "endMs": 2864,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 160.8,
+        "y": 297.6,
+        "width": 1118.4,
+        "height": 408.2,
+        "normX": 0.1117,
+        "normY": 0.2976,
+        "normWidth": 0.7767,
+        "normHeight": 0.4082
       },
       "data": {
         "badge": "Episode 3",
@@ -74,13 +74,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2485
+      "durationMs": 2846
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 3198,
-      "endMs": 10078,
+      "startMs": 5427,
+      "endMs": 12307,
       "durationMs": 6880,
       "data": {
         "cueIndex": 1,
@@ -93,8 +93,8 @@
     {
       "kind": "screenshot",
       "label": "01-play-board",
-      "startMs": 10544,
-      "endMs": 11113,
+      "startMs": 12822,
+      "endMs": 14212,
       "data": {
         "slug": "01-play-board",
         "narrative": "Streamlined Play mode with live timer and target word pills.",
@@ -102,13 +102,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 569
+      "durationMs": 1390
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11131,
-      "endMs": 18571,
+      "startMs": 14318,
+      "endMs": 21758,
       "durationMs": 7440,
       "data": {
         "cueIndex": 2,
@@ -121,8 +121,8 @@
     {
       "kind": "click",
       "label": "J",
-      "startMs": 12649,
-      "endMs": 13300,
+      "startMs": 17232,
+      "endMs": 18125,
       "point": {
         "x": 890,
         "y": 284,
@@ -145,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11131
+        "glideStartMs": 14319
       },
       "id": 5,
-      "durationMs": 651
+      "durationMs": 893
     },
     {
       "kind": "click",
       "label": "H",
-      "startMs": 14905,
-      "endMs": 15614,
+      "startMs": 21632,
+      "endMs": 22588,
       "point": {
         "x": 890,
         "y": 668,
@@ -177,16 +177,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13300
+        "glideStartMs": 18125
       },
       "id": 6,
-      "durationMs": 709
+      "durationMs": 956
     },
     {
       "kind": "screenshot",
       "label": "02-first-word-found",
-      "startMs": 19034,
-      "endMs": 19505,
+      "startMs": 22647,
+      "endMs": 23569,
       "data": {
         "slug": "02-first-word-found",
         "narrative": "First target word (JELLYFISH) highlighted in green and crossed off.",
@@ -194,13 +194,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 471
+      "durationMs": 922
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 19505,
-      "endMs": 26305,
+      "startMs": 23569,
+      "endMs": 30369,
       "durationMs": 6800,
       "data": {
         "cueIndex": 3,
@@ -213,8 +213,8 @@
     {
       "kind": "click",
       "label": "btn-play-pause",
-      "startMs": 21120,
-      "endMs": 21813,
+      "startMs": 26717,
+      "endMs": 28065,
       "point": {
         "x": 100.7,
         "y": 353.8,
@@ -239,16 +239,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 19505
+        "glideStartMs": 23570
       },
       "id": 9,
-      "durationMs": 693
+      "durationMs": 1348
     },
     {
       "kind": "screenshot",
       "label": "03-pause-overlay",
-      "startMs": 21830,
-      "endMs": 22553,
+      "startMs": 28117,
+      "endMs": 28953,
       "data": {
         "slug": "03-pause-overlay",
         "narrative": "Pausing obscures the board to prevent peeking while the timer is stopped.",
@@ -256,13 +256,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 723
+      "durationMs": 836
     },
     {
       "kind": "click",
       "label": "btn-play-pause",
-      "startMs": 24685,
-      "endMs": 25335,
+      "startMs": 32534,
+      "endMs": 33619,
       "point": {
         "x": 107.8,
         "y": 351.8,
@@ -287,16 +287,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 22553
+        "glideStartMs": 28954
       },
       "id": 11,
-      "durationMs": 650
+      "durationMs": 1085
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 26762,
-      "endMs": 31082,
+      "startMs": 33652,
+      "endMs": 37972,
       "durationMs": 4320,
       "data": {
         "cueIndex": 4,
@@ -309,8 +309,8 @@
     {
       "kind": "click",
       "label": "C",
-      "startMs": 28424,
-      "endMs": 28909,
+      "startMs": 36384,
+      "endMs": 36987,
       "point": {
         "x": 698,
         "y": 332,
@@ -333,16 +333,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26773
+        "glideStartMs": 33672
       },
       "id": 13,
-      "durationMs": 485
+      "durationMs": 603
     },
     {
       "kind": "click",
       "label": "T",
-      "startMs": 30425,
-      "endMs": 31024,
+      "startMs": 39682,
+      "endMs": 40456,
       "point": {
         "x": 986,
         "y": 332,
@@ -365,16 +365,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 28909
+        "glideStartMs": 36987
       },
       "id": 14,
-      "durationMs": 599
+      "durationMs": 774
     },
     {
       "kind": "click",
       "label": "S",
-      "startMs": 32633,
-      "endMs": 33134,
+      "startMs": 43030,
+      "endMs": 43712,
       "point": {
         "x": 842,
         "y": 716,
@@ -397,16 +397,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 31033
+        "glideStartMs": 40477
       },
       "id": 15,
-      "durationMs": 501
+      "durationMs": 682
     },
     {
       "kind": "click",
       "label": "L",
-      "startMs": 34642,
-      "endMs": 35218,
+      "startMs": 46173,
+      "endMs": 46873,
       "point": {
         "x": 1034,
         "y": 524,
@@ -429,16 +429,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33134
+        "glideStartMs": 43712
       },
       "id": 16,
-      "durationMs": 576
+      "durationMs": 700
     },
     {
       "kind": "click",
       "label": "S",
-      "startMs": 36830,
-      "endMs": 37343,
+      "startMs": 49292,
+      "endMs": 49867,
       "point": {
         "x": 1082,
         "y": 476,
@@ -461,16 +461,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35228
+        "glideStartMs": 46887
       },
       "id": 17,
-      "durationMs": 513
+      "durationMs": 575
     },
     {
       "kind": "click",
       "label": "K",
-      "startMs": 38949,
-      "endMs": 39540,
+      "startMs": 52117,
+      "endMs": 52815,
       "point": {
         "x": 1082,
         "y": 668,
@@ -493,16 +493,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 37343
+        "glideStartMs": 49867
       },
       "id": 18,
-      "durationMs": 591
+      "durationMs": 698
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 39552,
-      "endMs": 44272,
+      "startMs": 52834,
+      "endMs": 57554,
       "durationMs": 4720,
       "data": {
         "cueIndex": 5,
@@ -515,8 +515,8 @@
     {
       "kind": "screenshot",
       "label": "04-victory-confetti",
-      "startMs": 44741,
-      "endMs": 45131,
+      "startMs": 58039,
+      "endMs": 58874,
       "data": {
         "slug": "04-victory-confetti",
         "narrative": "All target words solved with completion time and confetti celebration.",
@@ -524,13 +524,13 @@
         "index": 4
       },
       "id": 20,
-      "durationMs": 390
+      "durationMs": 835
     },
     {
       "kind": "splash_outro",
       "label": "Explore Predictive Markov Wordsearch",
-      "startMs": 45138,
-      "endMs": 49014,
+      "startMs": 58886,
+      "endMs": 62803,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -558,7 +558,7 @@
         }
       },
       "id": 21,
-      "durationMs": 3876
+      "durationMs": 3917
     }
   ]
 }
