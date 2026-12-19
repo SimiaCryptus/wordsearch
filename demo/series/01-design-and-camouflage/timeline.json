@@ -98,7 +98,7 @@
       "data": {
         "slug": "01-fantasy-camouflage",
         "narrative": "Initial 15x15 Fantasy wordsearch with Markov-predicted filler letters.",
-        "imageRelPath": "screenshots/01-01-fantasy-camouflage.png",
+        "imageRelPath": "screenshots/01-01-fantasy-camouflage.webp",
         "index": 1
       },
       "id": 3,
@@ -192,7 +192,7 @@
       "data": {
         "slug": "02-highlight-targets",
         "narrative": "Highlighting placed target words reveals how well they blend into the Markov background.",
-        "imageRelPath": "screenshots/02-02-highlight-targets.png",
+        "imageRelPath": "screenshots/02-02-highlight-targets.webp",
         "index": 2
       },
       "id": 7,
@@ -286,7 +286,7 @@
       "data": {
         "slug": "03-space-preset",
         "narrative": "Switching to the Space preset retrains the Markov model on space-themed text.",
-        "imageRelPath": "screenshots/03-03-space-preset.png",
+        "imageRelPath": "screenshots/03-03-space-preset.webp",
         "index": 3
       },
       "id": 11,
@@ -443,7 +443,7 @@
       "data": {
         "slug": "04-order-and-combiner",
         "narrative": "Order 4 with the Product (AND) combiner demands plausible language across all eight directions.",
-        "imageRelPath": "screenshots/04-04-order-and-combiner.png",
+        "imageRelPath": "screenshots/04-04-order-and-combiner.webp",
         "index": 4
       },
       "id": 17,
@@ -568,7 +568,7 @@
       "data": {
         "slug": "05-seeded-puzzle",
         "narrative": "Seeded configuration persisted directly into the shareable URL.",
-        "imageRelPath": "screenshots/05-05-seeded-puzzle.png",
+        "imageRelPath": "screenshots/05-05-seeded-puzzle.webp",
         "index": 5
       },
       "id": 22,

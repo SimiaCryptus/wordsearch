@@ -98,7 +98,7 @@
       "data": {
         "slug": "01-play-board",
         "narrative": "Streamlined Play mode with live timer and target word pills.",
-        "imageRelPath": "screenshots/01-01-play-board.png",
+        "imageRelPath": "screenshots/01-01-play-board.webp",
         "index": 1
       },
       "id": 3,
@@ -190,7 +190,7 @@
       "data": {
         "slug": "02-first-word-found",
         "narrative": "First target word (JELLYFISH) highlighted in green and crossed off.",
-        "imageRelPath": "screenshots/02-02-first-word-found.png",
+        "imageRelPath": "screenshots/02-02-first-word-found.webp",
         "index": 2
       },
       "id": 7,
@@ -252,7 +252,7 @@
       "data": {
         "slug": "03-pause-overlay",
         "narrative": "Pausing obscures the board to prevent peeking while the timer is stopped.",
-        "imageRelPath": "screenshots/03-03-pause-overlay.png",
+        "imageRelPath": "screenshots/03-03-pause-overlay.webp",
         "index": 3
       },
       "id": 10,
@@ -520,7 +520,7 @@
       "data": {
         "slug": "04-victory-confetti",
         "narrative": "All target words solved with completion time and confetti celebration.",
-        "imageRelPath": "screenshots/04-04-victory-confetti.png",
+        "imageRelPath": "screenshots/04-04-victory-confetti.webp",
         "index": 4
       },
       "id": 20,

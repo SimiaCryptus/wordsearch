@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Live font-scale and font-family adjustments applied directly to the grid.",
-          "imageRelPath": "screenshots/01-01-custom-typography.png",
+          "imageRelPath": "screenshots/01-01-custom-typography.webp",
           "alt": "Live font-scale and font-family adjustments applied directly to the grid."
         },
         {
           "kind": "screenshot",
           "text": "Collapse mode initialized with score tracker, timer, and interactive board.",
-          "imageRelPath": "screenshots/02-02-collapse-ready.png",
+          "imageRelPath": "screenshots/02-02-collapse-ready.webp",
           "alt": "Collapse mode initialized with score tracker, timer, and interactive board."
         },
         {
           "kind": "screenshot",
           "text": "Cleared \"MEADOW\", dropping tiles downward and refilling from the top.",
-          "imageRelPath": "screenshots/03-03-first-collapse.png",
+          "imageRelPath": "screenshots/03-03-first-collapse.webp",
           "alt": "Cleared \"MEADOW\", dropping tiles downward and refilling from the top."
         },
         {
           "kind": "screenshot",
           "text": "Multiple words cleared with updated score and refilled Markov columns.",
-          "imageRelPath": "screenshots/04-04-collapse-score.png",
+          "imageRelPath": "screenshots/04-04-collapse-score.webp",
           "alt": "Multiple words cleared with updated score and refilled Markov columns."
         }
       ],

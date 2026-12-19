@@ -98,7 +98,7 @@
       "data": {
         "slug": "01-square-baseline",
         "narrative": "Initial 11x11 Science wordsearch on the default square 8-direction lattice.",
-        "imageRelPath": "screenshots/01-01-square-baseline.png",
+        "imageRelPath": "screenshots/01-01-square-baseline.webp",
         "index": 1
       },
       "id": 3,
@@ -258,7 +258,7 @@
       "data": {
         "slug": "02-hex-lattice-preview",
         "narrative": "Hexagonal 6-direction lattice preview with highlighted placed target words.",
-        "imageRelPath": "screenshots/02-02-hex-lattice-preview.png",
+        "imageRelPath": "screenshots/02-02-hex-lattice-preview.webp",
         "index": 2
       },
       "id": 9,
@@ -351,7 +351,7 @@
       "data": {
         "slug": "03-hex-play-ready",
         "narrative": "Live hexagonal honeycomb board ready to play.",
-        "imageRelPath": "screenshots/03-03-hex-play-ready.png",
+        "imageRelPath": "screenshots/03-03-hex-play-ready.webp",
         "index": 3
       },
       "id": 13,
@@ -445,7 +445,7 @@
       "data": {
         "slug": "04-terracotta-theme",
         "narrative": "Terracotta light palette applied cleanly across sidebar controls and hexagonal tiles.",
-        "imageRelPath": "screenshots/04-04-terracotta-theme.png",
+        "imageRelPath": "screenshots/04-04-terracotta-theme.webp",
         "index": 4
       },
       "id": 17,
@@ -507,7 +507,7 @@
       "data": {
         "slug": "05-tartlet-synth-drawer",
         "narrative": "Tartlet adaptive soundtrack drawer open alongside the themed hexagonal puzzle.",
-        "imageRelPath": "screenshots/05-05-tartlet-synth-drawer.png",
+        "imageRelPath": "screenshots/05-05-tartlet-synth-drawer.webp",
         "index": 5
       },
       "id": 20,

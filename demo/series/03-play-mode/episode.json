@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Streamlined Play mode with live timer and target word pills.",
-          "imageRelPath": "screenshots/01-01-play-board.png",
+          "imageRelPath": "screenshots/01-01-play-board.webp",
           "alt": "Streamlined Play mode with live timer and target word pills."
         },
         {
           "kind": "screenshot",
           "text": "First target word (JELLYFISH) highlighted in green and crossed off.",
-          "imageRelPath": "screenshots/02-02-first-word-found.png",
+          "imageRelPath": "screenshots/02-02-first-word-found.webp",
           "alt": "First target word (JELLYFISH) highlighted in green and crossed off."
         },
         {
           "kind": "screenshot",
           "text": "Pausing obscures the board to prevent peeking while the timer is stopped.",
-          "imageRelPath": "screenshots/03-03-pause-overlay.png",
+          "imageRelPath": "screenshots/03-03-pause-overlay.webp",
           "alt": "Pausing obscures the board to prevent peeking while the timer is stopped."
         },
         {
           "kind": "screenshot",
           "text": "All target words solved with completion time and confetti celebration.",
-          "imageRelPath": "screenshots/04-04-victory-confetti.png",
+          "imageRelPath": "screenshots/04-04-victory-confetti.webp",
           "alt": "All target words solved with completion time and confetti celebration."
         }
       ],

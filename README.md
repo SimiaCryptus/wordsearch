@@ -7,7 +7,7 @@
 
 > **A Markov-camouflaged wordsearch puzzle on square and honeycomb grids where every background letter forms convincing fake word fragments in every direction — plus an endless gravity-driven Collapse mode.**
 
-![Wordsearch screenshot](demo/series/03-play-mode/screenshots/02-02-first-word-found.png)
+![Wordsearch screenshot](demo/series/03-play-mode/screenshots/02-02-first-word-found.webp)
 
 ## Play Online
 
