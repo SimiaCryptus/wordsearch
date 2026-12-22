@@ -10,7 +10,7 @@ function createLetterTexture(THREE, letter, accentHex, highlight) {
   const c = document.createElement('canvas');
   c.width = size;
   c.height = size;
-  const ctx = c.getContext('2d');
+  const ctx = c.getContext('2d', { willReadFrequently: true });
 
   ctx.fillStyle = highlight ? accentHex : 'rgba(15, 23, 42, 0.82)';
   ctx.strokeStyle = highlight ? '#ffffff' : accentHex;

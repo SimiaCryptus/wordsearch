@@ -131,7 +131,7 @@ function pruneDistribution(dist, avoid) {
     // try ANY alphabet character that isn't in the avoid set — the model
     // distribution is only a subset of the alphabet, so there are usually
     // plenty of safe (if unlikely) letters available.
-    console.warn('[fill] all model candidates forbidden; searching alphabet for a safe char');
+    console.debug('[fill] all model candidates forbidden; searching alphabet for a safe char');
     return new Map(); // signal caller to fall back to alphabet-level selection
   }
   for (const [c, p] of out) out.set(c, p / total);
