@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "43245b92-d89a-4140-accc-847c3bd4d2ec",
-  "currentRevision": "a7dea1c7-c1f3-49ce-9f14-e1d613c84f52",
+  "currentRevision": "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb",
   "pendingChanges": false,
   "files": {
     "build-composition.mjs": {
@@ -65,8 +65,8 @@
       "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/4d/4d10d44e1b3283af5a9c804d72584b927f636e9eaffdfe12404299de4d963489"
     },
     "index.html": {
-      "hash": "e62f8708b06d9593be6c1a191da5005041918b60e122c56c52f9887b6c9467b1",
-      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/e6/e62f8708b06d9593be6c1a191da5005041918b60e122c56c52f9887b6c9467b1"
+      "hash": "a81ceda3c6e82042e3fe2db80931a944879f0daac456edc40780970e11679f7f",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/a8/a81ceda3c6e82042e3fe2db80931a944879f0daac456edc40780970e11679f7f"
     },
     "render.sh": {
       "hash": "b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4",
@@ -77,20 +77,28 @@
       "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/28/284b1e2088a3e13f668d90e4d5df89916bba38e7c6725f85562294d0fdeb8ce1"
     },
     "assets/clips/01-design-and-camouflage.mp4": {
-      "hash": "5442715f92e8a02dc80e63c35cf2d098ee8be26f9d3115b1a4cc468b369887d9",
-      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/54/5442715f92e8a02dc80e63c35cf2d098ee8be26f9d3115b1a4cc468b369887d9"
+      "hash": "f9de7fe5e10ee3d59e1075d13d4f259730e8489786133a8f185c668b87654030",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/f9/f9de7fe5e10ee3d59e1075d13d4f259730e8489786133a8f185c668b87654030"
     },
     "assets/clips/02-watch-and-lattices.mp4": {
-      "hash": "c3d5259ce3d06221a8533a85c01d3b2acc4ba1d05461a9891e3cbdc21c9349d8",
-      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/c3/c3d5259ce3d06221a8533a85c01d3b2acc4ba1d05461a9891e3cbdc21c9349d8"
+      "hash": "c36509eb0ba3cc8eb144a78329bd81cf4438629b2cb2f266bb06250bc87d53b6",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/c3/c36509eb0ba3cc8eb144a78329bd81cf4438629b2cb2f266bb06250bc87d53b6"
     },
     "assets/clips/03-play-mode.mp4": {
-      "hash": "cb6747b690b96552ab95ad5b145a1d7acac90f5c50977c964dfd2d7a8ca227af",
-      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/cb/cb6747b690b96552ab95ad5b145a1d7acac90f5c50977c964dfd2d7a8ca227af"
+      "hash": "0ed271e6c99438e32317655ada8d881a1212d1518380339c34dd5266ed987287",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/0e/0ed271e6c99438e32317655ada8d881a1212d1518380339c34dd5266ed987287"
     },
     "assets/clips/04-collapse-mode.mp4": {
-      "hash": "badbc4d1ed9b679a835f60f9d6a95deca397a13b28e94fca603a90a284849629",
-      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/ba/badbc4d1ed9b679a835f60f9d6a95deca397a13b28e94fca603a90a284849629"
+      "hash": "73f195aa68b3f50aa314d681c826dd92f35f18bbc12e4f68840c8f8d91ab863f",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/73/73f195aa68b3f50aa314d681c826dd92f35f18bbc12e4f68840c8f8d91ab863f"
+    },
+    "compositions/generated/fx-2-2.html": {
+      "hash": "6324a277c22194d4a232e5c0b7b06ccce4de93f6ee3821cb017aa5dea5c30299",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/63/6324a277c22194d4a232e5c0b7b06ccce4de93f6ee3821cb017aa5dea5c30299"
+    },
+    "compositions/generated/fx-3-2.html": {
+      "hash": "c9752bf3c554a6f949b947fc1031750c2add4968f25f698719f5ba4525c066e7",
+      "content": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/c9/c9752bf3c554a6f949b947fc1031750c2add4968f25f698719f5ba4525c066e7"
     }
   },
   "revisions": {
@@ -310,19 +318,57 @@
           "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/e6/e62f8708b06d9593be6c1a191da5005041918b60e122c56c52f9887b6c9467b1"
         }
       }
+    },
+    "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798174056657,
+      "endedAt": 1798174056686,
+      "files": {
+        "assets/clips/01-design-and-camouflage.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/54/5442715f92e8a02dc80e63c35cf2d098ee8be26f9d3115b1a4cc468b369887d9",
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/f9/f9de7fe5e10ee3d59e1075d13d4f259730e8489786133a8f185c668b87654030"
+        },
+        "assets/clips/02-watch-and-lattices.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/c3/c3d5259ce3d06221a8533a85c01d3b2acc4ba1d05461a9891e3cbdc21c9349d8",
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/c3/c36509eb0ba3cc8eb144a78329bd81cf4438629b2cb2f266bb06250bc87d53b6"
+        },
+        "assets/clips/03-play-mode.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/cb/cb6747b690b96552ab95ad5b145a1d7acac90f5c50977c964dfd2d7a8ca227af",
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/0e/0ed271e6c99438e32317655ada8d881a1212d1518380339c34dd5266ed987287"
+        },
+        "assets/clips/04-collapse-mode.mp4": {
+          "before": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/ba/badbc4d1ed9b679a835f60f9d6a95deca397a13b28e94fca603a90a284849629",
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/73/73f195aa68b3f50aa314d681c826dd92f35f18bbc12e4f68840c8f8d91ab863f"
+        },
+        "compositions/generated/fx-2-2.html": {
+          "before": null,
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/63/6324a277c22194d4a232e5c0b7b06ccce4de93f6ee3821cb017aa5dea5c30299"
+        },
+        "compositions/generated/fx-3-2.html": {
+          "before": null,
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/c9/c9752bf3c554a6f949b947fc1031750c2add4968f25f698719f5ba4525c066e7"
+        },
+        "index.html": {
+          "before": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/e6/e62f8708b06d9593be6c1a191da5005041918b60e122c56c52f9887b6c9467b1",
+          "after": "/home/andrew/.cache/hyperframes/history/43245b92-d89a-4140-accc-847c3bd4d2ec/blobs/a8/a81ceda3c6e82042e3fe2db80931a944879f0daac456edc40780970e11679f7f"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "a7dea1c7-c1f3-49ce-9f14-e1d613c84f52",
-      "id": "4f284576-1bfb-47aa-a99c-29bcdd6e2c6e"
+      "revision": "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb",
+      "id": "a70bbb00-44d0-457d-9a59-28adee89aeab"
     },
     "revisions": {
       "fdf1b20b-4311-471e-912c-2257dc56a9ec": [
         {
           "id": "a7f09fe1-286b-4291-83eb-6501429c7056",
           "scope": "project",
-          "report": "/home/andrew/code/cognotik-sites/Games/games/wordsearch/demo/main-video/.hyperframes/artifacts/checks/a7f09fe1-286b-4291-83eb-6501429c7056.json",
           "metadata": {
             "ok": true,
             "browserSkipped": false,
@@ -352,7 +398,9 @@
           "revision": "fdf1b20b-4311-471e-912c-2257dc56a9ec",
           "inputFingerprint": "bb662803ed489e6069fcf25c9e5df08cb7ead55b3a3764e5abc5e5a8b9dc109f",
           "inputScope": "local-project-files",
-          "attribution": "recorded-revision"
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "1733a58f-3453-406f-82eb-5cf95f2b226e"
         }
       ],
       "534fe4d6-73ce-46b3-8b40-6392411cb8e2": [
@@ -426,6 +474,43 @@
           "contentHash": "b4c77e46cf8a23c6acb11557e036af12e21075c61ef2cda616f586ac9e2b7583",
           "revision": "a7dea1c7-c1f3-49ce-9f14-e1d613c84f52",
           "inputFingerprint": "38c6be6d5bd7dd94bc71348240f84ab0ce364196e10dfde84cb89e8916854a6c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb": [
+        {
+          "id": "a70bbb00-44d0-457d-9a59-28adee89aeab",
+          "scope": "project",
+          "report": "/home/andrew/code/cognotik-sites/Games/games/wordsearch/demo/main-video/.hyperframes/artifacts/checks/a70bbb00-44d0-457d-9a59-28adee89aeab.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798174065522,
+          "contentHash": "8eab693346c1234279118fe7cb3fe9a0d73e207fe44c0b19f363af96cd63d562",
+          "revision": "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb",
+          "inputFingerprint": "5e05f76813a0663668e499048a57ae5107d441978edbf5e2c20c0fce40fbf7b3",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -635,15 +720,15 @@
   },
   "renders": {
     "latest": {
-      "id": "22e8bee9-0f48-41e3-bb07-b44f6233db33",
-      "completedAt": 1797520316210,
+      "id": "1733a58f-3453-406f-82eb-5cf95f2b226e",
+      "completedAt": 1798174133335,
       "output": "/home/andrew/code/cognotik-sites/Games/games/wordsearch/demo/demo.mp4",
       "status": "completed",
-      "revision": "a7dea1c7-c1f3-49ce-9f14-e1d613c84f52"
+      "revision": "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb"
     },
     "retainedRevisions": [
-      "a7dea1c7-c1f3-49ce-9f14-e1d613c84f52",
-      "fdf1b20b-4311-471e-912c-2257dc56a9ec"
+      "7cd7d4a7-58a4-4809-aabf-b93e80e7d9fb",
+      "a7dea1c7-c1f3-49ce-9f14-e1d613c84f52"
     ]
   },
   "pendingArtifactCleanup": []
