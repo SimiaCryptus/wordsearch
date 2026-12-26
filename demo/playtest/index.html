@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predictive Markov Wordsearch — Difficulty Playtest &amp; Calibration Report</title>
+  <link rel="stylesheet" href="../themes.css" />
+  <link rel="stylesheet" href="../demo.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="site-header-top">
+        <nav class="breadcrumbs"><a href="series/">Demo Video Series</a></nav>
+        
+      </div>
+      <h1>Predictive Markov Wordsearch — Difficulty Playtest &amp; Calibration Report</h1>
+      <ul class="meta-list">
+        <li><strong>Generated:</strong> 2026-12-26T19:38:46.946Z</li>
+        <li><strong>Tests:</strong> 3/3 passed</li>
+        <li><strong>Screenshots:</strong> 6</li>
+      </ul>
+    </div>
+  </header>
+  <main>
+    <section class="playtest-summary">
+      <h2>Empirical Difficulty Analysis</h2>
+      <div class="playtest-verdict needs-tuning">
+        <strong>Verdict:</strong> <span class="status-badge passed">NEEDS TUNING</span> · <strong>Archetype:</strong> Visual Word Search / Markov Camouflage · <strong>Total Trials:</strong> 14
+      </div>
+      <p class="report-note">Fair cell-scanning bot reading ONLY visible DOM letters &amp; target word list (no hidden solution coordinates).</p>
+      <p class="report-note">Average profile: 240ms base think time + per-cell &amp; decoy-prefix scan latency.</p>
+      <p class="report-note">Tested 2 seeded trials across 7 difficulty tiers.</p>
+<div class="playtest-charts">
+<svg class="playtest-svg" viewBox="0 0 520 230" role="img" aria-label="Median score by difficulty">
+  <text x="52" y="18" fill="var(--color-text-strong)" font-size="13" font-weight="600">Median Score — average bot</text>
+  <line x1="52" y1="188.0" x2="500" y2="188.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="192.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">0</text>
+  <line x1="52" y1="148.0" x2="500" y2="148.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="152.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">137</text>
+  <line x1="52" y1="108.0" x2="500" y2="108.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="112.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">273</text>
+  <line x1="52" y1="68.0" x2="500" y2="68.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="72.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">410</text>
+  <line x1="52" y1="28.0" x2="500" y2="28.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="32.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">546</text>
+  
+  
+  <polyline fill="none" stroke="var(--color-brand)" stroke-width="2.5" points="52.0,114.8 126.7,56.2 201.3,114.8 276.0,100.1 350.7,85.5 425.3,144.1 500.0,129.4" />
+  <circle cx="52.0" cy="114.8" r="4.5" fill="var(--color-brand)" /><text x="52.0" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">G3</text>
+  <circle cx="126.7" cy="56.2" r="4.5" fill="var(--color-brand)" /><text x="126.7" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">G5</text>
+  <circle cx="201.3" cy="114.8" r="4.5" fill="var(--color-brand)" /><text x="201.3" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">G7</text>
+  <circle cx="276.0" cy="100.1" r="4.5" fill="var(--color-brand)" /><text x="276.0" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">Normal</text>
+  <circle cx="350.7" cy="85.5" r="4.5" fill="var(--color-brand)" /><text x="350.7" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">Hard</text>
+  <circle cx="425.3" cy="144.1" r="4.5" fill="var(--color-brand)" /><text x="425.3" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">V. Hard</text>
+  <circle cx="500.0" cy="129.4" r="4.5" fill="var(--color-brand)" /><text x="500.0" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">Insane</text>
+</svg>
+<svg class="playtest-svg" viewBox="0 0 520 230" role="img" aria-label="Median round duration by difficulty">
+  <text x="52" y="18" fill="var(--color-text-strong)" font-size="13" font-weight="600">Median Duration (s) — average bot</text>
+  <line x1="52" y1="188.0" x2="500" y2="188.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="192.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">0.0s</text>
+  <line x1="52" y1="148.0" x2="500" y2="148.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="152.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">2.9s</text>
+  <line x1="52" y1="108.0" x2="500" y2="108.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="112.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">5.8s</text>
+  <line x1="52" y1="68.0" x2="500" y2="68.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="72.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">8.7s</text>
+  <line x1="52" y1="28.0" x2="500" y2="28.0" stroke="var(--color-border-subtle)" stroke-dasharray="2 3" /><text x="44" y="32.0" text-anchor="end" fill="var(--color-text-muted)" font-size="10">11.5s</text>
+  <polyline fill="none" stroke="var(--color-accent)" stroke-width="2.5" points="52.0,98.2 126.7,89.2 201.3,88.4 276.0,86.4 350.7,71.5 425.3,54.7 500.0,75.5" />
+  <circle cx="52.0" cy="98.2" r="4.5" fill="var(--color-accent)" /><text x="52.0" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">G3</text>
+  <circle cx="126.7" cy="89.2" r="4.5" fill="var(--color-accent)" /><text x="126.7" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">G5</text>
+  <circle cx="201.3" cy="88.4" r="4.5" fill="var(--color-accent)" /><text x="201.3" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">G7</text>
+  <circle cx="276.0" cy="86.4" r="4.5" fill="var(--color-accent)" /><text x="276.0" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">Normal</text>
+  <circle cx="350.7" cy="71.5" r="4.5" fill="var(--color-accent)" /><text x="350.7" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">Hard</text>
+  <circle cx="425.3" cy="54.7" r="4.5" fill="var(--color-accent)" /><text x="425.3" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">V. Hard</text>
+  <circle cx="500.0" cy="75.5" r="4.5" fill="var(--color-accent)" /><text x="500.0" y="216.0" text-anchor="middle" fill="var(--color-text-muted)" font-size="10">Insane</text>
+</svg>
+</div>
+      <h3>Detected Calibration Anomalies (7)</h3>
+      <ul class="playtest-anomalies">
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Grade 3 (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Grade 5 (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Grade 7 (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Grade 10 (Normal) (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Hard (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Very Hard (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+        <li class="playtest-anomaly warning"><strong>[TIMEOUT]</strong> Insane (play-words) timed out in 2/2 trials. <code>2/2 timeouts</code></li>
+      </ul>
+      <h3>Difficulty Ladder Telemetry</h3>
+      <table class="episode-table">
+        <thead>
+          <tr>
+            <th>Difficulty</th>
+            <th>Bot Skill</th>
+            <th>Trials</th>
+            <th>Win Rate (95% CI)</th>
+            <th>Median Score</th>
+            <th>Median Time</th>
+            <th>Avg Progress</th>
+            <th>Softlocks</th>
+            <th>Live Config</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Grade 3</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>250</td>
+            <td>6.5s</td>
+            <td>42%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?difficulty=grade-3&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+          <tr>
+            <td><strong>Grade 5</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>450</td>
+            <td>7.1s</td>
+            <td>50%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?difficulty=grade-5&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+          <tr>
+            <td><strong>Grade 7</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>250</td>
+            <td>7.2s</td>
+            <td>21%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?difficulty=grade-7&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+          <tr>
+            <td><strong>Grade 10 (Normal)</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>300</td>
+            <td>7.3s</td>
+            <td>15%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+          <tr>
+            <td><strong>Hard</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>350</td>
+            <td>8.4s</td>
+            <td>15%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?difficulty=hard&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+          <tr>
+            <td><strong>Very Hard</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>150</td>
+            <td>9.6s</td>
+            <td>9%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?difficulty=very-hard&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+          <tr>
+            <td><strong>Insane</strong></td>
+            <td><code>average</code></td>
+            <td>2</td>
+            <td>0% <small>(0–66%)</small></td>
+            <td>200</td>
+            <td>8.1s</td>
+            <td>12%</td>
+            <td>0</td>
+            <td><a class="play-config-btn" href="../../index.html?difficulty=insane&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play Config</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="report-section">
+      <h2>1. Empirical Benchmark Sweep <span class="status-badge passed">PASS</span></h2>
+        <blockquote class="narration-quote">Welcome to the Predictive Markov Wordsearch difficulty calibration report. A fair Playwright bot reads only the visible letter matrix and target word list, scanning cell by cell with human search latency.</blockquote>
+        <figure class="screenshot-card">
+          <figcaption>Live fair-bot word scanning at grade-3 (cal-01).</figcaption>
+          <img src="screenshots/01-mid-grade-3.webp" alt="Live fair-bot word scanning at grade-3 (cal-01)." loading="lazy" />
+          <div class="config-action-bar"><a class="play-config-btn" href="../../index.html?difficulty=grade-3&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play This Config</a> <button type="button" class="copy-config-btn" data-config="{&quot;difficultyId&quot;:&quot;grade-3&quot;,&quot;levelOrMode&quot;:&quot;play-words&quot;,&quot;seed&quot;:&quot;cal-01&quot;,&quot;url&quot;:&quot;../../index.html?difficulty=grade-3&amp;seed=cal-01&amp;lang=words&quot;,&quot;params&quot;:{&quot;width&quot;:8,&quot;height&quot;:8,&quot;wordCount&quot;:6,&quot;order&quot;:0,&quot;allowDiagonals&quot;:false,&quot;includeBackwards&quot;:false,&quot;sampling&quot;:&quot;weighted&quot;}}">Copy Config</button> <span class="param-pill">difficulty=grade-3</span> <span class="param-pill">level=play-words</span> <span class="param-pill">seed=cal-01</span> <span class="param-pill">width=8</span> <span class="param-pill">height=8</span> <span class="param-pill">wordCount=6</span> <span class="param-pill">order=0</span> <span class="param-pill">allowDiagonals=false</span> <span class="param-pill">includeBackwards=false</span></div>
+        </figure>
+        <figure class="screenshot-card">
+          <figcaption>Live fair-bot word scanning at grade-10 (cal-01).</figcaption>
+          <img src="screenshots/02-mid-grade-10.webp" alt="Live fair-bot word scanning at grade-10 (cal-01)." loading="lazy" />
+          <div class="config-action-bar"><a class="play-config-btn" href="../../index.html?seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play This Config</a> <button type="button" class="copy-config-btn" data-config="{&quot;difficultyId&quot;:&quot;grade-10&quot;,&quot;levelOrMode&quot;:&quot;play-words&quot;,&quot;seed&quot;:&quot;cal-01&quot;,&quot;url&quot;:&quot;../../index.html?seed=cal-01&amp;lang=words&quot;,&quot;params&quot;:{&quot;width&quot;:15,&quot;height&quot;:15,&quot;wordCount&quot;:0,&quot;order&quot;:3,&quot;allowDiagonals&quot;:true,&quot;includeBackwards&quot;:false,&quot;sampling&quot;:&quot;weighted&quot;}}">Copy Config</button> <span class="param-pill">difficulty=grade-10</span> <span class="param-pill">level=play-words</span> <span class="param-pill">seed=cal-01</span> <span class="param-pill">width=15</span> <span class="param-pill">height=15</span> <span class="param-pill">wordCount=0</span> <span class="param-pill">order=3</span> <span class="param-pill">allowDiagonals=true</span> <span class="param-pill">includeBackwards=false</span></div>
+        </figure>
+        <figure class="screenshot-card">
+          <figcaption>Live fair-bot word scanning at insane (cal-01).</figcaption>
+          <img src="screenshots/03-mid-insane.webp" alt="Live fair-bot word scanning at insane (cal-01)." loading="lazy" />
+          <div class="config-action-bar"><a class="play-config-btn" href="../../index.html?difficulty=insane&amp;seed=cal-01&amp;lang=words" target="_blank" rel="noopener">Play This Config</a> <button type="button" class="copy-config-btn" data-config="{&quot;difficultyId&quot;:&quot;insane&quot;,&quot;levelOrMode&quot;:&quot;play-words&quot;,&quot;seed&quot;:&quot;cal-01&quot;,&quot;url&quot;:&quot;../../index.html?difficulty=insane&amp;seed=cal-01&amp;lang=words&quot;,&quot;params&quot;:{&quot;width&quot;:22,&quot;height&quot;:22,&quot;wordCount&quot;:0,&quot;order&quot;:5,&quot;allowDiagonals&quot;:true,&quot;includeBackwards&quot;:true,&quot;sampling&quot;:&quot;argmax&quot;}}">Copy Config</button> <span class="param-pill">difficulty=insane</span> <span class="param-pill">level=play-words</span> <span class="param-pill">seed=cal-01</span> <span class="param-pill">width=22</span> <span class="param-pill">height=22</span> <span class="param-pill">wordCount=0</span> <span class="param-pill">order=5</span> <span class="param-pill">allowDiagonals=true</span> <span class="param-pill">includeBackwards=true</span></div>
+        </figure>
+    </section>
+    <section class="report-section">
+      <h2>2. Difficulty Contrast Showcase <span class="status-badge passed">PASS</span></h2>
+        <blockquote class="narration-quote">At Grade 3, an 8 by 8 unigram grid with 6 short forward words allows an average player to spot and click words swiftly.</blockquote>
+        <figure class="screenshot-card">
+          <figcaption>End-of-clip state at Grade 3.</figcaption>
+          <img src="screenshots/04-showcase-grade-3.webp" alt="End-of-clip state at Grade 3." loading="lazy" />
+          <div class="config-action-bar"><a class="play-config-btn" href="../../index.html?difficulty=grade-3&amp;seed=showcase-01&amp;lang=words" target="_blank" rel="noopener">Play This Config</a> <button type="button" class="copy-config-btn" data-config="{&quot;difficultyId&quot;:&quot;grade-3&quot;,&quot;levelOrMode&quot;:&quot;play-words&quot;,&quot;seed&quot;:&quot;showcase-01&quot;,&quot;url&quot;:&quot;../../index.html?difficulty=grade-3&amp;seed=showcase-01&amp;lang=words&quot;,&quot;params&quot;:{&quot;width&quot;:8,&quot;height&quot;:8,&quot;wordCount&quot;:6,&quot;order&quot;:0,&quot;allowDiagonals&quot;:false,&quot;includeBackwards&quot;:false,&quot;sampling&quot;:&quot;weighted&quot;}}">Copy Config</button> <span class="param-pill">difficulty=grade-3</span> <span class="param-pill">level=play-words</span> <span class="param-pill">seed=showcase-01</span> <span class="param-pill">width=8</span> <span class="param-pill">height=8</span> <span class="param-pill">wordCount=6</span> <span class="param-pill">order=0</span> <span class="param-pill">allowDiagonals=false</span> <span class="param-pill">includeBackwards=false</span></div>
+        </figure>
+        <blockquote class="narration-quote">At Grade 10 Normal, a 15 by 15 grid with order-3 Markov camouflage and diagonals creates realistic decoy prefixes.</blockquote>
+        <figure class="screenshot-card">
+          <figcaption>End-of-clip state at Grade 10 (Normal).</figcaption>
+          <img src="screenshots/05-showcase-grade-10.webp" alt="End-of-clip state at Grade 10 (Normal)." loading="lazy" />
+          <div class="config-action-bar"><a class="play-config-btn" href="../../index.html?seed=showcase-01&amp;lang=words" target="_blank" rel="noopener">Play This Config</a> <button type="button" class="copy-config-btn" data-config="{&quot;difficultyId&quot;:&quot;grade-10&quot;,&quot;levelOrMode&quot;:&quot;play-words&quot;,&quot;seed&quot;:&quot;showcase-01&quot;,&quot;url&quot;:&quot;../../index.html?seed=showcase-01&amp;lang=words&quot;,&quot;params&quot;:{&quot;width&quot;:15,&quot;height&quot;:15,&quot;wordCount&quot;:0,&quot;order&quot;:3,&quot;allowDiagonals&quot;:true,&quot;includeBackwards&quot;:false,&quot;sampling&quot;:&quot;weighted&quot;}}">Copy Config</button> <span class="param-pill">difficulty=grade-10</span> <span class="param-pill">level=play-words</span> <span class="param-pill">seed=showcase-01</span> <span class="param-pill">width=15</span> <span class="param-pill">height=15</span> <span class="param-pill">wordCount=0</span> <span class="param-pill">order=3</span> <span class="param-pill">allowDiagonals=true</span> <span class="param-pill">includeBackwards=false</span></div>
+        </figure>
+        <blockquote class="narration-quote">At Insane difficulty, a 22 by 22 grid with order-5 argmax Markov decoys and backwards orientations sharply slows human visual scanning.</blockquote>
+        <figure class="screenshot-card">
+          <figcaption>End-of-clip state at Insane.</figcaption>
+          <img src="screenshots/06-showcase-insane.webp" alt="End-of-clip state at Insane." loading="lazy" />
+          <div class="config-action-bar"><a class="play-config-btn" href="../../index.html?difficulty=insane&amp;seed=showcase-01&amp;lang=words" target="_blank" rel="noopener">Play This Config</a> <button type="button" class="copy-config-btn" data-config="{&quot;difficultyId&quot;:&quot;insane&quot;,&quot;levelOrMode&quot;:&quot;play-words&quot;,&quot;seed&quot;:&quot;showcase-01&quot;,&quot;url&quot;:&quot;../../index.html?difficulty=insane&amp;seed=showcase-01&amp;lang=words&quot;,&quot;params&quot;:{&quot;width&quot;:22,&quot;height&quot;:22,&quot;wordCount&quot;:0,&quot;order&quot;:5,&quot;allowDiagonals&quot;:true,&quot;includeBackwards&quot;:true,&quot;sampling&quot;:&quot;argmax&quot;}}">Copy Config</button> <span class="param-pill">difficulty=insane</span> <span class="param-pill">level=play-words</span> <span class="param-pill">seed=showcase-01</span> <span class="param-pill">width=22</span> <span class="param-pill">height=22</span> <span class="param-pill">wordCount=0</span> <span class="param-pill">order=5</span> <span class="param-pill">allowDiagonals=true</span> <span class="param-pill">includeBackwards=true</span></div>
+        </figure>
+    </section>
+    <section class="report-section">
+      <h2>3. Calibration Summary <span class="status-badge passed">PASS</span></h2>
+        <blockquote class="narration-quote">All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report.</blockquote>
+    </section>
+  </main>
+  <footer class="site-footer">Generated by <code>Predictive Markov Wordsearch</code> Playwright demo suite.</footer>
+  <script>document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest(".copy-config-btn");if(!b)return;var d=b.getAttribute("data-config")||"";if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d).then(function(){var o=b.textContent;b.textContent="Copied!";setTimeout(function(){b.textContent=o;},1400);});}});</script>
+</body>
+</html>

@@ -63,6 +63,7 @@ let audio = null;
 let audioTick = null;
 let difficultySync = null;
 let appInitialized = false;
+let gameStartedAt = 0;
 
 const FONT_ONLY_IDS = new Set(['cfg-fontscale', 'cfg-fontfamily']);
 const MARKOV_CONTROL_IDS = [
@@ -404,6 +405,7 @@ function startGame(root, { push = false, forceNewSeed = false, startPaused = fal
   if (!cfg) return;
 
   activeMode = cfg.mode === 'collapse' ? 'collapse' : 'play';
+  gameStartedAt = Date.now();
   configOpen = false;
   configDirty = false;
   updatePanelsVisibility(root);
@@ -600,6 +602,89 @@ export async function initApp(root = document) {
   audio.loadSoundtrack('./audio/soundtrack.tartlet');
   if (typeof window !== 'undefined') {
     window.__game = { audio, difficultySync };
+    // Standardized read-only playtest observation adapter (visible DOM grid & word list only; no cheating)
+    window.__cognotikPlaytest = Object.freeze({
+      version: 1,
+      gameId: 'wordsearch',
+      getConfig() {
+        const diffCfg = getActiveDifficulty(root);
+        const seedEl = root.querySelector('#cfg-seed');
+        const seed = (seedEl && seedEl.value ? seedEl.value.trim() : '') || undefined;
+        const params = new URLSearchParams();
+        if (diffCfg.id && diffCfg.id !== DEFAULT_DIFFICULTY) params.set('difficulty', diffCfg.id);
+        if (seed) params.set('seed', seed);
+        const lang = getActiveLanguage(root);
+        if (lang) params.set('lang', lang);
+        const qs = params.toString();
+        return {
+          difficultyId: diffCfg.id,
+          levelOrMode: `${activeMode}-${lang}`,
+          seed,
+          params: {
+            width: diffCfg.width,
+            height: diffCfg.height,
+            wordCount: diffCfg.wordCount,
+            order: diffCfg.order,
+            allowDiagonals: diffCfg.allowDiagonals,
+            includeBackwards: diffCfg.includeBackwards,
+            sampling: diffCfg.sampling,
+          },
+          shareUrl: qs ? `../../index.html?${qs}` : '../../index.html',
+        };
+      },
+      getPhase() {
+        if (welcomeOpen) return 'title';
+        if (activeMode === 'play') {
+          if (isPlayFinished()) return 'won';
+          if (isPlayPaused()) return 'paused';
+        } else if (isCollapsePaused()) {
+          return 'paused';
+        }
+        return 'playing';
+      },
+      getMetrics() {
+        const items = Array.from(root.querySelectorAll('#play-words li'));
+        const total = items.length;
+        const found = items.filter((li) => li.classList.contains('found')).length;
+        return {
+          score: found * 100,
+          elapsedMs: gameStartedAt > 0 ? Math.max(0, Date.now() - gameStartedAt) : 0,
+          moves: found,
+          progress: total > 0 ? found / total : 0,
+          mistakes: 0,
+          custom: {
+            foundWords: found,
+            totalWords: total,
+            mode: activeMode,
+          },
+        };
+      },
+      getVisibleState() {
+        const rows = Array.from(root.querySelectorAll('#grid table.ws-grid-play tr'));
+        const grid = rows.map((tr) =>
+          Array.from(tr.querySelectorAll('td')).map((td) =>
+            (td.textContent || '').trim().toLowerCase()
+          )
+        );
+        const targetWords = Array.from(root.querySelectorAll('#play-words li')).map((li) => {
+          const span = li.querySelector('span');
+          return {
+            word: (span ? span.textContent : li.textContent || '').trim().toLowerCase(),
+            found: li.classList.contains('found'),
+          };
+        });
+        const diffCfg = getActiveDifficulty(root);
+        return {
+          ready: grid.length > 0 && grid[0].length > 0 && targetWords.length > 0,
+          height: grid.length,
+          width: grid.length > 0 ? grid[0].length : 0,
+          grid,
+          targetWords,
+          allowDiagonals: Boolean(diffCfg.allowDiagonals),
+          includeBackwards: Boolean(diffCfg.includeBackwards),
+        };
+      },
+    });
   }
   if (audioTick) clearInterval(audioTick);
   audioTick = setInterval(() => {

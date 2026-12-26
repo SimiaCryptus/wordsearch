@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "slug": "playtest",
+  "title": "Predictive Markov Wordsearch — Difficulty Playtest & Calibration Report",
+  "projectName": "Predictive Markov Wordsearch",
+  "generatedAt": "2026-12-26T19:38:46.946Z",
+  "stats": {
+    "sectionsTotal": 3,
+    "sectionsPassed": 3,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": null,
+  "playtestSummary": {
+    "schemaVersion": 1,
+    "gameId": "wordsearch",
+    "gameTitle": "Predictive Markov Wordsearch",
+    "archetype": "Visual Word Search / Markov Camouflage",
+    "scoringMode": "endless-score",
+    "generatedAt": "2026-12-26T19:38:46.707Z",
+    "totalTrials": 14,
+    "tiers": [
+      {
+        "difficultyId": "grade-3",
+        "difficultyLabel": "Grade 3",
+        "difficultyRank": 3,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 250,
+        "p25Score": 225,
+        "p75Score": 275,
+        "meanScore": 250,
+        "medianElapsedMs": 6483,
+        "p90ElapsedMs": 6585,
+        "meanMoves": 2.5,
+        "meanProgress": 0.417,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-3&seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 8,
+          "height": 8,
+          "wordCount": 6,
+          "order": 0,
+          "allowDiagonals": false,
+          "includeBackwards": false,
+          "sampling": "weighted"
+        }
+      },
+      {
+        "difficultyId": "grade-5",
+        "difficultyLabel": "Grade 5",
+        "difficultyRank": 5,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 450,
+        "p25Score": 425,
+        "p75Score": 475,
+        "meanScore": 450,
+        "medianElapsedMs": 7134,
+        "p90ElapsedMs": 7596,
+        "meanMoves": 4.5,
+        "meanProgress": 0.5,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-5&seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 10,
+          "height": 10,
+          "wordCount": 10,
+          "order": 1,
+          "allowDiagonals": true,
+          "includeBackwards": false,
+          "sampling": "weighted"
+        }
+      },
+      {
+        "difficultyId": "grade-7",
+        "difficultyLabel": "Grade 7",
+        "difficultyRank": 7,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 250,
+        "p25Score": 225,
+        "p75Score": 275,
+        "meanScore": 250,
+        "medianElapsedMs": 7189,
+        "p90ElapsedMs": 7644,
+        "meanMoves": 2.5,
+        "meanProgress": 0.207,
+        "meanMistakes": 0.5,
+        "sampleConfigUrl": "../../index.html?difficulty=grade-7&seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 12,
+          "height": 12,
+          "wordCount": 14,
+          "order": 2,
+          "allowDiagonals": true,
+          "includeBackwards": false,
+          "sampling": "weighted"
+        }
+      },
+      {
+        "difficultyId": "grade-10",
+        "difficultyLabel": "Grade 10 (Normal)",
+        "difficultyRank": 10,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 300,
+        "p25Score": 250,
+        "p75Score": 350,
+        "meanScore": 300,
+        "medianElapsedMs": 7331,
+        "p90ElapsedMs": 7574,
+        "meanMoves": 3,
+        "meanProgress": 0.151,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 15,
+          "height": 15,
+          "wordCount": 0,
+          "order": 3,
+          "allowDiagonals": true,
+          "includeBackwards": false,
+          "sampling": "weighted"
+        }
+      },
+      {
+        "difficultyId": "hard",
+        "difficultyLabel": "Hard",
+        "difficultyRank": 11,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 350,
+        "p25Score": 325,
+        "p75Score": 375,
+        "meanScore": 350,
+        "medianElapsedMs": 8409,
+        "p90ElapsedMs": 8634,
+        "meanMoves": 3.5,
+        "meanProgress": 0.149,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=hard&seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 17,
+          "height": 17,
+          "wordCount": 0,
+          "order": 3,
+          "allowDiagonals": true,
+          "includeBackwards": true,
+          "sampling": "weighted"
+        }
+      },
+      {
+        "difficultyId": "very-hard",
+        "difficultyLabel": "Very Hard",
+        "difficultyRank": 12,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 150,
+        "p25Score": 125,
+        "p75Score": 175,
+        "meanScore": 150,
+        "medianElapsedMs": 9623,
+        "p90ElapsedMs": 12101,
+        "meanMoves": 1.5,
+        "meanProgress": 0.086,
+        "meanMistakes": 1,
+        "sampleConfigUrl": "../../index.html?difficulty=very-hard&seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 19,
+          "height": 19,
+          "wordCount": 0,
+          "order": 4,
+          "allowDiagonals": true,
+          "includeBackwards": true,
+          "sampling": "weighted"
+        }
+      },
+      {
+        "difficultyId": "insane",
+        "difficultyLabel": "Insane",
+        "difficultyRank": 13,
+        "levelOrMode": "play-words",
+        "skillProfile": "average",
+        "trials": 2,
+        "wins": 0,
+        "losses": 0,
+        "timeouts": 2,
+        "softlocks": 0,
+        "winRate": 0,
+        "winRateCiLow": 0,
+        "winRateCiHigh": 0.658,
+        "medianScore": 200,
+        "p25Score": 150,
+        "p75Score": 250,
+        "meanScore": 200,
+        "medianElapsedMs": 8119,
+        "p90ElapsedMs": 8399,
+        "meanMoves": 2,
+        "meanProgress": 0.118,
+        "meanMistakes": 0,
+        "sampleConfigUrl": "../../index.html?difficulty=insane&seed=cal-01&lang=words",
+        "sampleSeed": "cal-01",
+        "sampleParams": {
+          "width": 22,
+          "height": 22,
+          "wordCount": 0,
+          "order": 5,
+          "allowDiagonals": true,
+          "includeBackwards": true,
+          "sampling": "argmax"
+        }
+      }
+    ],
+    "anomalies": [
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-3",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Grade 3 (play-words) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-5",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Grade 5 (play-words) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-7",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Grade 7 (play-words) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "grade-10",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Grade 10 (Normal) (play-words) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "hard",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Hard (play-words) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "very-hard",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Very Hard (play-words) timed out in 2/2 trials."
+      },
+      {
+        "code": "TIMEOUT",
+        "severity": "warning",
+        "difficultyId": "insane",
+        "levelOrMode": "play-words",
+        "metric": "2/2 timeouts",
+        "message": "Insane (play-words) timed out in 2/2 trials."
+      }
+    ],
+    "verdict": "needs-tuning",
+    "notes": [
+      "Fair cell-scanning bot reading ONLY visible DOM letters & target word list (no hidden solution coordinates).",
+      "Average profile: 240ms base think time + per-cell & decoy-prefix scan latency.",
+      "Tested 2 seeded trials across 7 difficulty tiers."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Empirical Benchmark Sweep",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "Welcome to the Predictive Markov Wordsearch difficulty calibration report. A fair Playwright bot reads only the visible letter matrix and target word list, scanning cell by cell with human search latency."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot word scanning at grade-3 (cal-01).",
+          "imageRelPath": "screenshots/01-mid-grade-3.webp",
+          "alt": "Live fair-bot word scanning at grade-3 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=cal-01&lang=words",
+            "difficultyId": "grade-3",
+            "levelOrMode": "play-words",
+            "seed": "cal-01",
+            "params": {
+              "width": 8,
+              "height": 8,
+              "wordCount": 6,
+              "order": 0,
+              "allowDiagonals": false,
+              "includeBackwards": false,
+              "sampling": "weighted"
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot word scanning at grade-10 (cal-01).",
+          "imageRelPath": "screenshots/02-mid-grade-10.webp",
+          "alt": "Live fair-bot word scanning at grade-10 (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?seed=cal-01&lang=words",
+            "difficultyId": "grade-10",
+            "levelOrMode": "play-words",
+            "seed": "cal-01",
+            "params": {
+              "width": 15,
+              "height": 15,
+              "wordCount": 0,
+              "order": 3,
+              "allowDiagonals": true,
+              "includeBackwards": false,
+              "sampling": "weighted"
+            }
+          }
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live fair-bot word scanning at insane (cal-01).",
+          "imageRelPath": "screenshots/03-mid-insane.webp",
+          "alt": "Live fair-bot word scanning at insane (cal-01).",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=cal-01&lang=words",
+            "difficultyId": "insane",
+            "levelOrMode": "play-words",
+            "seed": "cal-01",
+            "params": {
+              "width": 22,
+              "height": 22,
+              "wordCount": 0,
+              "order": 5,
+              "allowDiagonals": true,
+              "includeBackwards": true,
+              "sampling": "argmax"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Difficulty Contrast Showcase",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "At Grade 3, an 8 by 8 unigram grid with 6 short forward words allows an average player to spot and click words swiftly."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 3.",
+          "imageRelPath": "screenshots/04-showcase-grade-3.webp",
+          "alt": "End-of-clip state at Grade 3.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=grade-3&seed=showcase-01&lang=words",
+            "difficultyId": "grade-3",
+            "levelOrMode": "play-words",
+            "seed": "showcase-01",
+            "params": {
+              "width": 8,
+              "height": 8,
+              "wordCount": 6,
+              "order": 0,
+              "allowDiagonals": false,
+              "includeBackwards": false,
+              "sampling": "weighted"
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Grade 10 Normal, a 15 by 15 grid with order-3 Markov camouflage and diagonals creates realistic decoy prefixes."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Grade 10 (Normal).",
+          "imageRelPath": "screenshots/05-showcase-grade-10.webp",
+          "alt": "End-of-clip state at Grade 10 (Normal).",
+          "config": {
+            "configUrl": "../../index.html?seed=showcase-01&lang=words",
+            "difficultyId": "grade-10",
+            "levelOrMode": "play-words",
+            "seed": "showcase-01",
+            "params": {
+              "width": 15,
+              "height": 15,
+              "wordCount": 0,
+              "order": 3,
+              "allowDiagonals": true,
+              "includeBackwards": false,
+              "sampling": "weighted"
+            }
+          }
+        },
+        {
+          "kind": "narration",
+          "text": "At Insane difficulty, a 22 by 22 grid with order-5 argmax Markov decoys and backwards orientations sharply slows human visual scanning."
+        },
+        {
+          "kind": "screenshot",
+          "text": "End-of-clip state at Insane.",
+          "imageRelPath": "screenshots/06-showcase-insane.webp",
+          "alt": "End-of-clip state at Insane.",
+          "config": {
+            "configUrl": "../../index.html?difficulty=insane&seed=showcase-01&lang=words",
+            "difficultyId": "insane",
+            "levelOrMode": "play-words",
+            "seed": "showcase-01",
+            "params": {
+              "width": 22,
+              "height": 22,
+              "wordCount": 0,
+              "order": 5,
+              "allowDiagonals": true,
+              "includeBackwards": true,
+              "sampling": "argmax"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Calibration Summary",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "narration",
+          "text": "All trial statistics, difficulty curves, and clickable configuration links are captured in the companion HTML report."
+        }
+      ]
+    }
+  ]
+}

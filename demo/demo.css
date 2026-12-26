@@ -328,3 +328,131 @@ h3 {
   color: var(--color-text-muted);
   font-size: 0.88rem;
 }
+
+/* Playtest & Difficulty Calibration Report Styles */
+.playtest-verdict {
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-1);
+  margin-bottom: 1.25rem;
+}
+
+.playtest-verdict.pass {
+  border-color: var(--color-brand-border);
+  background: var(--color-brand-surface);
+}
+
+.playtest-verdict.needs-tuning {
+  border-color: var(--color-accent-border);
+}
+
+.playtest-verdict.fail {
+  border-color: color-mix(in oklch, var(--color-danger) 55%, transparent);
+}
+
+.playtest-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  margin: 1.15rem 0 1.4rem;
+}
+
+.playtest-svg {
+  width: 100%;
+  height: auto;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius);
+  padding: 0.35rem;
+}
+
+.playtest-anomalies {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.playtest-anomaly {
+  padding: 0.55rem 0.85rem;
+  border-radius: 7px;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-1);
+  font-size: 0.92rem;
+}
+
+.playtest-anomaly.error {
+  border-color: color-mix(in oklch, var(--color-danger) 55%, transparent);
+  color: var(--color-danger);
+}
+
+.playtest-anomaly.warning {
+  border-color: var(--color-accent-border);
+}
+
+.config-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.85rem;
+}
+
+.play-config-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 6px;
+  background: var(--color-brand-surface);
+  border: 1px solid var(--color-brand-border);
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.play-config-btn:hover {
+  text-decoration: none;
+  filter: brightness(1.1);
+}
+
+.copy-config-btn {
+  padding: 0.26rem 0.6rem;
+  border-radius: 6px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy-config-btn:hover {
+  border-color: var(--color-brand-border);
+}
+
+.param-pill {
+  display: inline-block;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-family: 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.narration-quote {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.9rem;
+  border-left: 3px solid var(--color-brand-border);
+  background: var(--color-surface-1);
+  border-radius: 0 6px 6px 0;
+  color: var(--color-text);
+  font-style: italic;
+}
